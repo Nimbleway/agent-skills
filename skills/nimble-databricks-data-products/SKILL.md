@@ -25,7 +25,7 @@ allowed-tools:
   - Skill
 metadata:
   author: Nimbleway
-  version: 1.7.1
+  version: 1.11.1
   category: data-platforms
 ---
 

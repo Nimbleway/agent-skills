@@ -12,7 +12,7 @@
       "name": "nimble",
       "source": "./",
       "description": "Live web search for AI agents. Find current pages, read any URL, and run research agents that work across many sources and return findings with citations. Includes reusable Extract Templates for consistently shaped records from known sites, and Web Search Agents for research, enrichment, and dataset building.",
-      "version": "1.7.1",
+      "version": "1.11.1",
       "category": "development",
       "tags": [
         "web-search",
@@ -45,7 +45,28 @@
         "./skills/healthcare-providers-verify",
         "./skills/seo-intel",
         "./skills/talent-sourcing",
-        "./skills/nimble-databricks-data-products"
+        "./skills/nimble-databricks-data-products",
+        "./skills/account-discovery",
+        "./skills/account-enrichment",
+        "./skills/decision-maker-identification",
+        "./skills/account-brief",
+        "./skills/account-signals",
+        "./skills/due-diligence",
+        "./skills/portfolio-monitoring",
+        "./skills/credit-risk",
+        "./skills/kyc-screening",
+        "./skills/deal-sourcing",
+        "./skills/account-deep-research",
+        "./skills/account-fast-search",
+        "./skills/account-lists-and-enrichment",
+        "./skills/gtm-data-at-scale",
+        "./skills/onboard-your-gtm-agent",
+        "./skills/people-research",
+        "./skills/alt-data-at-scale",
+        "./skills/company-deep-research",
+        "./skills/company-fast-search",
+        "./skills/filings-media-pdfs",
+        "./skills/onboard-your-agent"
       ]
     }
   ]
