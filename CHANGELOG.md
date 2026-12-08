@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-08
+
+### Added
+- **`reddit-discussions` use-case skill.** Runs the Nimble gallery template `reddit-discussions`: for a product, brand or question (with an optional angle and subreddit), the Reddit threads that discuss it, verbatim excerpts of the comments that carry the discussion, and the points people make with their stance, each linked to its thread with a confidence grade. Same flow as the other use-case skills (interview, connect Nimble, run at medium effort, show the result, next steps). Also served at `docs.nimbleway.com/skills/reddit-discussions/SKILL.md`.
+
 ## [1.11.0] - 2026-11-25
 
 ### Changed
