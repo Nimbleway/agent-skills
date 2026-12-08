@@ -21,8 +21,7 @@ If you prefer to do it manually:
 5. Test it locally: `claude "run {skill-name} for acme.com"`
 6. For `nimble-web-expert` changes, also run the production CLI eval (see `evals/README.md`)
    and/or the routing eval: `python3 scripts/run-routing-eval.py`
-7. Check the packaging gates: `bash scripts/check-plugin-structure.sh`,
-   `bash scripts/check-terminology.sh`, and, if you touched a manifest,
+7. Check the packaging gates: `bash scripts/check-plugin-structure.sh` and, if you touched a manifest,
    `python3 scripts/check-plugin-manifests.py`
 
 ## Conventions

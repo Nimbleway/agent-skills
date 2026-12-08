@@ -128,7 +128,6 @@ uv run python -m evals.suites.web_expert \
 bash scripts/tag-release.sh --check           # all version references agree
 bash scripts/check-plugin-structure.sh        # skills tree is packageable everywhere
 python3 scripts/check-plugin-manifests.py     # manifest fields, assets, brand contrast
-bash scripts/check-terminology.sh             # Extract Template vs WSA naming
 ```
 
 Run the routing eval after any change to `nimble-web-expert`'s Core principles
@@ -359,5 +358,4 @@ reading files directly if index is missing.
 - Never commit secrets, API keys, or credentials — even as examples
 - Name structured-data calls by the command they run: `extract:templates` is an Extract
   Template, `nimble agents` / `agents:runs` is a Web Search Agent (WSA). Reviewers reject
-  "WSA", "agent", or the superseded "Extraction" prefix for an Extract Template;
-  `bash scripts/check-terminology.sh` catches the common cases.
+  "WSA", "agent", or the superseded "Extraction" prefix for an Extract Template.

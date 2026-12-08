@@ -12,9 +12,6 @@
 - **The `alt-data-at-scale` and `gtm-data-at-scale` template catalogs describe each entry as a template.** The descriptions, copied from the templates API, called each Extract Template an "agent".
 - **Evals normalize Web Search Agent commands to `nimble agents` / `nimble agents create`**, replacing the retired singular label `nimble agent create`.
 
-### Added
-- **`scripts/check-terminology.sh`**, run by the packaging workflow. It fails when a skill doc says "WSA" but only runs `extract:templates`, uses the retired `nimble agent ` group or "pre-built agent" wording, or uses the superseded "Extraction" form of the Extract Template name.
-
 ## [1.11.0] - 2026-11-25
 
 ### Changed
