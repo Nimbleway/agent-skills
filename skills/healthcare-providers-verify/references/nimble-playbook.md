@@ -27,7 +27,7 @@ session and stick with it; don't re-probe on every command.
 |---|---|---|
 | `nimble --version` (>= 1.2.0) and `NIMBLE_API_KEY` is set | CLI is ready | Bash `nimble ...` commands |
 | Any Nimble server lists `nimble_agents_list` (the plugin's `mcp__plugin_nimble_nimble__*` or the claude.ai Nimble connector's) | Signed in. The plugin (`/free`) and the claude.ai connector (`/mcp`) can both be loaded | That server's tools. Check this before the free-tier row |
-| No Nimble server lists `nimble_agents_list`, and the plugin lists only `nimble_search` and `nimble_extract` | Nimble's **free tier, signed out**: Search and Extract work up to a daily free limit | Use them. If the task needs Web Search Agents, Extraction Templates, Crawl or Map, give the user this sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." With no interactive user (`claude -p`, scheduled runs), say the step needs sign-in and continue on Search and Extract instead of waiting. Signed out, Search ignores `focus`, `search_depth`, `include_answer` and `full_content` without an error, so a `--focus news` or social search quietly runs as a general one: leave those options out, set `time_range` or `start_date` for news, and read cited pages with Extract for full content or a closed fact. If the task needs a social or shopping focus, give the sign-in line and wait. At the daily free limit, Search or Extract returns the server's own notice once: relay it as given, including its sign-up link, and don't add a second sign-in line. A sign-in request after that means the connector is connected: give the sign-in line, not the connector steps below. Never call a tool that isn't listed |
+| No Nimble server lists `nimble_agents_list`, and the plugin lists only `nimble_search` and `nimble_extract` | Nimble's **free tier, signed out**: Search and Extract work up to a daily free limit | Use them. If the task needs Web Search Agents, Extract Templates, Crawl or Map, give the user this sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." With no interactive user (`claude -p`, scheduled runs), say the step needs sign-in and continue on Search and Extract instead of waiting. Signed out, Search ignores `focus`, `search_depth`, `include_answer` and `full_content` without an error, so a `--focus news` or social search quietly runs as a general one: leave those options out, set `time_range` or `start_date` for news, and read cited pages with Extract for full content or a closed fact. If the task needs a social or shopping focus, give the sign-in line and wait. At the daily free limit, Search or Extract returns the server's own notice once: relay it as given, including its sign-up link, and don't add a second sign-in line. A sign-in request after that means the connector is connected: give the sign-in line, not the connector steps below. Never call a tool that isn't listed |
 | `claude mcp list 2>/dev/null \| grep -q "nimble"` (or first `mcp__plugin_nimble_nimble__*` call succeeds) | Plugin MCP is connected | `mcp__plugin_nimble_nimble__*` tools |
 | `mcp__plugin_nimble_nimble__*` tools are listed, but a read-only `nimble_agents_list` probe returns an auth / not-connected error or an OAuth authorization URL | Plugin is installed but the **connector isn't connected** (typical Cowork / claude.ai state) | **Stop — guide connector connection (below). Never invent an auth-completion flow.** |
 | None of the above | Stop — guide install (below) | — |
@@ -161,7 +161,7 @@ data files.
 
 **If same-day sibling output exists:**
 - **Skip CLI check and profile load** — they were validated minutes ago
-- **Reuse WSA Layer 1 and Layer 3 inventory** — the catalog hasn't changed. Only
+- **Reuse the Layer 1 and Layer 3 Extract Template inventory** — the catalog hasn't changed. Only
   re-run Layer 2 if the specialty or context changed.
 - **Use the sibling's structured output directly** — if the upstream skill produced
   data files with domains and page URLs, don't re-search for what's already known.
@@ -315,7 +315,7 @@ relevance before extracting.
 Each skill provides its own keyword/weight table in SKILL.md — the pattern here is
 the discover → score → filter → fallback flow.
 
-## Extraction Templates
+## Extract Templates
 
 Reusable, site-specific templates that return structured fields from a known site
 (Amazon products, Reddit threads, Google Maps, etc.) — the right tool when you can point
@@ -362,7 +362,7 @@ AI-driven agents for open-ended web work — **research, data enrichment, and da
 building** — where the source isn't fixed, data is scattered across pages, structure is
 inconsistent, or a synthesized answer is needed. Given a goal, an agent discovers where
 the information lives, navigates to it, and returns structured or written output with
-per-claim citations. This is the right tool when an Extraction Template doesn't fit
+per-claim citations. This is the right tool when an Extract Template doesn't fit
 because there's no single known page to parse (see the routing note above).
 
 **Reuse-priority — check in this order before creating a new agent:**
@@ -390,7 +390,7 @@ and ignores `--agent-name`; use `nimble agents run` for Modes 1 and 3. Mode 3 st
 generated `web_search_agent_id` — keep it, `get` and `result` both need it.
 
 ```bash
-# Discover pre-built agent templates, then inspect one
+# Discover Web Search Agent gallery templates, then inspect one
 nimble --client-source nimble-agent-skills agents:templates list
 nimble --client-source nimble-agent-skills agents:templates get --template-name <template_name>
 
@@ -449,7 +449,7 @@ or calling it failed.
 > Full contract (mode table, source shapes, trust metadata, error table):
 > `skills/nimble-web-expert/references/nimble-agents/reference.md`.
 
-**Fallback rule:** If neither an Extraction Template nor a Web Search Agent fits, fall
+**Fallback rule:** If neither an Extract Template nor a Web Search Agent fits, fall
 back to `nimble search` + `nimble extract`. Don't fail silently — log which domains
 lacked coverage.
 
@@ -470,7 +470,7 @@ nimble tasks list --limit 20                  # list all tasks
 **Workflow:** Always `extract:templates get` (or `agents:templates get`) before running,
 to understand the expected input params and output fields.
 
-> **Out of scope:** Building or publishing new Extraction Templates / Web Search Agents is
+> **Out of scope:** Building or publishing new Extract Templates / Web Search Agents is
 > not part of these skills — use **existing** templates and agents. Point users who need a
 > custom template or agent to the Nimble app.
 
@@ -707,7 +707,7 @@ assume a specific format — detect and adapt.
 
 ## Scaled Execution
 
-When a skill needs to run multiple WSA or API calls, choose the execution tier
+When a skill needs to run multiple Extract Template or API calls, choose the execution tier
 based on the estimated number of requests. Each skill calculates its own estimate
 from input size and operations per record.
 
@@ -758,7 +758,7 @@ For >1,000 requests, split into multiple batch calls.
 
 **Sub-agents should also batch.** When spawning sub-agents for parallel work, tell
 each agent to use `extract-batch` or `extract:templates batch` for its assigned items
-rather than making individual calls. One batch call per agent is faster and more
+rather than making individual calls. One batch call per sub-agent is faster and more
 reliable than 5-6 sequential calls.
 
 ### Large job confirmation (>1,000)
@@ -766,7 +766,7 @@ reliable than 5-6 sequential calls.
 Before executing, show the estimate and ask the user to confirm:
 
 ```
-Estimated API calls: ~2,400 (120 locations × 3 WSAs per location × ~7 enrichment)
+Estimated API calls: ~2,400 (120 locations × 3 templates per location × ~7 enrichment)
 This is a large job. Proceed? [Y/n]
 ```
 
