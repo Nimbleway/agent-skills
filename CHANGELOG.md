@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **`job-search` use-case skill** for the Nimble gallery agent template `job-search`: open job postings for a role and a place, or at a named employer, from careers pages, applicant tracking system boards and job sites, each value with its source and a confidence grade, plus the near misses and why each was left out.
+
 ### Changed
 - **The product name is now "Extract Template" everywhere**, replacing the earlier "Extraction" form. This covers every skill, `_shared/`, the README, `CLAUDE.md`, `CONTRIBUTING.md`, and every plugin manifest's `description`, `longDescription`, and `keywords`. Evals map the old gold `solution` label onto the new name.
 - **Business skills call site-specific scrapers Extract Templates, not WSAs.** `market-finder`, `local-places`, the three `healthcare-providers-*` skills, `competitor-intel`, `competitor-positioning`, `company-deep-dive`, `meeting-prep`, `talent-sourcing`, and the `seo-intel` workflows only ever ran `extract:templates`, yet described those calls as "WSAs", "Web Search Agents", or "agents". "Web Search Agent (WSA)" now refers only to `nimble agents` / `agents:runs`. Command usage is unchanged.
