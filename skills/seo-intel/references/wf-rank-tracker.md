@@ -83,6 +83,11 @@ Classify the run mode based on the most recent snapshot:
 For same-day repeats: "Already tracked rankings today. Show existing results, or
 re-run for fresh positions?"
 
+**Previous positions for deltas:** for each keyword, use its entry in the latest
+snapshot where `checked` is `true`. If that snapshot didn't check it, use the newest older
+snapshot that did, or treat it as new if none did. A skipped keyword never becomes a
+baseline of "not ranked".
+
 Inform the user which mode was selected:
 - "First rank check for **[domain]** — establishing baseline positions."
 - "Last check was **[N days ago]**. Running delta comparison."
@@ -213,10 +218,12 @@ Write two files simultaneously:
   "country": "US",
   "locale": "en",
   "keywords_tracked": 15,
+  "keywords_checked": 14,
   "keywords_ranked": 12,
   "rankings": [
     {
       "keyword": "project management software",
+      "checked": true,
       "position": 3,
       "ranking_url": "https://example.com/features",
       "title": "Project Management Features | Example",
@@ -230,6 +237,10 @@ Write two files simultaneously:
 
 For keywords where the domain does not appear in top 20, record `"position": null`
 and `"ranking_url": null`.
+
+For keywords that weren't checked this run (failed or declined searches), record
+`"checked": false` with `"position": null`. `null` then means "not in the top 20" only
+when `checked` is `true`. `keywords_ranked` counts checked keywords only.
 
 **Canonical keyword list** — `~/.nimble/memory/seo/rank-snapshots/{domain}/keywords.json`:
 
@@ -252,7 +263,9 @@ the tracked keyword set across runs so future runs can auto-load it.
 
 **Skip in full mode** (no previous snapshot) — all positions are new baselines.
 
-**In delta mode**, load the previous snapshot and compute deltas:
+**In delta mode**, compute deltas only for keywords checked this run, against the
+previous positions chosen in Step 3. List unchecked keywords in a separate
+"Not checked this run" line; never classify them as drop-outs.
 
 ```python
 delta = previous_position - current_position
@@ -271,7 +284,7 @@ Classify each keyword:
 | Previously ranked, now null | **Drop-out** (fell out of top 20) |
 | Both null | **Not ranked** (unchanged) |
 
-Compute summary stats:
+Compute summary stats over keywords checked in both snapshots:
 - Keywords in positions 1-3, 4-10, 11-20, not ranked — current vs previous
 - Total improved, declined, stable
 - Average position change
