@@ -99,14 +99,13 @@ In claude.ai / Cowork the plugin's server offers no sign-in before the daily fre
 
 **Cursor from a clone.** Clone the repo and open it in Cursor. The plugin system auto-discovers skills from `.cursor-plugin/plugin.json`.
 
-**Manual install (raw MCP clients, or when you'd rather use an API key):**
+**Manual install (without the plugin):**
 
 ```bash
-claude mcp add --transport http nimble https://mcp.nimbleway.com/mcp \
-  --header "Authorization: Bearer YOUR_API_KEY"
+claude mcp add --transport http nimble https://mcp.nimbleway.com/mcp
 ```
 
-> Restart Claude Code after running this. MCP servers added mid-session aren't available until the next launch.
+> Restart Claude Code after running this, since MCP servers added mid-session aren't available until the next launch. Then run `/mcp`, select `nimble` and choose **Authenticate** to sign in through your browser. No API key goes on the command line.
 
 **skills CLI:** follow the [skills CLI install instructions](https://skills.sh) and add the `Nimbleway/agent-skills` repository. It can install every skill or a single one, such as `competitor-intel`.
 

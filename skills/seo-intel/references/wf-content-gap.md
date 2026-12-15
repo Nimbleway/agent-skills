@@ -133,8 +133,10 @@ rules.
 domain x number of domains. For 100+ total pages, tell agents to use `extract-batch`
 per the Scaled Execution pattern in `references/nimble-playbook.md`.
 
-**Fallback:** If an agent fails or returns empty, re-run those extractions directly
-from the main context. Don't leave gaps. Skip a command the user explicitly declined; report that part as skipped.
+**Fallback:** If an agent fails, returns empty, or returns error records for some pages,
+re-run those extractions directly from the main context. Don't leave gaps. Skip a command the
+user explicitly declined and report that part as skipped. A page that was never examined
+is unknown, not missing: never count it as absent coverage.
 
 ### Step 5: Topic Modeling & Normalization
 
@@ -160,6 +162,10 @@ A topic is a **gap** if:
 - Any competitor has >= 1 page AND the user has 0 pages on that topic, OR
 - The user's `avg_word_count` for the topic is < 30% of the best competitor's
   `avg_word_count` (thin coverage gap)
+
+Only extracted pages count. If some of a domain's sampled pages were skipped or failed,
+mark that domain as partially examined in the report rather than treating the missing
+pages as zero coverage.
 
 For each identified gap, record:
 - `topic_cluster`: the normalized topic label

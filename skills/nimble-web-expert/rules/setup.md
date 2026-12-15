@@ -123,7 +123,7 @@ Go to **Overview → API Token** and copy your token. Don't paste it into the ch
 
 **Step 2 — The user adds it to their own environment:**
 
-Tell the user to add `export NIMBLE_API_KEY="YOUR_API_KEY"` (with their token in place of `YOUR_API_KEY`) to their shell profile (`~/.zshrc` or `~/.bashrc`), or to set it under `env` in `~/.claude/settings.json`, and then restart Claude Code. Each shell command runs in its own process, so an `export` run by the agent doesn't reach later commands. Never edit Claude's settings files on the user's behalf, and never prepend `export NIMBLE_API_KEY=...` to a command.
+Tell the user to add `export NIMBLE_API_KEY="YOUR_API_KEY"` (with their token in place of `YOUR_API_KEY`) to their shell profile (`~/.zshrc` or `~/.bashrc`), then quit the agent and start it again from a new terminal, so it inherits the key. This works for Codex, Claude Code and other terminal agents. In Claude Code only, setting it under `env` in `~/.claude/settings.json` and restarting Claude Code also works. Each shell command runs in its own process, so an `export` run by the agent doesn't reach later commands. Never edit the user's profile or Claude's settings files on their behalf, and never prepend `export NIMBLE_API_KEY=...` to a command.
 
 After the restart, re-run the check above, then run `nimble ...` directly.
 

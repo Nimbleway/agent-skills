@@ -149,8 +149,10 @@ agent's prompt with:
 Each agent handles extraction for its batch — using `extract-batch` when the batch
 contains 11+ URLs, or parallel `nimble extract` calls for smaller batches.
 
-**Fallback:** If an agent fails or returns empty results, re-run its extractions
-directly from the main context. Don't leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some pages,
+re-run those extractions directly from the main context. Don't leave gaps. Skip a command the
+user explicitly declined and report that part as skipped. A page that was never examined
+is unknown, not missing: never report it as passing or failing a check.
 
 ### Step 8: Structured SEO Extraction
 

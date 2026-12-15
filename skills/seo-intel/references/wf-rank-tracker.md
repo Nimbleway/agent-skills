@@ -189,8 +189,10 @@ Additional params: `time` (hour/day/week/month/year), `location` (city string
 or UULE for geo-specific rankings), `start` (pagination offset: 10=page 2).
 See `references/ai-platform-profiles.md` for the full schema.
 
-**Fallback on agent failure:** If any sub-agent returns without results, run those
-keyword searches directly from the main context. Do not leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some keywords,
+re-run those keyword searches directly from the main context. Don't leave gaps. Skip a command the
+user explicitly declined and report that part as skipped. A keyword that was never examined
+is unknown, not missing: never record it as not ranking.
 
 ### Step 6: Snapshot Storage
 
