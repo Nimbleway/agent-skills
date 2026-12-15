@@ -93,7 +93,8 @@ continue the task.
 Check that the CLI is installed and the key is available:
 
 ```bash
-nimble --version && [ -n "$NIMBLE_API_KEY" ] && echo "NIMBLE_API_KEY: set" || echo "NIMBLE_API_KEY: MISSING — see API key setup below"
+nimble --version || echo "nimble CLI: MISSING — see Install nimble CLI below"
+if [ -n "$NIMBLE_API_KEY" ]; then echo "NIMBLE_API_KEY: set"; else echo "NIMBLE_API_KEY: MISSING — see Set up API key below"; fi
 ```
 
 If `nimble` is not found, install it first (below), then re-run the check.
@@ -118,19 +119,13 @@ Then re-run the check above.
 open -a "Google Chrome" "https://online.nimbleway.com/overview" 2>/dev/null || open "https://online.nimbleway.com/overview"
 ```
 
-Go to **Overview → API Token**, copy your token, and paste it when prompted.
+Go to **Overview → API Token** and copy your token. Don't paste it into the chat.
 
-**Step 2 — Activate it for this session:**
+**Step 2 — The user adds it to their own environment:**
 
-Replace `<TOKEN>` with the pasted value:
+Tell the user to add `export NIMBLE_API_KEY="YOUR_API_KEY"` (with their token in place of `YOUR_API_KEY`) to their shell profile (`~/.zshrc` or `~/.bashrc`), or to set it under `env` in `~/.claude/settings.json`, and then restart Claude Code. Each shell command runs in its own process, so an `export` run by the agent doesn't reach later commands. Never edit Claude's settings files on the user's behalf, and never prepend `export NIMBLE_API_KEY=...` to a command.
 
-```bash
-export NIMBLE_API_KEY="<TOKEN>"
-```
-
-To keep it across sessions, tell the user to add it themselves: either to their shell profile (`~/.zshrc` or `~/.bashrc`), or under `env` in `~/.claude/settings.json`, then restart Claude Code. Never edit Claude's settings files on the user's behalf.
-
-⚠️ **After this point: never prepend `export NIMBLE_API_KEY=...` to any subsequent command.** The key is in the environment. Just run `nimble ...` directly.
+After the restart, re-run the check above, then run `nimble ...` directly.
 
 ---
 

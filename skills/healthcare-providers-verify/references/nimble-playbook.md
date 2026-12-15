@@ -504,12 +504,13 @@ parallel automatically:
 
 When using the Agent tool for parallel research:
 
-- **Leave the permission mode at its default.** Sub-agents ask the user before any tool call that isn't already approved; if one can't run its commands, run them from the main context (see the fallback below).
+- **Leave the permission mode at its default.** Sub-agents ask the user before any tool call that isn't already approved.
 - **Batch max 4 agents.** More risk hitting rate limits. For 5+, batch in groups.
 - **Tell agents to use Bash** — explicitly say "Use the Bash tool to execute nimble
   commands." Some agents try WebSearch instead.
-- **Fallback on failure** — if any agent returns without results, run those searches
-  directly from the main context. Don't leave gaps.
+- **Fallback on failure** — if an agent returns without results because a command failed,
+  run those searches directly from the main context. Don't leave gaps. If the user declined
+  a command, don't run it again from the main context: report that part as skipped.
 
 ## Communication Style
 
