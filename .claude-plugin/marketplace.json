@@ -40,6 +40,7 @@
         "./skills/competitor-positioning",
         "./skills/brand-mention-monitor",
         "./skills/launch-monitor",
+        "./skills/find-podcast-guests",
         "./skills/healthcare-providers-extract",
         "./skills/healthcare-providers-enrich",
         "./skills/healthcare-providers-verify",
