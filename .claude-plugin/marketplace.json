@@ -39,6 +39,7 @@
         "./skills/market-finder",
         "./skills/competitor-positioning",
         "./skills/brand-mention-monitor",
+        "./skills/monitor-brand-mentions",
         "./skills/launch-monitor",
         "./skills/healthcare-providers-extract",
         "./skills/healthcare-providers-enrich",
