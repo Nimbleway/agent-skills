@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **`monitor-brand-mentions` use-case skill** for the Nimble gallery agent template `monitor-brand-mentions`: the recent public mentions of a brand on pages it does not own (news, blogs, forums and Q&A, review and comparison sites, videos and podcasts), each with its title, site, date, kind of mention, what it says about the brand and its tone, every value with its source and a confidence grade. `brand-mention-monitor` stays the recurring, scored social-listening sweep.
+
 ### Changed
 - **The product name is now "Extract Template" everywhere**, replacing the earlier "Extraction" form. This covers every skill, `_shared/`, the README, `CLAUDE.md`, `CONTRIBUTING.md`, and every plugin manifest's `description`, `longDescription`, and `keywords`. Evals map the old gold `solution` label onto the new name.
 - **Business skills call site-specific scrapers Extract Templates, not WSAs.** `market-finder`, `local-places`, the three `healthcare-providers-*` skills, `competitor-intel`, `competitor-positioning`, `company-deep-dive`, `meeting-prep`, `talent-sourcing`, and the `seo-intel` workflows only ever ran `extract:templates`, yet described those calls as "WSAs", "Web Search Agents", or "agents". "Web Search Agent (WSA)" now refers only to `nimble agents` / `agents:runs`. Command usage is unchanged.
