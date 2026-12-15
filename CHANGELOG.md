@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **`find-podcast-guests` use-case skill** for the Nimble gallery agent template `find-podcast-guests`: guests for a podcast who have not been on it yet and were recently booked by similar shows, each with a bio, why they fit, the episodes that booked them, their latest appearance and a public page to reach them, every value with its source and a confidence grade.
+
 ### Changed
 - **The product name is now "Extract Template" everywhere**, replacing the earlier "Extraction" form. This covers every skill, `_shared/`, the README, `CLAUDE.md`, `CONTRIBUTING.md`, and every plugin manifest's `description`, `longDescription`, and `keywords`. Evals map the old gold `solution` label onto the new name.
 - **Business skills call site-specific scrapers Extract Templates, not WSAs.** `market-finder`, `local-places`, the three `healthcare-providers-*` skills, `competitor-intel`, `competitor-positioning`, `company-deep-dive`, `meeting-prep`, `talent-sourcing`, and the `seo-intel` workflows only ever ran `extract:templates`, yet described those calls as "WSAs", "Web Search Agents", or "agents". "Web Search Agent (WSA)" now refers only to `nimble agents` / `agents:runs`. Command usage is unchanged.
