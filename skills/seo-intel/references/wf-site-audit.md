@@ -136,10 +136,10 @@ the target site (e.g., heavily nested or dynamic markup).
 
 Read `references/audit-agent-prompt.md` for the full agent prompt template. Follow
 the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 Split the sampled URLs into batches and spawn `nimble-researcher` agents
-(`agents/nimble-researcher.md`) with `mode: "bypassPermissions"`. Customize each
+(`agents/nimble-researcher.md`). Customize each
 agent's prompt with:
 - Its batch of page URLs
 - The current render tier

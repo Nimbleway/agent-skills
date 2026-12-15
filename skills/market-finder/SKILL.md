@@ -22,7 +22,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -440,7 +439,7 @@ Use `nimble-researcher` agents (`agents/nimble-researcher.md`) when:
 - Processing and deduplicating batch results in parallel
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, fallback on failure).
+(batch max 4, fallback on failure).
 
 ---
 

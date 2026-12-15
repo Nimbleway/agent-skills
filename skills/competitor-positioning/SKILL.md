@@ -21,7 +21,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -155,7 +154,7 @@ partial baseline is better than none.
 
 Read `references/positioning-agent-prompt.md` for the full agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 **Call estimation & Scaled Execution:** Before launching agents, estimate total API
 calls: ~1 map + 3 extractions + 3 searches per competitor = ~7 × N calls (plus baseline
@@ -163,8 +162,7 @@ from Step 3). For 2+ competitors (14+ calls), tell agents to use `extract-batch`
 page extractions instead of individual calls. See the Scaled Execution pattern in
 `references/nimble-playbook.md` for tier selection.
 
-For each competitor in scope, spawn a **general-purpose** sub-agent with
-`mode: "bypassPermissions"` and inline the prompt from
+For each competitor in scope, spawn a **general-purpose** sub-agent and inline the prompt from
 `references/positioning-agent-prompt.md`. Customize the prompt with each competitor's
 name, domain, start-date, previous positioning snapshot from memory (loaded in
 Step 0), and any discovered template names from Step 3 for richer data access.

@@ -13,11 +13,7 @@ description: |
   company-deep-dive instead. Do NOT use for generic Databricks work with no Nimble/web-data angle —
   use the official databricks-* skills instead.
 allowed-tools:
-  - Bash(databricks:*)
-  - Bash(python3:*)
-  - Bash(bash:*)
   - Bash(jq:*)
-  - Bash(npm:*)
   - Read
   - Write
   - Edit

@@ -504,7 +504,7 @@ parallel automatically:
 
 When using the Agent tool for parallel research:
 
-- **Always `mode: "bypassPermissions"`** — sub-agents don't inherit Bash permissions.
+- **Leave the permission mode at its default.** Sub-agents ask the user before any tool call that isn't already approved; if one can't run its commands, run them from the main context (see the fallback below).
 - **Batch max 4 agents.** More risk hitting rate limits. For 5+, batch in groups.
 - **Tell agents to use Bash** — explicitly say "Use the Bash tool to execute nimble
   commands." Some agents try WebSearch instead.

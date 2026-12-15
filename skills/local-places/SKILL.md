@@ -22,11 +22,9 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
-  - Bash(open:*)
   - Read
   - Write
   - Edit
@@ -384,7 +382,7 @@ For comprehensive searches (50+ places), use `nimble-researcher` agents
 (`agents/nimble-researcher.md`) to parallelize enrichment.
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 For template calls at scale (11+ entities), tell agents to use `extract:templates batch` instead
 of individual calls. See the Scaled Execution pattern in
 `references/nimble-playbook.md` for tier selection. Pass the discovered template names

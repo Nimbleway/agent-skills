@@ -22,7 +22,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -112,10 +111,9 @@ for the run. Pass them to dimension agents in Step 3 for enrichment alongside
 
 Read `references/dimension-agent-prompt.md` for the full agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`. Each agent researches one dimension of the company.
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`). Each agent researches one dimension of the company.
 Pass discovered template names from Step 2 to each agent so they can use them for
 enrichment alongside `nimble search`.
 

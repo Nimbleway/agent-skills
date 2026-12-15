@@ -152,14 +152,13 @@ terms) and retry once.
 ### Step 5: Competitor Page Extraction
 
 Identify the top 3-5 ranking pages per priority keyword cluster. Spawn
-`nimble-researcher` sub-agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"` to extract and analyze these pages.
+`nimble-researcher` sub-agents (`agents/nimble-researcher.md`) to extract and analyze these pages.
 
 Read `references/keyword-research-agent-prompt.md` for the full sub-agent prompt
 template. Replace placeholders with actual values before spawning.
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 Each agent extracts assigned URLs with:
 

@@ -21,7 +21,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -115,8 +114,7 @@ fall back to `nimble search` for that platform.
 
 ### Step 3: Parallel Candidate Search (Sub-Agents)
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`, max 4 concurrent. Assign one agent per platform:
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`), max 4 concurrent. Assign one agent per platform:
 
 **Agent 1 — LinkedIn**
 

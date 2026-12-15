@@ -114,7 +114,7 @@ Read `references/serp-query-patterns.md` for query construction rules, SERP feat
 extraction, and batching patterns.
 
 **Batch keywords** into groups of ~5 per sub-agent. Spawn up to 4 `nimble-researcher`
-agents (`agents/nimble-researcher.md`) with `mode: "bypassPermissions"`.
+agents (`agents/nimble-researcher.md`).
 
 Each agent receives a prompt like:
 

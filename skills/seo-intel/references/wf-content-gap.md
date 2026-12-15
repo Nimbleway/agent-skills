@@ -111,10 +111,9 @@ Parse URLs from the search results and use those as the crawl list.
 
 Read `references/content-gap-agent-prompt.md` for the full agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`. One agent per domain. Replace template placeholders
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`). One agent per domain. Replace template placeholders
 with actual values: `{domain}`, `{page_urls_json}`, `{focus_prefix}`, `{date}`,
 `{batch_cap}`.
 

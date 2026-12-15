@@ -129,7 +129,7 @@ an AI assistant. Example: for keyword "web scraping api", the prompt becomes
 For the Google AI template, use the `keyword` param directly (it's a search query,
 not a conversational prompt).
 
-**Execution:** Spawn `nimble-researcher` sub-agents (max 4, `bypassPermissions`).
+**Execution:** Spawn `nimble-researcher` sub-agents (max 4).
 Reference `references/ai-visibility-agent-prompt.md` for the prompt template.
 Assign each agent a batch of 5-8 queries for one platform. Substitute the
 discovered template names from Step 4 — do not use the placeholder strings

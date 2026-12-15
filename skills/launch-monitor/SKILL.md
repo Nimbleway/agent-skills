@@ -18,12 +18,11 @@ description: |
   window — use competitor-intel instead.
 allowed-tools:
   - Bash(nimble:*)
-  - Bash(claude:*)
+  - Bash(claude mcp list)
   - Bash(grep:*)
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)

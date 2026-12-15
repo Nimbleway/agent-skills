@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Security
+- **Skills no longer tell Claude to skip permission prompts.** The shared playbook, `CLAUDE.md`, and every skill and `seo-intel` workflow that spawned sub-agents with a bypass permission mode now spawn them with the default mode, so the user still approves each tool call. This was flagged by the Claude plugin directory security scan.
+- **Broad command pre-approvals removed from `allowed-tools`.** `Bash(python3:*)`, `Bash(bash:*)`, `Bash(npm:*)`, `Bash(uv:*)`, `Bash(claude:*)`, `Bash(export:*)`, `Bash(open:*)`, `Bash(gh:*)` and `Bash(databricks:*)` are gone; these commands now ask before running. `nimble-web-expert` and `launch-monitor` pre-approve only `Bash(claude mcp list)` for the connection check.
+- **`nimble-web-expert` setup no longer writes `~/.claude/settings.json`.** It checks the CLI and key, uses `export NIMBLE_API_KEY` for the session, and leaves persisting the key to the user.
+
 ### Changed
 - **The product name is now "Extract Template" everywhere**, replacing the earlier "Extraction" form. This covers every skill, `_shared/`, the README, `CLAUDE.md`, `CONTRIBUTING.md`, and every plugin manifest's `description`, `longDescription`, and `keywords`. Evals map the old gold `solution` label onto the new name.
 - **Business skills call site-specific scrapers Extract Templates, not WSAs.** `market-finder`, `local-places`, the three `healthcare-providers-*` skills, `competitor-intel`, `competitor-positioning`, `company-deep-dive`, `meeting-prep`, `talent-sourcing`, and the `seo-intel` workflows only ever ran `extract:templates`, yet described those calls as "WSAs", "Web Search Agents", or "agents". "Web Search Agent (WSA)" now refers only to `nimble agents` / `agents:runs`. Command usage is unchanged.

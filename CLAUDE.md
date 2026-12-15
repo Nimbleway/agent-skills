@@ -228,7 +228,7 @@ tools:                        # optional — inherits all if omitted
 ---
 ```
 
-Skills spawn agents with `mode: "bypassPermissions"` (they don't inherit parent permissions). Max 4 concurrent. Always include a fallback if an agent fails.
+Skills spawn agents with the default permission mode; never tell a skill to skip approvals. Max 4 concurrent. Always include a fallback if an agent fails.
 
 ### An access barrier is an outcome, never a trigger
 
