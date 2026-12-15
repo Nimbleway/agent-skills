@@ -134,7 +134,7 @@ domain x number of domains. For 100+ total pages, tell agents to use `extract-ba
 per the Scaled Execution pattern in `references/nimble-playbook.md`.
 
 **Fallback:** If an agent fails or returns empty, re-run those extractions directly
-from the main context. Don't leave gaps.
+from the main context. Don't leave gaps. Skip a command the user explicitly declined; report that part as skipped.
 
 ### Step 5: Topic Modeling & Normalization
 

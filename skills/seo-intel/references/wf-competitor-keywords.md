@@ -157,7 +157,7 @@ Agents return structured JSON per `references/seo-extraction-prompt.md`. No
 analysis — just structured data.
 
 **Fallback:** If an agent fails entirely, run its extractions directly from the
-main context using the same strategy. Don't leave gaps.
+main context using the same strategy. Don't leave gaps. Skip a command the user explicitly declined; report that part as skipped.
 
 ### Step 6: Theme Analysis
 
