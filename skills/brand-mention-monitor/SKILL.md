@@ -25,7 +25,6 @@ allowed-tools:
   - Bash(ls:*)
   - Read
   - Write
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway

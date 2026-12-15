@@ -15,9 +15,10 @@
 - **Sub-agents report declined commands.** The playbook, `nimble-researcher` and every agent prompt tell sub-agents to add `DECLINED: <command>` after their results, and the fallback skips those commands instead of rerunning them from the main context.
 - **Skill-level fallbacks point to the playbook's declined-command rule** instead of restating it, in `meeting-prep`, `company-deep-dive`, `competitor-positioning`, `local-places` and five `seo-intel` workflows.
 - **`seo-intel` rank tracker keeps unchecked keywords out of trends.** Snapshots mark each keyword `checked`, deltas and position counts use keywords checked in both snapshots, and a skipped keyword keeps its last checked position as the next baseline.
+- **`Agent` removed from `allowed-tools`** in the 13 skills that spawn sub-agents. Each spawn now asks for approval, like any other tool that isn't pre-approved, and the directory check rejects `Agent` (the current name of `Task`).
 - **`nimble-web-expert` key setup works for Codex too.** The user adds the key to their shell profile and restarts the agent from a new terminal; `~/.claude/settings.json` is offered only as a Claude Code alternative.
 - **`seo-intel` workflows don't report unexamined pages as gaps.** The content-gap, keyword-research, rank-tracker, competitor-keywords and site-audit fallbacks rerun pages or keywords an agent returned as errors, and a page that was never examined is treated as unknown rather than missing.
-- **New CI check `scripts/check-directory-policy.py`** fails on sub-agents that skip approvals, broad Bash pre-approvals or `Skill`/`Task` entries in `allowed-tools`, a `CLAUDE.md` at the plugin root, or a missing `privacyPolicyUrl`.
+- **New CI check `scripts/check-directory-policy.py`** fails on sub-agents that skip approvals, broad Bash pre-approvals or `Skill`/`Task`/`Agent` entries in `allowed-tools`, a `CLAUDE.md` at the plugin root, or a missing `privacyPolicyUrl`.
 - **`.gitignore` ignores `.claude/` folders at any depth**, keeping only the root `.claude/CLAUDE.md` tracked.
 - **`CLAUDE.md` moved to `.claude/CLAUDE.md`.** A `CLAUDE.md` at the plugin root isn't loaded for people who install the plugin; Claude Code still loads it from `.claude/` for contributors.
 

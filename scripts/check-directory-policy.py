@@ -2,7 +2,7 @@
 """Fail if the plugin reintroduces behavior the Claude plugin directory refuses.
 
 Checks: approval-skipping sub-agent modes, broad Bash pre-approvals and
-Skill/Task entries in skill allowed-tools, a CLAUDE.md at the plugin root, and
+Skill/Task/Agent entries in skill allowed-tools, a CLAUDE.md at the plugin root, and
 a missing privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
 """
 import json
@@ -34,7 +34,7 @@ def main() -> int:
     for skill_md in sorted(ROOT.glob("skills/*/SKILL.md")):
         for entry in allowed_tools(skill_md):
             rel = skill_md.relative_to(ROOT)
-            if entry in ("Bash", "Bash(*)", "Skill", "Task"):
+            if entry in ("Bash", "Bash(*)", "Skill", "Task", "Agent"):  # Agent is Task's current name
                 errors.append(f"{rel}: allowed-tools entry '{entry}' pre-approves too much")
             m = re.fullmatch(r"Bash\(([\w.-]+)(?: [^)]*)?:\*\)", entry)
             if m and m.group(1) in BROAD:

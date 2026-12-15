@@ -29,7 +29,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
