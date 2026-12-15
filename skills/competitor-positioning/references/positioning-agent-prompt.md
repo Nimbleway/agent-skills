@@ -15,6 +15,8 @@ PREVIOUS SNAPSHOT (compare against this to find what changed):
 
 RULES:
 - Use the **Bash tool** to execute each nimble command.
+- If the user declines a command, don't retry it or run a substitute. After your results,
+  add one line per declined command: `DECLINED: <command>`.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
 - Max 12 Bash tool calls total. Focus on extraction quality over quantity.
 

@@ -17,6 +17,8 @@ PAGES TO EXTRACT ({batch_cap} max):
 
 RULES:
 - Use the **Bash tool** to execute each nimble command.
+- If the user declines a command, don't retry it or run a substitute. After your results,
+  add one line per declined command: `DECLINED: <command>`.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
 - Do NOT use WebSearch. Only use nimble CLI commands via Bash.
 - Hard cap on extractions: {batch_cap}. If the page list exceeds this, take
