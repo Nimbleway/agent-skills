@@ -185,7 +185,7 @@ full output format. No separate blog extraction step is needed; agents handle it
 additional posts from the main context using URLs from the agent's search results.
 
 **Fallback:** If an agent fails entirely, run extractions directly from the main context
-using the same prompt template steps. Skip a command the user explicitly declined; report that part as skipped.
+using the same prompt template steps. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ### Step 6: Analysis & Output
 

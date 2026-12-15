@@ -160,7 +160,7 @@ agent as context so they focus on what's new. Agents should use `--start-date` t
 filter for recent data only.
 
 **Fallback:** If any agent fails or returns empty, run those dimension searches
-directly from the main context. Don't leave gaps in the report. Skip a command the user explicitly declined; report that part as skipped.
+directly from the main context. Don't leave gaps in the report. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ### Step 4: Deep Extraction
 

@@ -175,8 +175,8 @@ keyword clusters with 3-5 pages each (15-25 extractions), tell agents to use
 `extract-batch` per the Scaled Execution pattern in `references/nimble-playbook.md`.
 
 **Fallback:** If an agent fails, returns empty, or returns error records for some pages,
-re-run those extractions directly from the main context. Don't leave gaps. Skip a command the
-user explicitly declined and report that part as skipped. A page that was never examined
+re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. A page that was never examined
 is unknown, not missing: never count it as absent coverage.
 
 ### Step 6: Site Structure Signal

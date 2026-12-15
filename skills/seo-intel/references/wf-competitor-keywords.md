@@ -157,8 +157,8 @@ Agents return structured JSON per `references/seo-extraction-prompt.md`. No
 analysis — just structured data.
 
 **Fallback:** If an agent fails, returns empty, or returns error records for some pages,
-re-run those extractions directly from the main context. Don't leave gaps. Skip a command the
-user explicitly declined and report that part as skipped. A page that was never examined
+re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. A page that was never examined
 is unknown, not missing: never count it as absent coverage.
 
 ### Step 6: Theme Analysis

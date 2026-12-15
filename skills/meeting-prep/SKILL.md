@@ -178,7 +178,7 @@ extractions instead of individual calls. See the Scaled Execution pattern in
 the main context instead of spawning an agent — saves overhead.
 
 **Fallback:** If any agent fails or returns empty, run those searches directly from
-the main context. Don't leave gaps in the briefing. Skip a command the user explicitly declined; report that part as skipped.
+the main context. Don't leave gaps in the briefing. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ### Step 3.5: Gap Check
 

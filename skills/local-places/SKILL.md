@@ -394,7 +394,7 @@ Each agent runs the Phase 2 templates for its batch and returns structured resul
 **Single-batch optimization:** If <= 10 places, run enrichment directly from the
 main context instead of spawning agents -- saves overhead.
 
-**Fallback:** If any agent fails, run those template calls directly from the main context. Skip a command the user explicitly declined; report that part as skipped.
+**Fallback:** If any agent fails, run those template calls directly from the main context. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ---
 
