@@ -150,22 +150,10 @@ Paste into the host's MCP settings (e.g., `.cursor/mcp.json`):
 ```
 
 First tool call triggers OAuth in your browser. If the host doesn't speak
-native HTTP MCP yet, fall back to the stdio shim with an API-key header:
-
-```json
-{
-  "mcpServers": {
-    "nimble": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote@latest",
-        "https://mcp.nimbleway.com/mcp",
-        "--header", "Authorization:Bearer YOUR_API_KEY"
-      ]
-    }
-  }
-}
-```
+native HTTP MCP yet, point the user to the host's own docs for connecting a
+remote MCP server, or to a stdio bridge such as
+[mcp-remote](https://www.npmjs.com/package/mcp-remote), and give them the
+server URL `https://mcp.nimbleway.com/mcp`.
 
 ---
 

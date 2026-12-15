@@ -18,7 +18,6 @@ allowed-tools:
   - Write
   - Edit
   - AskUserQuestion
-  - Skill
 metadata:
   author: Nimbleway
   version: 1.11.0

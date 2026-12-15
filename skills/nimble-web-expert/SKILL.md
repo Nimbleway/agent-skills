@@ -52,7 +52,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Task
   - AskUserQuestion
 license: MIT
 metadata:
