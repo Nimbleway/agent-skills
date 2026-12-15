@@ -2,9 +2,9 @@
 .env
 .env.local
 .env.*.local
-# Local Claude settings; the repo's contributor instructions are tracked
-.claude/*
-!.claude/CLAUDE.md
+# Local Claude settings at any depth; the repo's contributor instructions are tracked
+**/.claude/**
+!/.claude/CLAUDE.md
 
 # Local docs / design documents
 docs/

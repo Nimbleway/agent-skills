@@ -10,7 +10,9 @@
 - **`Skill` and `Task` removed from `allowed-tools`** in `nimble-web-expert` and `nimble-databricks-data-products`; they pre-approved running any skill or sub-agent.
 - **No download-and-run commands.** `setup.md` no longer ships an `npx -y mcp-remote@latest` config, and the README and onboarding skills link to the skills CLI's own install instructions instead of showing `npx skills add`.
 - **The README's manual MCP example uses the placeholder `YOUR_API_KEY`** instead of reading `$NIMBLE_API_KEY`.
-- **Sub-agent fallback respects declined commands.** When a sub-agent returns nothing because a command failed, the main context still runs those searches; a command the user declined is reported as skipped instead of rerun.
+- **Sub-agent fallback respects declined commands.** When a sub-agent returns nothing, the main context still runs those searches, except a command the user explicitly declined, which is reported as skipped. With no interactive user (`claude -p`, scheduled runs), skills run searches from the main context instead of spawning sub-agents.
+- **No python3 in routine steps.** The preflight's 14-days-ago date uses `date`, and the `last_runs` profile update uses `date` plus the Edit tool, so these steps don't need approval now that `Bash(python3:*)` is gone.
+- **`.gitignore` ignores `.claude/` folders at any depth**, keeping only the root `.claude/CLAUDE.md` tracked.
 - **`CLAUDE.md` moved to `.claude/CLAUDE.md`.** A `CLAUDE.md` at the plugin root isn't loaded for people who install the plugin; Claude Code still loads it from `.claude/` for contributors.
 
 ### Changed

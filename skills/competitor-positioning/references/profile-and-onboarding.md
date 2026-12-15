@@ -73,15 +73,10 @@ Key fields:
 
 **After every skill run** — update `last_runs`:
 
-```python
-import json, datetime, os
-path = os.path.expanduser("~/.nimble/business-profile.json")
-with open(path, "r") as f:
-    profile = json.load(f)
-profile["last_runs"]["skill-name"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-with open(path, "w") as f:
-    json.dump(profile, f, indent=2)
-```
+1. Get the timestamp: `date -u +%Y-%m-%dT%H:%M:%SZ`
+2. With the Edit tool, set `last_runs.{skill-name}` in `~/.nimble/business-profile.json` to
+   that value. Change only that key; if `last_runs` or the key is missing, add it. If the
+   skill has Write but not Edit, read the file, change only that key, and write it back.
 
 **On user correction** — apply immediately:
 

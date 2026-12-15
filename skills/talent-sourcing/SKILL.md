@@ -254,7 +254,7 @@ Make all Write calls simultaneously:
 
 - Report → `~/.nimble/memory/reports/talent-sourcing-{YYYY-MM-DD}.md` (full candidate report with all tiers)
 - Per-role → `~/.nimble/memory/talent-sourcing/[role-slug].md` (candidate list; write or update)
-- Profile → update `last_runs.talent-sourcing` in `~/.nimble/business-profile.json` using the python3 snippet in `references/profile-and-onboarding.md`. Skip if the file does not exist.
+- Profile → update `last_runs.talent-sourcing` in `~/.nimble/business-profile.json` using the steps in `references/profile-and-onboarding.md`. Skip if the file does not exist.
 
 Update `~/.nimble/memory/talent-sourcing/index.md` with a row for this search.
 Follow the wiki update pattern from `references/memory-and-distribution.md`.

@@ -113,7 +113,7 @@ Claude family.
 
 Every skill kicks off with these simultaneous calls:
 
-- `python3 -c "from datetime import datetime, timedelta; print((datetime.now() - timedelta(days=14)).strftime('%Y-%m-%d'))"` (14 days ago)
+- `date -v-14d +%Y-%m-%d 2>/dev/null || date -d '14 days ago' +%Y-%m-%d` (14 days ago; BSD/macOS form first, GNU second)
 - `date +%Y-%m-%d` (today)
 - `cat ~/.nimble/business-profile.json 2>/dev/null` (profile — fall back to MCP filesystem tool if shell unavailable)
 - `cat ~/.nimble/memory/index.md 2>/dev/null` (global wiki index — know what directories have data)
@@ -504,13 +504,17 @@ parallel automatically:
 
 When using the Agent tool for parallel research:
 
-- **Leave the permission mode at its default.** Sub-agents ask the user before any tool call that isn't already approved.
+- **Leave the permission mode at its default.** Sub-agents ask the user before any tool call
+  that isn't already approved; the skill's `allowed-tools` don't carry over to them.
+- **No interactive user (`claude -p`, scheduled runs) → don't spawn sub-agents.** Nobody can
+  approve their commands, so run the searches from the main context, which the skill's
+  `allowed-tools` cover.
 - **Batch max 4 agents.** More risk hitting rate limits. For 5+, batch in groups.
 - **Tell agents to use Bash** — explicitly say "Use the Bash tool to execute nimble
   commands." Some agents try WebSearch instead.
-- **Fallback on failure** — if an agent returns without results because a command failed,
-  run those searches directly from the main context. Don't leave gaps. If the user declined
-  a command, don't run it again from the main context: report that part as skipped.
+- **Fallback on failure** — if any agent returns without results, run those searches
+  directly from the main context. Don't leave gaps. The one exception: a command the user
+  explicitly declined in this session. Don't run it again; report that part as skipped.
 
 ## Communication Style
 
