@@ -153,4 +153,3 @@ item-level matching wasn't confident.
 - `references/branding.md` — "Powered by Nimble", logo, colors.
 - `scripts/ingest.sh` — async statement fan-out + poll.
 - `scripts/build_dashboard.py` — compact spec → create + publish a dashboard.
-- `assets/nimble-logo.png` — the Nimble mark for app branding.

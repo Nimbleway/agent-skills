@@ -22,27 +22,13 @@ holding five table functions: `nimble_search`, `nimble_extract`, `nimble_agent_l
 - A Nimble API key: <https://online.nimbleway.com/account-settings/api-keys>
 - Databricks CLI v0.205+ authenticated (`databricks auth login`).
 
-## Steps (from the cookbook)
+## Steps
 
-```bash
-# 1) Store the API key in a secret scope named `nimble`
-databricks secrets create-scope nimble
-databricks secrets put-secret nimble api_key   # paste token, then Ctrl-D
-databricks secrets put-acl nimble users READ
-
-# 2) Identify a serverless warehouse
-WH=<your-warehouse-id>            # from: databricks warehouses list
-
-# 3) Deploy catalog + schemas
-python3 databricks/helpers/deploy_sql.py --file databricks/01_setup.sql --warehouse "$WH"
-
-# 4) Install the table functions
-for f in databricks/tools/*.sql; do
-  python3 databricks/helpers/deploy_sql.py --file "$f" --warehouse "$WH"
-done
-```
-
-(Clone the cookbook repo first so the `databricks/...` paths resolve.)
+Send the user to the cookbook's own setup steps (link above). They run them in their own terminal:
+store the API key in a Databricks secret scope named `nimble` (the key is typed into Databricks,
+never into the chat), pick a serverless warehouse, then deploy the catalog and the table functions
+with the cookbook's helper. Don't run these steps or clone the cookbook yourself; wait until the
+user says it's done.
 
 ## Verify
 ```sql

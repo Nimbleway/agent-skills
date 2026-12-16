@@ -23,9 +23,9 @@ python3 -c "from playwright.sync_api import sync_playwright; print('playwright: 
 | Cost     | Paid (Nimble)                          | Free (open source)                                      |
 | Style    | Agent-based — describe what to find    | Script-based — write what to run                        |
 | Best for | Complex investigations, needs judgment | Simple selector/XHR discovery                           |
-| Install  | `npm i -g @nimbleway/browser-use-cli`  | `pip install playwright && playwright install chromium` |
+| Install  | The user installs it themselves        | The user installs it from https://playwright.dev/python/docs/intro |
 
-**Rule:** Use browser-use if installed. Fall back to Playwright if not.
+**Rule:** Use browser-use if installed. Fall back to Playwright if not. If neither is installed, ask the user to install one; don't install it yourself.
 
 ---
 

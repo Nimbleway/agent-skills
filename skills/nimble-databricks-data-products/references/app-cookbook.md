@@ -33,7 +33,7 @@ Use an app (vs. just a dashboard) when the user wants an interactive, branded, s
    `npm run typegen` (needs the warehouse running) → generates `shared/appkit-types/analytics.d.ts`.
    Read those generated types and use the exact field names in the UI.
 4. **UI** (`client/src/…`) — build a single Explorer page driven by filters; see the patterns below.
-5. **Branding** — see `references/branding.md` (logo into `client/public/`, header + footer).
+5. **Branding** — see `references/branding.md` (header + footer).
 6. **Validate** → `databricks apps validate` (typecheck + lint + build + smoke test). Fix all.
 7. **Deploy** → `databricks apps deploy` → wait for `app_status: RUNNING`; the URL is printed.
    Confirm: `databricks apps get <app-name> -o json | jq '{url, app:.app_status.state}'`.
