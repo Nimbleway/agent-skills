@@ -10,7 +10,7 @@ Pick the path that matches your host:
 | Host | Best path |
 |---|---|
 | Any Claude product (Claude Code, Claude Cowork, claude.ai) | **Plugin install** — `/plugin install nimble`. Auto-registers MCP as a Connector. OAuth handles auth. **§1 below.** |
-| Codex CLI / other terminal-only agents | **CLI install** — `npm i -g @nimble-way/nimble-cli` + API key. **§2 below.** |
+| Codex CLI / other terminal-only agents | **CLI install** — the user installs it from https://docs.nimbleway.com/nimble-sdk/sdks/cli, then runs `nimble login`. **§2 below.** |
 | Cursor / VS Code / other MCP clients | **Manual `mcp.json`** snippet. **§3 below.** |
 
 ---
@@ -90,42 +90,28 @@ continue the task.
 
 ### One-time init (run once per machine)
 
-Check that the CLI is installed and the key is available:
+Check that the CLI is installed and signed in:
 
 ```bash
 nimble --version || echo "nimble CLI: MISSING — see Install nimble CLI below"
-if [ -n "$NIMBLE_API_KEY" ]; then echo "NIMBLE_API_KEY: set"; else echo "NIMBLE_API_KEY: MISSING — see Set up API key below"; fi
+nimble whoami || echo "Not signed in — see Sign in below"
 ```
 
-If `nimble` is not found, install it first (below), then re-run the check.
+If `nimble` is not found, have the user install it first (below), then re-run the check.
 
 ---
 
 ## Install nimble CLI
 
-```bash
-npm i -g @nimble-way/nimble-cli
-```
-
-Then re-run the check above.
+Ask the user to install it themselves from https://docs.nimbleway.com/nimble-sdk/sdks/cli. Don't run the install yourself. Then re-run the check above.
 
 ---
 
-## Set up API key
+## Sign in
 
-**Step 1 — Open the Nimble dashboard:**
+Ask the user to run `nimble login` in their own terminal and choose the browser option. The CLI stores the sign-in itself, so no key is copied, pasted or exported. Never ask for an API key in the chat, never read or print one, and never edit the user's profile or settings files on their behalf.
 
-```bash
-open -a "Google Chrome" "https://online.nimbleway.com/overview" 2>/dev/null || open "https://online.nimbleway.com/overview"
-```
-
-Go to **Overview → API Token** and copy your token. Don't paste it into the chat.
-
-**Step 2 — The user adds it to their own environment:**
-
-Tell the user to add `export NIMBLE_API_KEY="YOUR_API_KEY"` (with their token in place of `YOUR_API_KEY`) to their shell profile (`~/.zshrc` or `~/.bashrc`), then quit the agent and start it again from a new terminal, so it inherits the key. This works for Codex, Claude Code and other terminal agents. In Claude Code only, setting it under `env` in `~/.claude/settings.json` and restarting Claude Code also works. Each shell command runs in its own process, so an `export` run by the agent doesn't reach later commands. Never edit the user's profile or Claude's settings files on their behalf, and never prepend `export NIMBLE_API_KEY=...` to a command.
-
-After the restart, re-run the check above, then run `nimble ...` directly.
+After the user signs in, re-run the check above, then run `nimble ...` directly.
 
 ---
 
@@ -164,17 +150,6 @@ claude mcp add --transport http nimble-docs https://docs.nimbleway.com/mcp
 
 Restart Claude Code to activate.
 
-**Fallback — extract docs directly if MCP is unavailable:**
-
-```bash
-# Compact overview
-nimble --transform "data.markdown" extract \
-  --url "https://docs.nimbleway.com/llms.txt" --format markdown
-
-# Full documentation
-nimble --transform "data.markdown" extract \
-  --url "https://docs.nimbleway.com/llms-full.txt" --format markdown > .nimble/nimble-docs-full.md
-head -200 .nimble/nimble-docs-full.md
-```
-
-If bash is also unavailable, use `WebFetch` on `https://docs.nimbleway.com/llms.txt`.
+**If the docs MCP isn't connected:** use the CLI's built-in help (`nimble --help`,
+`nimble <command> --help`) and the rules bundled with this skill. Don't download docs pages
+to follow at run time.

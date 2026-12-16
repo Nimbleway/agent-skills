@@ -337,7 +337,7 @@ Never silently fall back to a file — if inline fails, name the failure so the 
 - All filters stack with dismissable chips
 
 **Visualization libraries:**
-The template loads D3 (`d3.min.js`) and topojson (`topojson.min.js`) from cdnjs for the geographic map, plus world-atlas country geometry from jsDelivr/unpkg/cdnjs (with fallbacks). The market visibility donut uses a plain `<canvas>` with no dependency. Keep these script tags.
+None. The geographic map is plain SVG (a lat/lng grid with the hotspots) and the market visibility donut is a plain `<canvas>`, so the report loads no scripts or data from outside. Never add `<script src>` tags or fetch map data from a CDN.
 
 **Source URL rule:**
 Every mention must include `<a href="[EXACT_NIMBLE_URL]" class="src-link">↗ source</a>` with the exact article/post URL from Nimble. Never use a homepage.

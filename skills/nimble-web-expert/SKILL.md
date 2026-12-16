@@ -14,7 +14,7 @@ description: |
   - Web search and research (8 focus modes)
   - Bulk crawling website sections
 
-  Must be pre-installed and authenticated. Run `nimble --version` to verify (>= 1.2.0).
+  Must be pre-installed and authenticated. Run `nimble --version` to verify (>= 1.4.0, the first with `nimble login` and `nimble whoami`).
 allowed-tools:
   - Bash(nimble:*)
   - Bash(claude mcp list)
@@ -77,7 +77,7 @@ User request: $ARGUMENTS
 - **Never answer from training data.** Live prices, current news, today's listings → always fetch via Nimble. If unavailable, say so.
 - **AskUserQuestion at every meaningful choice.** Header ≤12 chars, 2–4 options, label 1–5 words, recommended option first. Never present choices as numbered prose.
 - **Save all outputs to `.nimble/`.** Never leave extraction results in memory only.
-- **Pick the transport BEFORE working.** With bash, `nimble --version` + `NIMBLE_API_KEY` confirms the CLI path; otherwise, if `mcp__plugin_nimble_nimble__*` tools are listed, the MCP is connected — run the call the task needs directly, with no probe. If any Nimble server lists `nimble_agents_list` (the plugin's or the claude.ai Nimble connector's), the user is signed in: use that server. Otherwise, if the plugin lists only `nimble_search` and `nimble_extract`, the user is on Nimble's free tier, signed out: Search and Extract work up to a daily free limit. When the task needs a tool that isn't listed, give the sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Never call a tool that isn't listed to probe or trigger sign-in. Daily-limit notices and sign-in requests after them: `rules/setup.md` → "Signed out on `/free`". Any other auth/not-connected error → follow `rules/setup.md`.
+- **Pick the transport BEFORE working.** With bash, `nimble --version` + `nimble whoami` confirms the CLI path; otherwise, if `mcp__plugin_nimble_nimble__*` tools are listed, the MCP is connected — run the call the task needs directly, with no probe. If any Nimble server lists `nimble_agents_list` (the plugin's or the claude.ai Nimble connector's), the user is signed in: use that server. Otherwise, if the plugin lists only `nimble_search` and `nimble_extract`, the user is on Nimble's free tier, signed out: Search and Extract work up to a daily free limit. When the task needs a tool that isn't listed, give the sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Never call a tool that isn't listed to probe or trigger sign-in. Daily-limit notices and sign-in requests after them: `rules/setup.md` → "Signed out on `/free`". Any other auth/not-connected error → follow `rules/setup.md`.
 - **No working CLI and no connected MCP → stop.** Do not fall back to WebFetch, WebSearch, curl, or `dangerouslyDisableSandbox`. If the plugin is installed but the connector isn't connected (typical Cowork / claude.ai), surface the verbatim connect steps from `rules/setup.md` and stop; if no plugin at all, follow the install flow in `rules/setup.md`.
 - **If a tool hands back an OAuth "Authorize" link instead of data, present it exactly as given and stop.** Never invent a "paste the URL back" / "I'll complete the connection" step — none exists — and never claim tools "will activate" then call them in the same turn. Wait for the user to authorize, then retry.
 
@@ -110,14 +110,14 @@ Extract Templates and Web Search Agents are distinct — an Extract Template is 
 Pick CLI or MCP at session start — same skill, two transports. Once a transport is selected, stick with it for the session and don't re-probe on every command.
 
 ```bash
-nimble --version && echo "${NIMBLE_API_KEY:+API key: set}"        # CLI path
+nimble --version && nimble whoami                                 # CLI path
 # OR (fallback when shell isn't available)
 claude mcp list 2>/dev/null | grep -q "nimble" && echo "MCP: ok"  # plugin MCP
 ```
 
-- **CLI ready** (version + API key both print) → proceed to [Step 0](#analyze--route), use `nimble ...` commands.
+- **CLI ready** (version prints and `whoami` succeeds) → proceed to [Step 0](#analyze--route), use `nimble ...` commands.
 - **MCP connected** (no CLI, but plugin is installed) → proceed to [Step 0](#analyze--route), use `mcp__plugin_nimble_nimble__*` tools instead.
-- **Neither** → load `rules/setup.md` for the environment-aware install flow. Any Claude product (Code, Cowork, claude.ai) → `/plugin install nimble`. Codex or other terminal-only agents → `npm i -g @nimble-way/nimble-cli`. Cursor / VS Code / generic MCP clients → paste the `mcp.json` snippet.
+- **Neither** → load `rules/setup.md` for the environment-aware install flow. Any Claude product (Code, Cowork, claude.ai) → `/plugin install nimble`. Codex or other terminal-only agents → the user installs the CLI from https://docs.nimbleway.com/nimble-sdk/sdks/cli, then runs `nimble login`. Cursor / VS Code / generic MCP clients → paste the `mcp.json` snippet.
 
 **If bash is denied:** you're in a Cowork-like / MCP-only host. Use `mcp__plugin_nimble_nimble__*` tools. If they are listed, the MCP is connected: run the call the task needs directly, with no probe. If the task needs a tool that isn't listed (only `nimble_search` and `nimble_extract` = free tier, signed out), give the one-line sign-in instruction from [Core principles](#core-principles) and wait — never call an unlisted tool. If a listed tool returns an OAuth authorization URL, present the link as given and stop — never invent an auth-completion flow. If it returns a plain auth error with no link, follow the connector steps in `rules/setup.md`. If no Nimble tools are listed, follow `rules/setup.md`. **Never substitute WebFetch, WebSearch, curl, or any other tool for Nimble operations.**
 

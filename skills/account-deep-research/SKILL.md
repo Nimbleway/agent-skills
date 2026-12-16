@@ -53,7 +53,7 @@ For more than a handful of accounts to enrich or a list headed for a CRM, hand o
 
 ## 3. Get the agent into the account (reuse first)
 
-**Signed out on the free tier.** If `NIMBLE_API_KEY` is not set and `nimble_search` is listed but `nimble_agents_list` is not, Web Search Agents come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
+**Signed out on the free tier.** If the CLI is not signed in (`nimble whoami` fails, or there is no shell) and `nimble_search` is listed but `nimble_agents_list` is not, Web Search Agents come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
 
 Check in this order and stop at the first hit:
 
@@ -71,14 +71,13 @@ nimble_agents_create(
   skill=<skill>, output_schema=<output_schema>, suggested_questions=<suggested_questions>)
 ```
 
-REST (any language, `NIMBLE_API_KEY` from the environment, never printed):
+CLI (signed in with `nimble login`; the agent definition goes in as JSON on stdin):
 
 ```bash
 jq '{agent_name, display_name, description, use_case, effort, skill, output_schema, suggested_questions}
     | with_entries(select(.value != null))' \
   agents/gtm-buying-trigger-monitor.json |
-curl -s -X POST https://sdk.nimbleway.com/v2/agents \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" -d @-
+nimble agents create
 ```
 
 Create each agent once and reuse it. A new agent per account loses the agent's learned context (which sources and retrieval patterns worked) and clutters the account.

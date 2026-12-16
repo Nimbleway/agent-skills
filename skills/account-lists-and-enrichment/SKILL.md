@@ -21,7 +21,7 @@ They find different things. In Nimble's GTM guide, the agent found a company thr
 
 ## 1. Get the agents into the account
 
-**Signed out on the free tier.** If `NIMBLE_API_KEY` is not set and `nimble_search` is listed but `nimble_agents_list` is not, Web Search Agents come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
+**Signed out on the free tier.** If the CLI is not signed in (`nimble whoami` fails, or there is no shell) and `nimble_search` is listed but `nimble_agents_list` is not, Web Search Agents come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
 
 These skills use six agents. Check in this order: an agent with the same `agent_name` already in the account (`nimble_agents_list`) → the Nimble gallery (`nimble_agent_templates_list`, then `nimble_agents_create(template=<name>, agent_name=<name>)`) → the bundled spec.
 
@@ -34,7 +34,7 @@ These skills use six agents. Check in this order: an agent with the same `agent_
 | `account-enrichment` | Firmographics on one domain: legal name, HQ, industry, ownership, headcount, funding, leaders, tech stack | yes | `account-deep-research/agents/account-enrichment.json` |
 | `decision-maker-identification` | Who holds named roles at an account now | yes | `account-deep-research/agents/decision-maker-identification.json` |
 
-The bundled specs ship in the `account-deep-research` skill of this repo. If only this skill is installed, read them from `https://raw.githubusercontent.com/Nimbleway/agent-skills/main/skills/account-deep-research/agents/<agent_name>.json`. All six are in the **Go-to-market** section of the Nimble gallery, so `nimble_agents_create(template=<name>, agent_name=<name>)` works for each; use the bundled spec only if the gallery does not list one. Create each agent once and reuse it; never one agent per account.
+The bundled specs ship in the `account-deep-research` skill of this repo. If only this skill is installed, use the gallery template; don't download specs from GitHub. All six are in the **Go-to-market** section of the Nimble gallery, so `nimble_agents_create(template=<name>, agent_name=<name>)` works for each; use the bundled spec only if the gallery does not list one. Create each agent once and reuse it; never one agent per account.
 
 **People at those accounts.** Once the account list is final, `people-research` finds the contacts: `people-discovery` for people who match a role and seniority across the list, `buying-committee-map` for the committee at one target account, and `contact-job-change-monitor` to keep the contact list current.
 
@@ -68,14 +68,12 @@ Send the rows you have in `input_data`, with the fields to fill set to `null`. Y
 **Batch size is the lever** for array-root agents. At `high`, about 5 rows with 6 researched fields per run; 10 rows with 2 or 3 fields; 1 to 3 rows at `x-high` for hard fields (financials of private companies, named executives). The hard cap is 20 rows and 200 input cells, but a 10-row, 6-field batch at `high` once ran 21 minutes and researched only half its rows.
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/agents/runs \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{
+echo '{
     "agent_name": "gtm-account-enrichment",
     "input": "Enrich this CRM account into a current company profile. Resolve it from its domain (eve.legal), not its name.",
     "input_data": {"company_name": "Eve", "domain": "eve.legal", "headquarters": null,
                    "employee_count": null, "last_round": null, "leadership": null, "currently_hiring": null}
-  }'
+  }' | nimble agents run
 ```
 
 Then poll `GET /v2/agents/{agent_id}/runs/{run_id}` while `is_active` and read `GET .../runs/{run_id}/result` (MCP: `nimble_agents_run` → `nimble_agents_run_status`). For more than a few batches, write a small loop rather than calling tools one by one:

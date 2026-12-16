@@ -11,6 +11,7 @@
   "repository": "https://github.com/Nimbleway/agent-skills",
   "license": "MIT",
   "privacyPolicyUrl": "https://www.nimbleway.com/privacy-policy",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "nimble",
     "web-extraction",
