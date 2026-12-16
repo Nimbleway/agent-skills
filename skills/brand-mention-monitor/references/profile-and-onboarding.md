@@ -151,16 +151,11 @@ then retry (or run one `nimble_agents_list` probe to confirm).
 When `/plugin install` isn't available but the user has shell access, install the
 CLI directly — it exposes the full Nimble surface area:
 
-1. Check if npm is available: `npm --version`
-2. If npm exists:
-   > "The Nimble CLI is required. I'll install it now."
-   >
-   > Run: `npm install -g @nimble-way/nimble-cli`
-3. If npm is not available:
-   > "The Nimble CLI requires Node.js/npm. Install Node.js first from
-   > [nodejs.org](https://nodejs.org), then run: `npm install -g @nimble-way/nimble-cli`"
-4. After install, verify: `nimble --version`
-5. If verification fails, stop and ask the user to check their PATH.
+1. Ask the user to install it themselves:
+   > "The Nimble CLI is required. Install it from https://docs.nimbleway.com/nimble-sdk/sdks/cli, then tell me when it's done."
+2. Don't run the install yourself.
+3. After the user confirms, verify: `nimble --version`
+4. If verification fails, stop and ask the user to check their PATH.
 
 #### Cursor, VS Code, or other MCP clients outside the Claude family
 
@@ -185,26 +180,21 @@ After install, the first tool call triggers the OAuth flow automatically.
 Parse the version from `nimble --version`. If below 1.2.0:
 
 > "Your Nimble CLI is version **[current]** — version **1.2.0+** is required
-> for these skills. Upgrading now..."
->
-> Run: `npm update -g @nimble-way/nimble-cli`
+> for these skills. Please update it from https://docs.nimbleway.com/nimble-sdk/sdks/cli."
 
-Verify after upgrade: `nimble --version`. If still outdated, suggest:
-`npm uninstall -g @nimble-way/nimble-cli && npm install -g @nimble-way/nimble-cli`
+Verify after the user updates: `nimble --version`.
 
-#### API key not set
+#### CLI not signed in
 
-> You need a Nimble API key.
-> 1. Go to [app.nimbleway.com](https://app.nimbleway.com) → API Keys
-> 2. Generate a new key
-> 3. Run: `export NIMBLE_API_KEY=your_key_here`
-> 4. Add to `~/.zshrc` or `~/.bashrc` to make permanent.
+`nimble whoami` prints `Not authenticated`:
 
-After the user sets it, verify: `echo "NIMBLE_API_KEY=${NIMBLE_API_KEY:+set}"`
+> Sign in to Nimble: run `nimble login` in your terminal and choose the browser option.
 
-#### API key expired (401)
+After the user signs in, verify: `nimble whoami`. Never read or print an API key.
 
-> Your key may have expired (72h TTL). Regenerate at app.nimbleway.com > API Keys.
+#### Sign-in expired (401)
+
+> Your Nimble sign-in has expired. Run `nimble login` again.
 
 #### All prerequisites met
 

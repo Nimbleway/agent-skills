@@ -15,7 +15,8 @@ name: Plugin packaging
 #   - check-directory-policy.py fails on what the Claude plugin directory refuses:
 #     sub-agents that skip approvals, broad Bash pre-approvals, pre-approved installs or
 #     instructions fetched at run time, Skill/Task/Agent/WebFetch entries
-#     in allowed-tools, a CLAUDE.md at the plugin root, and a missing privacyPolicyUrl.
+#     in allowed-tools, reading NIMBLE_API_KEY from the environment, a shown CLI install
+#     command, a CLAUDE.md at the plugin root, and a missing privacyPolicyUrl.
 #
 # Neither needs secrets nor makes network calls. They run on `pull_request` (not
 # `pull_request_target`) with a read-only token, so a fork PR cannot reach anything

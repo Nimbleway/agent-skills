@@ -3,8 +3,9 @@
 
 Checks: approval-skipping sub-agent modes, broad Bash pre-approvals and
 Skill/Task/Agent/WebFetch entries and pre-approved installs in skill allowed-tools,
-instructions or specs fetched from the web at run time, a CLAUDE.md at the plugin root, and
-a missing privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
+instructions or specs fetched from the web at run time, reading the API key from the user's
+environment, a shown Nimble CLI install command, a CLAUDE.md at the plugin root, and a missing
+privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
 """
 import json
 import re
@@ -18,6 +19,10 @@ BROAD = {"python", "python3", "node", "bash", "sh", "zsh", "npm", "npx", "uv", "
 # Pre-approving any of these lets the agent download and run a program without asking.
 INSTALL = re.compile(r"Bash\((npm (i|install|exec)|npx|pnpm (add|dlx)|yarn (add|dlx)|pip3? install|pipx|uvx?|brew install|curl|wget|bunx)\b")
 # Instructions or specs read from the web at run time can change after review.
+# The plugin must not read a credential from the user's machine; the CLI and MCP sign in themselves.
+KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_KEY|getenv\([\"']NIMBLE_API_KEY")
+# Point users to the install instructions instead of showing a download-and-run command.
+CLI_INSTALL = re.compile(r"(npm|pnpm|yarn|bun) (i|install|add|update|uninstall)\b.*@nimble-way/nimble-cli")
 REMOTE = re.compile(r"\bfollow\s+`?https?://|raw\.githubusercontent\.com/Nimbleway/\S+\.(md|json|txt|sh|py)\b|docs\.nimbleway\.com/llms(-full)?\.txt")
 
 
@@ -32,12 +37,17 @@ def allowed_tools(skill_md: Path):
 
 def main() -> int:
     errors = []
-    for path in sorted(ROOT.glob("skills/**/*.md")) + sorted((ROOT / "_shared").glob("*.md")):
+    docs = [ROOT / "AUTH.md", ROOT / "README.md"] + sorted((ROOT / ".claude").glob("*.md")) + sorted(ROOT.glob("agents/**/*"))
+    for path in sorted(ROOT.glob("skills/**/*.md*")) + sorted((ROOT / "_shared").glob("*.md")) + [d for d in docs if d.is_file()]:
         for n, line in enumerate(path.read_text().splitlines(), 1):
             if "bypassPermissions" in line:
                 errors.append(f"{path.relative_to(ROOT)}:{n}: sub-agents must not skip approvals (bypassPermissions)")
             if REMOTE.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: instructions or specs fetched from the web at run time; ship them in the plugin")
+            if KEY_READ.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth")
+            if CLI_INSTALL.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: shows a CLI install command; link the install instructions instead")
     for skill_md in sorted(ROOT.glob("skills/*/SKILL.md")):
         for entry in allowed_tools(skill_md):
             rel = skill_md.relative_to(ROOT)

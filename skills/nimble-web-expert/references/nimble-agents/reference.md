@@ -24,8 +24,8 @@ single known page can be parsed directly, prefer an Extract Template
 (`references/nimble-extract-templates/reference.md`); for raw results to work from, use
 `nimble search`.
 
-Requires **Nimble CLI 1.2.0+**. REST/SDK surface: `POST /v2/agents/*`. Credentials: read
-`NIMBLE_API_KEY` from the environment only — never echo, log, or paste a key into a prompt,
+Requires **Nimble CLI 1.2.0+**. REST/SDK surface: `POST /v2/agents/*`. Credentials: the CLI's
+own sign-in (`nimble login`) — never read, echo, log, or paste a key into a prompt,
 params, or output.
 
 ## Table of Contents

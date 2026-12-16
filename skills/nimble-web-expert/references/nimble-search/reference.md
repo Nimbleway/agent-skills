@@ -98,7 +98,7 @@ nimble --transform "results.#.url" search --query "React tutorials" --search-dep
 
 ```python
 from nimble_python import Nimble
-nimble = Nimble(api_key=os.environ["NIMBLE_API_KEY"])
+nimble = Nimble(api_key="YOUR_API_KEY")
 
 # Fast depth — best default for AI agent use
 resp = nimble.search(query="React server components", search_depth="fast")

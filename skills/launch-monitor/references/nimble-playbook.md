@@ -25,7 +25,7 @@ session and stick with it; don't re-probe on every command.
 
 | Check | If it works | What to use |
 |---|---|---|
-| `nimble --version` (>= 1.2.0) and `NIMBLE_API_KEY` is set | CLI is ready | Bash `nimble ...` commands |
+| `nimble --version` (>= 1.2.0) and `nimble whoami` succeeds | CLI is ready | Bash `nimble ...` commands |
 | Any Nimble server lists `nimble_agents_list` (the plugin's `mcp__plugin_nimble_nimble__*` or the claude.ai Nimble connector's) | Signed in. The plugin (`/free`) and the claude.ai connector (`/mcp`) can both be loaded | That server's tools. Check this before the free-tier row |
 | No Nimble server lists `nimble_agents_list`, and the plugin lists only `nimble_search` and `nimble_extract` | Nimble's **free tier, signed out**: Search and Extract work up to a daily free limit | Use them. If the task needs Web Search Agents, Extract Templates, Crawl or Map, give the user this sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." With no interactive user (`claude -p`, scheduled runs), say the step needs sign-in and continue on Search and Extract instead of waiting. Signed out, Search ignores `focus`, `search_depth`, `include_answer` and `full_content` without an error, so a `--focus news` or social search quietly runs as a general one: leave those options out, set `time_range` or `start_date` for news, and read cited pages with Extract for full content or a closed fact. If the task needs a social or shopping focus, give the sign-in line and wait. At the daily free limit, Search or Extract returns the server's own notice once: relay it as given, including its sign-up link, and don't add a second sign-in line. A sign-in request after that means the connector is connected: give the sign-in line, not the connector steps below. Never call a tool that isn't listed |
 | `claude mcp list 2>/dev/null \| grep -q "nimble"` (or first `mcp__plugin_nimble_nimble__*` call succeeds) | Plugin MCP is connected | `mcp__plugin_nimble_nimble__*` tools |
@@ -88,10 +88,7 @@ this hint verbatim and stop:
 > Installs the Nimble plugin. The `.mcp.json` inside the plugin auto-registers as a Connector in `Customize → Connectors`. Search and Extract work right away; sign in for free for the rest — no API key needed.
 >
 > **Codex CLI or other terminal agents (shell access, no `/plugin`):**
-> ```
-> npm i -g @nimble-way/nimble-cli
-> ```
-> Then `export NIMBLE_API_KEY=<key>` and re-run. See `references/profile-and-onboarding.md` for the full install flow.
+> Install the Nimble CLI from https://docs.nimbleway.com/nimble-sdk/sdks/cli, run `nimble login`, and re-run. See `references/profile-and-onboarding.md` for the full install flow.
 >
 > **Cursor, VS Code, or any other MCP client:**
 > Paste this into your MCP settings (`.cursor/mcp.json` or host equivalent):
@@ -540,7 +537,7 @@ Don't narrate individual tool calls.
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `NIMBLE_API_KEY not set` | Missing API key | See `profile-and-onboarding.md` |
+| `Not authenticated. Run 'nimble login'` | CLI not signed in | Ask the user to run `nimble login`; see `profile-and-onboarding.md` |
 | `401 Unauthorized` | Expired key | Regenerate at app.nimbleway.com |
 | `429 Too Many Requests` | Rate limit | Fewer simultaneous calls |
 | `timeout` | Slow response | Retry once, then skip |
