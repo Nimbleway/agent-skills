@@ -174,8 +174,6 @@ Say these once during onboarding, briefly, then apply them silently:
 
 ## Reference
 
-- Docs index: https://docs.nimbleway.com/llms.txt
-- Agent setup (general): https://docs.nimbleway.com/agent-onboarding.md
-- Credentials for agents: https://nimbleway.com/auth.md
+- Docs for the user: https://docs.nimbleway.com
 - GTM guide with code: https://www.nimbleway.com/blog/building-gtm-agents-three-use-cases-with-nimbles-apis
 - Pricing and usage: the Usage page in the Nimble dashboard

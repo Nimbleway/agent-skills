@@ -170,7 +170,5 @@ Say these once during onboarding, briefly, then apply them silently:
 
 ## Reference
 
-- Docs index: https://docs.nimbleway.com/llms.txt
-- Agent setup (general): https://docs.nimbleway.com/agent-onboarding.md
-- Credentials for agents: https://nimbleway.com/auth.md
+- Docs for the user: https://docs.nimbleway.com
 - Pricing and usage: the Usage page in the Nimble dashboard

@@ -164,17 +164,6 @@ claude mcp add --transport http nimble-docs https://docs.nimbleway.com/mcp
 
 Restart Claude Code to activate.
 
-**Fallback — extract docs directly if MCP is unavailable:**
-
-```bash
-# Compact overview
-nimble --transform "data.markdown" extract \
-  --url "https://docs.nimbleway.com/llms.txt" --format markdown
-
-# Full documentation
-nimble --transform "data.markdown" extract \
-  --url "https://docs.nimbleway.com/llms-full.txt" --format markdown > .nimble/nimble-docs-full.md
-head -200 .nimble/nimble-docs-full.md
-```
-
-If bash is also unavailable, use `WebFetch` on `https://docs.nimbleway.com/llms.txt`.
+**If the docs MCP isn't connected:** use the CLI's built-in help (`nimble --help`,
+`nimble <command> --help`) and the rules bundled with this skill. Don't download docs pages
+to follow at run time.

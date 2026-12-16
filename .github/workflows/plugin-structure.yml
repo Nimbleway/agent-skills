@@ -13,7 +13,8 @@ name: Plugin packaging
 #     OpenAI reads, including asset dimensions and brand-color contrast, which a JSON
 #     parse and the tree check both pass straight over.
 #   - check-directory-policy.py fails on what the Claude plugin directory refuses:
-#     sub-agents that skip approvals, broad Bash pre-approvals or Skill/Task/Agent entries
+#     sub-agents that skip approvals, broad Bash pre-approvals, pre-approved installs or
+#     instructions fetched at run time, Skill/Task/Agent/WebFetch entries
 #     in allowed-tools, a CLAUDE.md at the plugin root, and a missing privacyPolicyUrl.
 #
 # Neither needs secrets nor makes network calls. They run on `pull_request` (not

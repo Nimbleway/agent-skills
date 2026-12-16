@@ -34,7 +34,7 @@ These skills use six agents. Check in this order: an agent with the same `agent_
 | `account-enrichment` | Firmographics on one domain: legal name, HQ, industry, ownership, headcount, funding, leaders, tech stack | yes | `account-deep-research/agents/account-enrichment.json` |
 | `decision-maker-identification` | Who holds named roles at an account now | yes | `account-deep-research/agents/decision-maker-identification.json` |
 
-The bundled specs ship in the `account-deep-research` skill of this repo. If only this skill is installed, read them from `https://raw.githubusercontent.com/Nimbleway/agent-skills/main/skills/account-deep-research/agents/<agent_name>.json`. All six are in the **Go-to-market** section of the Nimble gallery, so `nimble_agents_create(template=<name>, agent_name=<name>)` works for each; use the bundled spec only if the gallery does not list one. Create each agent once and reuse it; never one agent per account.
+The bundled specs ship in the `account-deep-research` skill of this repo. If only this skill is installed, use the gallery template; don't download specs from GitHub. All six are in the **Go-to-market** section of the Nimble gallery, so `nimble_agents_create(template=<name>, agent_name=<name>)` works for each; use the bundled spec only if the gallery does not list one. Create each agent once and reuse it; never one agent per account.
 
 **People at those accounts.** Once the account list is final, `people-research` finds the contacts: `people-discovery` for people who match a role and seniority across the list, `buying-committee-map` for the committee at one target account, and `contact-job-change-monitor` to keep the contact list current.
 
