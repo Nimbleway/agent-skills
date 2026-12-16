@@ -86,7 +86,7 @@ re-run for fresh positions?"
 **Previous positions for deltas:** for each keyword, use its entry in the latest
 snapshot where `checked` is `true`. If that snapshot didn't check it, use the newest older
 snapshot that did, or treat it as new if none did. A skipped keyword never becomes a
-baseline of "not ranked".
+baseline of "not ranked". An entry without `checked` (saved before this field existed) counts as checked.
 
 Inform the user which mode was selected:
 - "First rank check for **[domain]** — establishing baseline positions."
@@ -241,7 +241,7 @@ and `"ranking_url": null`.
 
 For keywords that weren't checked this run (failed or declined searches), record
 `"checked": false` with `"position": null`. `null` then means "not in the top 20" only
-when `checked` is `true`. `keywords_ranked` counts checked keywords only.
+when `checked` is `true`. `keywords_ranked` counts checked keywords only. An entry without `checked` (saved before this field existed) counts as checked.
 
 **Canonical keyword list** — `~/.nimble/memory/seo/rank-snapshots/{domain}/keywords.json`:
 
