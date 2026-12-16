@@ -135,7 +135,8 @@ per the Scaled Execution pattern in `references/nimble-playbook.md`.
 
 **Fallback:** If an agent fails, returns empty, or returns error records for some pages,
 re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
-`references/nimble-playbook.md`. A page that was never examined
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A page that was never examined
 is unknown, not missing: never count it as absent coverage.
 
 ### Step 5: Topic Modeling & Normalization

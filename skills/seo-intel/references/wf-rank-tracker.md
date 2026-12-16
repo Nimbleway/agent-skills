@@ -196,7 +196,8 @@ See `references/ai-platform-profiles.md` for the full schema.
 
 **Fallback:** If an agent fails, returns empty, or returns error records for some keywords,
 re-run those keyword searches directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
-`references/nimble-playbook.md`. A keyword that was never examined
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A keyword that was never examined
 is unknown, not missing: never record it as not ranking.
 
 ### Step 6: Snapshot Storage

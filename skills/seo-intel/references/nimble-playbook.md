@@ -514,11 +514,12 @@ When using the Agent tool for parallel research:
   commands." Some agents try WebSearch instead.
 - **Tell agents to report declines** — say "If the user declines a command, don't retry it
   or run a substitute. After your results, add one line per declined command:
-  `DECLINED: <command>`." Only the sub-agent sees the decline, so this line is how the main
-  context learns of it.
+  `DECLINED: <command>`." Agents whose prompt allows JSON only record the item with
+  `"error": "declined"` instead. Only the sub-agent sees the decline, so this is how the
+  main context learns of it.
 - **Fallback on failure** — if any agent returns without results, run those searches
   directly from the main context. Don't leave gaps. The one exception: a command an agent
-  reported as `DECLINED:`, or one the user declined in the main context. Don't run it
+  reported as declined (`DECLINED:` or `"error": "declined"`), or one the user declined in the main context. Don't run it
   again; report that part as skipped.
 
 ## Communication Style
