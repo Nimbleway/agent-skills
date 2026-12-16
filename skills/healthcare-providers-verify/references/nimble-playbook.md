@@ -520,7 +520,8 @@ When using the Agent tool for parallel research:
 - **Fallback on failure** — if any agent returns without results, run those searches
   directly from the main context. Don't leave gaps. The one exception: a command an agent
   reported as declined (`DECLINED:` or `"error": "declined"`), or one the user declined in the main context. Don't run it
-  again; report that part as skipped.
+  again; report that part as skipped. If the user declines an agent launch itself, skip
+  all of that agent's searches too and report them as skipped.
 
 ## Communication Style
 
