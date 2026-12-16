@@ -101,7 +101,7 @@ jobs:
         if: inputs.runtime == 'claude' || inputs.runtime == 'both'
         run: |
           set -euo pipefail
-          npm install -g @anthropic-ai/claude-code@2.1.223 @nimble-way/nimble-cli@1.2.0
+          npm install -g @anthropic-ai/claude-code@2.1.223 @nimble-way/nimble-cli@1.5.0
           command -v claude
           command -v nimble
 
@@ -109,7 +109,7 @@ jobs:
         if: inputs.runtime == 'codex' || inputs.runtime == 'both'
         run: |
           set -euo pipefail
-          npm install -g @openai/codex@0.146.1 @nimble-way/nimble-cli@1.2.0
+          npm install -g @openai/codex@0.146.1 @nimble-way/nimble-cli@1.5.0
           command -v codex
           command -v nimble
           codex --version

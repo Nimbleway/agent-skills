@@ -14,7 +14,7 @@ description: |
   - Web search and research (8 focus modes)
   - Bulk crawling website sections
 
-  Must be pre-installed and authenticated. Run `nimble --version` to verify (>= 1.2.0).
+  Must be pre-installed and authenticated. Run `nimble --version` to verify (>= 1.4.0, the first with `nimble login` and `nimble whoami`).
 allowed-tools:
   - Bash(nimble:*)
   - Bash(claude mcp list)

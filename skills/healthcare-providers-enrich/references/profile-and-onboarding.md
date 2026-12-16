@@ -104,7 +104,7 @@ Always confirm: "Got it — removed CompanyX from tracking."
 The transport selection in `nimble-playbook.md` determines whether CLI or MCP is
 active. This section covers the install/upgrade/auth flow when neither is ready.
 
-**Minimum CLI version: 1.2.0**
+**Minimum CLI version: 1.4.0** (the first with `nimble login` and `nimble whoami`)
 
 #### Preferred path — any Claude product (Claude Code, Claude Cowork, claude.ai)
 
@@ -175,11 +175,11 @@ this into their MCP settings (e.g., `.cursor/mcp.json` or the host's equivalent)
 
 After install, the first tool call triggers the OAuth flow automatically.
 
-#### CLI outdated (version < 1.2.0)
+#### CLI outdated (version < 1.4.0)
 
-Parse the version from `nimble --version`. If below 1.2.0:
+Parse the version from `nimble --version`. If below 1.4.0:
 
-> "Your Nimble CLI is version **[current]** — version **1.2.0+** is required
+> "Your Nimble CLI is version **[current]** — version **1.4.0+** is required
 > for these skills. Please update it from https://docs.nimbleway.com/nimble-sdk/sdks/cli."
 
 Verify after the user updates: `nimble --version`.
@@ -198,8 +198,8 @@ After the user signs in, verify: `nimble whoami`. Never read or print an API key
 
 #### All prerequisites met
 
-Only proceed to Company Setup once CLI is installed, version is >= 1.2.0, and API key
-is set. Don't silently skip any check.
+Only proceed to Company Setup once CLI is installed, version is >= 1.4.0, and `nimble whoami`
+succeeds. Don't silently skip any check.
 
 ### Company Setup (2 prompts max)
 
