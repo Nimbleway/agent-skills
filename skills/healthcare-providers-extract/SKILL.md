@@ -22,7 +22,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -32,7 +31,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
@@ -309,7 +307,7 @@ For batch extraction (6+ practices), use `nimble-researcher` agents
 (`agents/nimble-researcher.md`) to parallelize site mapping and extraction.
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 **Spawn pattern:** One agent per practice (or per batch of 3 practices for large
 jobs). Each agent runs Steps 3-5 for its assigned practices and returns structured

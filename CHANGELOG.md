@@ -2,6 +2,28 @@
 
 ## [Unreleased]
 
+### Security
+- **Skills no longer tell Claude to skip permission prompts.** The shared playbook, `CLAUDE.md`, and every skill and `seo-intel` workflow that spawned sub-agents with a bypass permission mode now spawn them with the default mode, so the user still approves each tool call. This was flagged by the Claude plugin directory security scan.
+- **Broad command pre-approvals removed from `allowed-tools`.** `Bash(python3:*)`, `Bash(bash:*)`, `Bash(npm:*)`, `Bash(uv:*)`, `Bash(claude:*)`, `Bash(export:*)`, `Bash(open:*)`, `Bash(gh:*)` and `Bash(databricks:*)` are gone; these commands now ask before running. `nimble-web-expert` and `launch-monitor` pre-approve only `Bash(claude mcp list)` for the connection check.
+- **`nimble-web-expert` setup no longer writes `~/.claude/settings.json`.** It checks the CLI and the key separately, and has the user add the key to their own environment and restart, instead of the agent exporting or saving it.
+- **`plugin.json` links Nimble's privacy policy** (`privacyPolicyUrl`), which the directory requires for a plugin with a remote MCP server.
+- **`Skill` and `Task` removed from `allowed-tools`** in `nimble-web-expert` and `nimble-databricks-data-products`; they pre-approved running any skill or sub-agent.
+- **No download-and-run commands.** `setup.md` no longer ships an `npx -y mcp-remote@latest` config, and the README and onboarding skills link to the skills CLI's own install instructions instead of showing `npx skills add`.
+- **The README's manual MCP install uses browser sign-in** (`claude mcp add` then `/mcp` → Authenticate) instead of an API-key header, so no key is typed on the command line or left in shell history.
+- **Sub-agent fallback respects declined commands.** When a sub-agent returns nothing, the main context still runs those searches, except a command the user explicitly declined, which is reported as skipped. With no interactive user (`claude -p`, scheduled runs), skills run searches from the main context instead of spawning sub-agents.
+- **No python3 in routine steps.** The preflight's 14-days-ago date uses `date`, and the `last_runs` profile update uses `date` plus the Edit tool, so these steps don't need approval now that `Bash(python3:*)` is gone.
+- **Sub-agents report declined commands.** The playbook, `nimble-researcher` and every agent prompt tell sub-agents to add `DECLINED: <command>` after their results, and the fallback skips those commands instead of rerunning them from the main context.
+- **`seo-intel` agents that return JSON record declines inside it** as `"error": "declined"` (content-gap, audit, AI-visibility and SEO extraction prompts), and the workflow fallbacks skip those records.
+- **Declining a sub-agent launch skips its searches.** The playbook fallback no longer runs a declined agent's searches from the main context.
+- **Skill-level fallbacks point to the playbook's declined-command rule** instead of restating it, in `meeting-prep`, `company-deep-dive`, `competitor-positioning`, `local-places` and five `seo-intel` workflows.
+- **`seo-intel` rank tracker keeps unchecked keywords out of trends.** Snapshots mark each keyword `checked`, deltas and position counts use keywords checked in both snapshots, and a skipped keyword keeps its last checked position as the next baseline. Snapshots saved before the `checked` field existed count as checked.
+- **`Agent` removed from `allowed-tools`** in the 13 skills that spawn sub-agents. Each spawn now asks for approval, like any other tool that isn't pre-approved, and the directory check rejects `Agent` (the current name of `Task`).
+- **`nimble-web-expert` key setup works for Codex too.** The user adds the key to their shell profile and restarts the agent from a new terminal; `~/.claude/settings.json` is offered only as a Claude Code alternative.
+- **`seo-intel` workflows don't report unexamined pages as gaps.** The content-gap, keyword-research, rank-tracker, competitor-keywords and site-audit fallbacks rerun pages or keywords an agent returned as errors, and a page that was never examined is treated as unknown rather than missing.
+- **New CI check `scripts/check-directory-policy.py`** fails on sub-agents that skip approvals, broad Bash pre-approvals or `Skill`/`Task`/`Agent` entries in `allowed-tools`, a `CLAUDE.md` at the plugin root, or a missing `privacyPolicyUrl`.
+- **`.gitignore` ignores `.claude/` folders at any depth**, keeping only the root `.claude/CLAUDE.md` tracked.
+- **`CLAUDE.md` moved to `.claude/CLAUDE.md`.** A `CLAUDE.md` at the plugin root isn't loaded for people who install the plugin; Claude Code still loads it from `.claude/` for contributors.
+
 ### Changed
 - **The product name is now "Extract Template" everywhere**, replacing the earlier "Extraction" form. This covers every skill, `_shared/`, the README, `CLAUDE.md`, `CONTRIBUTING.md`, and every plugin manifest's `description`, `longDescription`, and `keywords`. Evals map the old gold `solution` label onto the new name.
 - **Business skills call site-specific scrapers Extract Templates, not WSAs.** `market-finder`, `local-places`, the three `healthcare-providers-*` skills, `competitor-intel`, `competitor-positioning`, `company-deep-dive`, `meeting-prep`, `talent-sourcing`, and the `seo-intel` workflows only ever ran `extract:templates`, yet described those calls as "WSAs", "Web Search Agents", or "agents". "Web Search Agent (WSA)" now refers only to `nimble agents` / `agents:runs`. Command usage is unchanged.

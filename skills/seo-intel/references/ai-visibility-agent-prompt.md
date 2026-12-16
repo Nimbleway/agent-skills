@@ -22,6 +22,8 @@ PLATFORM: {platform}
 
 RULES:
 - Use the **Bash tool** to execute each nimble command.
+- If the user declines a command, don't retry it or run a substitute. Record that query
+  in the JSON with `"error": "declined"`. Write nothing outside the JSON.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
 - Do NOT use WebSearch. Only use nimble CLI commands via Bash.
 - Speed over depth. Parallel everything. Structured output only.

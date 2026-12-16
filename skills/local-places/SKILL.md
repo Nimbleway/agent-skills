@@ -22,17 +22,14 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
-  - Bash(open:*)
   - Read
   - Write
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
@@ -384,7 +381,7 @@ For comprehensive searches (50+ places), use `nimble-researcher` agents
 (`agents/nimble-researcher.md`) to parallelize enrichment.
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 For template calls at scale (11+ entities), tell agents to use `extract:templates batch` instead
 of individual calls. See the Scaled Execution pattern in
 `references/nimble-playbook.md` for tier selection. Pass the discovered template names
@@ -396,7 +393,7 @@ Each agent runs the Phase 2 templates for its batch and returns structured resul
 **Single-batch optimization:** If <= 10 places, run enrichment directly from the
 main context instead of spawning agents -- saves overhead.
 
-**Fallback:** If any agent fails, run those template calls directly from the main context.
+**Fallback:** If any agent fails, run those template calls directly from the main context. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ---
 

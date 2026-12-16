@@ -17,18 +17,13 @@ description: |
   Must be pre-installed and authenticated. Run `nimble --version` to verify (>= 1.2.0).
 allowed-tools:
   - Bash(nimble:*)
-  - Bash(claude:*)
+  - Bash(claude mcp list)
   - Bash(mkdir:*)
   - Bash(cat:*)
   - Bash(head:*)
   - Bash(ls:*)
   - Bash(grep:*)
   - Bash(echo:*)
-  - Bash(python3:*)
-  - Bash(uv:*)
-  - Bash(npm:*)
-  - Bash(open:*)
-  - Bash(export:*)
   - Bash(wait:*)
   # MCP fallback (used when shell isn't available — Cowork, IDE-only hosts):
   - mcp__plugin_nimble_nimble__nimble_search
@@ -57,7 +52,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Task
   - AskUserQuestion
 license: MIT
 metadata:

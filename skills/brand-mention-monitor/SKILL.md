@@ -20,13 +20,11 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
   - Read
   - Write
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway

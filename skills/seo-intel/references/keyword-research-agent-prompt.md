@@ -16,6 +16,8 @@ TOP URLS TO EXTRACT:
 
 RULES:
 - Use the **Bash tool** to execute each nimble command.
+- If the user declines a command, don't retry it or run a substitute. After your results,
+  add one line per declined command: `DECLINED: <command>`.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
 - Max 10 Bash tool calls total. Prioritize extraction over search.
 - For 5+ URLs, use extract-batch instead of individual extract calls.

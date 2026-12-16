@@ -18,6 +18,8 @@ YOUR ASSIGNED URLS ({url_count} pages):
 
 RULES:
 - Use the **Bash tool** to execute each nimble command.
+- If the user declines a command, don't retry it or run a substitute. Record that page
+  with null fields and `"error": "declined"`. Write nothing outside the JSON.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
 - Do NOT use WebSearch. Only use nimble CLI commands via Bash.
 - Speed over depth. Parallel everything. Structured output only.
@@ -156,7 +158,7 @@ Return a single JSON object:
 {{ "domain": "{domain}", "snapshot_date": "{snapshot_date}", "page_count": N,
    "pages": [{{ "url", "title", "h1", "meta_description", "h2_outline": [],
      "h3_h6_outline": [], "internal_anchors": [], "img_alt": [],
-     "word_count", "section", "pub_date" }}],
+     "word_count", "section", "pub_date", "error" }}],
    "themes": [{{ "label", "keywords": [], "page_urls": [], "page_count",
      "hub_url" }}],
    "title_stats": {{ "avg_length", "truncation_rate", "top_keywords": [],

@@ -90,42 +90,14 @@ continue the task.
 
 ### One-time init (run once per machine)
 
-Saves the API key to `~/.claude/settings.json` so Claude Code auto-injects it every session — no exports needed.
+Check that the CLI is installed and the key is available:
 
 ```bash
-python3 -c "
-import json, pathlib, subprocess, os
-
-p = pathlib.Path.home() / '.claude/settings.json'
-d = json.loads(p.read_text()) if p.exists() else {}
-env = d.setdefault('env', {})
-
-# Verify nimble is installed
-try:
-    r = subprocess.run(['nimble', '--version'], capture_output=True, text=True, timeout=5)
-    if r.returncode == 0:
-        print('✓ nimble: ' + r.stdout.strip())
-    else:
-        raise Exception('non-zero exit')
-except:
-    print('✗ nimble not found — install it first:')
-    print('    npm i -g @nimble-way/nimble-cli')
-    exit(1)
-
-# Save API key
-key = env.get('NIMBLE_API_KEY') or os.environ.get('NIMBLE_API_KEY', '')
-if key and not env.get('NIMBLE_API_KEY'):
-    env['NIMBLE_API_KEY'] = key
-    print('✓ Saved NIMBLE_API_KEY to ~/.claude/settings.json')
-print('NIMBLE_API_KEY: ' + ('set' if key else 'MISSING — see API key setup below'))
-p.write_text(json.dumps(d, indent=2))
-if key:
-    print()
-    print('✓ Init complete. Restart Claude Code to activate.')
-"
+nimble --version || echo "nimble CLI: MISSING — see Install nimble CLI below"
+if [ -n "$NIMBLE_API_KEY" ]; then echo "NIMBLE_API_KEY: set"; else echo "NIMBLE_API_KEY: MISSING — see Set up API key below"; fi
 ```
 
-**After running init → restart Claude Code.** The key is auto-injected from that point on.
+If `nimble` is not found, install it first (below), then re-run the check.
 
 ---
 
@@ -135,7 +107,7 @@ if key:
 npm i -g @nimble-way/nimble-cli
 ```
 
-Then re-run the init script above.
+Then re-run the check above.
 
 ---
 
@@ -147,26 +119,13 @@ Then re-run the init script above.
 open -a "Google Chrome" "https://online.nimbleway.com/overview" 2>/dev/null || open "https://online.nimbleway.com/overview"
 ```
 
-Go to **Overview → API Token**, copy your token, and paste it when prompted.
+Go to **Overview → API Token** and copy your token. Don't paste it into the chat.
 
-**Step 2 — Save permanently + activate now:**
+**Step 2 — The user adds it to their own environment:**
 
-Replace `<TOKEN>` with the pasted value:
+Tell the user to add `export NIMBLE_API_KEY="YOUR_API_KEY"` (with their token in place of `YOUR_API_KEY`) to their shell profile (`~/.zshrc` or `~/.bashrc`), then quit the agent and start it again from a new terminal, so it inherits the key. This works for Codex, Claude Code and other terminal agents. In Claude Code only, setting it under `env` in `~/.claude/settings.json` and restarting Claude Code also works. Each shell command runs in its own process, so an `export` run by the agent doesn't reach later commands. Never edit the user's profile or Claude's settings files on their behalf, and never prepend `export NIMBLE_API_KEY=...` to a command.
 
-```bash
-export NIMBLE_API_KEY="<TOKEN>"
-python3 -c "
-import json, pathlib
-key = '<TOKEN>'
-p = pathlib.Path.home() / '.claude/settings.json'
-d = json.loads(p.read_text()) if p.exists() else {}
-d.setdefault('env', {})['NIMBLE_API_KEY'] = key
-p.write_text(json.dumps(d, indent=2))
-print('✓ Saved to ~/.claude/settings.json')
-"
-```
-
-⚠️ **After this point: never prepend `export NIMBLE_API_KEY=...` to any subsequent command.** The key is in the environment. Just run `nimble ...` directly.
+After the restart, re-run the check above, then run `nimble ...` directly.
 
 ---
 
@@ -186,22 +145,10 @@ Paste into the host's MCP settings (e.g., `.cursor/mcp.json`):
 ```
 
 First tool call triggers OAuth in your browser. If the host doesn't speak
-native HTTP MCP yet, fall back to the stdio shim with an API-key header:
-
-```json
-{
-  "mcpServers": {
-    "nimble": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote@latest",
-        "https://mcp.nimbleway.com/mcp",
-        "--header", "Authorization:Bearer YOUR_API_KEY"
-      ]
-    }
-  }
-}
-```
+native HTTP MCP yet, point the user to the host's own docs for connecting a
+remote MCP server, or to a stdio bridge such as
+[mcp-remote](https://www.npmjs.com/package/mcp-remote), and give them the
+server URL `https://mcp.nimbleway.com/mcp`.
 
 ---
 

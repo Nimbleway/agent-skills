@@ -21,7 +21,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -30,7 +29,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
@@ -148,14 +146,13 @@ data. If no templates found, continue with `nimble search` alone.
 
 Read `references/attendee-agent-prompt.md` for the full agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 **Check memory first.** For each attendee, check `~/.nimble/memory/people/[name-slug].md`.
 If a profile exists and is < 30 days old, load it as known context and pass it to the
 agent so it focuses on what's new. If > 30 days old, run a full refresh.
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`. One agent per attendee. Pass discovered template names
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`). One agent per attendee. Pass discovered template names
 from Step 2 to each agent for enrichment.
 
 **Important:** The Nimble API has a 10 req/sec rate limit per API key. With each agent
@@ -180,7 +177,7 @@ extractions instead of individual calls. See the Scaled Execution pattern in
 the main context instead of spawning an agent — saves overhead.
 
 **Fallback:** If any agent fails or returns empty, run those searches directly from
-the main context. Don't leave gaps in the briefing.
+the main context. Don't leave gaps in the briefing. Declined commands: see the fallback rule in `references/nimble-playbook.md`.
 
 ### Step 3.5: Gap Check
 

@@ -152,14 +152,13 @@ terms) and retry once.
 ### Step 5: Competitor Page Extraction
 
 Identify the top 3-5 ranking pages per priority keyword cluster. Spawn
-`nimble-researcher` sub-agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"` to extract and analyze these pages.
+`nimble-researcher` sub-agents (`agents/nimble-researcher.md`) to extract and analyze these pages.
 
 Read `references/keyword-research-agent-prompt.md` for the full sub-agent prompt
 template. Replace placeholders with actual values before spawning.
 
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 Each agent extracts assigned URLs with:
 
@@ -175,8 +174,11 @@ backlink mentions, brand recognition).
 keyword clusters with 3-5 pages each (15-25 extractions), tell agents to use
 `extract-batch` per the Scaled Execution pattern in `references/nimble-playbook.md`.
 
-If any agent fails or returns empty, run those extractions directly from the main
-context. Don't leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some pages,
+re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A page that was never examined
+is unknown, not missing: never count it as absent coverage.
 
 ### Step 6: Site Structure Signal
 

@@ -22,7 +22,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -31,7 +30,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
@@ -135,10 +133,9 @@ Use `--include-domain` to avoid noise from generic company names. Make two Bash 
 
 Read `references/competitor-agent-prompt.md` for the full agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`. Customize the prompt template with each competitor's
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`). Customize the prompt template with each competitor's
 name, domain, start-date, known signals from memory (loaded in Step 0), and any
 discovered template names from Step 2 so agents can use them for enrichment.
 
@@ -266,8 +263,7 @@ If 3+ competitors were researched in this run, OR the existing
 (source entity files were updated since generation), generate or refresh the synthesis
 page.
 
-Use the `nimble-analyst` agent (`agents/nimble-analyst.md`) with
-`mode: "bypassPermissions"` to synthesize patterns across all competitor files. The
+Use the `nimble-analyst` agent (`agents/nimble-analyst.md`) to synthesize patterns across all competitor files. The
 agent should read all `~/.nimble/memory/competitors/*.md` files and produce a
 `competitive-landscape.md` following the format in
 `references/memory-and-distribution.md` — market map, feature comparison, pricing

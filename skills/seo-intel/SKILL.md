@@ -21,17 +21,14 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
-  - Bash(gh:*)
   - Read
   - Write
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway

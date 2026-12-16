@@ -116,7 +116,7 @@ Parse URLs from results to build the crawl list.
 
 Read `references/seo-extraction-prompt.md` for the full sub-agent prompt template.
 Follow the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 **Call estimation:** ~1 map + N extractions per domain. For 2+ domains with 50+
 pages each, this is a large job — use batch/crawl strategies per the tier below.
@@ -129,7 +129,7 @@ pages each, this is a large job — use batch/crawl strategies per the tier belo
 | 50-500 | Batch or crawl | `nimble crawl run --url "https://{domain}" --limit {N} --include-path "{section}" --name "seo-keywords-{domain}-{YYYY-MM-DD}"` per domain; poll with `nimble crawl status --name "..."` |
 | 500+ | Crawl with confirmation | Show estimate, confirm with user, then crawl |
 
-Spawn one `nimble-researcher` agent per domain with `mode: "bypassPermissions"`.
+Spawn one `nimble-researcher` agent per domain.
 Customize each agent's prompt from `references/seo-extraction-prompt.md` with:
 - The domain and its discovered URL list
 - Section scope (if filtered)
@@ -156,8 +156,11 @@ Each agent extracts these fields per page:
 Agents return structured JSON per `references/seo-extraction-prompt.md`. No
 analysis — just structured data.
 
-**Fallback:** If an agent fails entirely, run its extractions directly from the
-main context using the same strategy. Don't leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some pages,
+re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A page that was never examined
+is unknown, not missing: never count it as absent coverage.
 
 ### Step 6: Theme Analysis
 

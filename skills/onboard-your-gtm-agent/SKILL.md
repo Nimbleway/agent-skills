@@ -104,7 +104,7 @@ Default to the MCP server: it uses OAuth, so no API key is created, pasted or st
 
 | Host | How |
 | - | - |
-| Claude Code | If the `nimble` plugin (`nimble@nimble-plugin-marketplace`) is installed, the Nimble MCP server is bundled: run `/mcp`, pick **nimble** and authorize. If the skills were installed with `npx skills add`, run `claude mcp add --transport http --scope user nimble https://mcp.nimbleway.com/mcp` in a terminal (or run it for the user if you can run shell commands), then `/mcp` to authorize |
+| Claude Code | If the `nimble` plugin (`nimble@nimble-plugin-marketplace`) is installed, the Nimble MCP server is bundled: run `/mcp`, pick **nimble** and authorize. If the skills were installed with the skills CLI, run `claude mcp add --transport http --scope user nimble https://mcp.nimbleway.com/mcp` in a terminal (or run it for the user if you can run shell commands), then `/mcp` to authorize |
 | Claude.ai / Claude Desktop / Cowork | Install **Nimble** from the plugin directory, or add a custom connector at `https://mcp.nimbleway.com/mcp` under **Customize → Connectors**, then **Connect** |
 | ChatGPT | Settings → Apps & Connectors → add a custom connector with URL `https://mcp.nimbleway.com/mcp` (requires developer mode on some plans), then sign in |
 | Cursor, VS Code, other MCP clients | Add `{"mcpServers": {"nimble": {"type": "http", "url": "https://mcp.nimbleway.com/mcp"}}}`; the first tool call starts OAuth |
@@ -127,7 +127,7 @@ If a tool returns an authorization URL, show it exactly as given and wait. Do no
 
 | Host | How |
 | - | - |
-| Claude Code, Codex, Cursor and other agents | `npx skills add Nimbleway/agent-skills` (one command; then connect the MCP server as above) |
+| Claude Code, Codex, Cursor and other agents | The [skills CLI](https://skills.sh) with the `Nimbleway/agent-skills` repository (follow its install instructions; then connect the MCP server as above) |
 | Claude Code, with the MCP server bundled | `claude plugin marketplace add Nimbleway/agent-skills && claude plugin install nimble@nimble-plugin-marketplace` |
 | ChatGPT Business, Enterprise and Edu | Zip each folder under `skills/` and upload it under **Skills → Create → Upload from your computer** (one zip per skill; a workspace admin may need to allow uploads) |
 | ChatGPT on other plans, or any other agent | Add the `SKILL.md` files to the project or custom GPT instructions |

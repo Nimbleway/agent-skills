@@ -6,12 +6,15 @@ name: Plugin packaging
 # while OpenAI rejects the submission (skill_manifest_nested) and xAI silently omits
 # every skill from its index. Nothing local surfaces either failure, so it is gated here.
 #
-# Two complementary assertions, both runnable locally:
+# Three complementary assertions, both runnable locally:
 #   - check-plugin-structure.sh validates the skills tree — where SKILL.md files sit
 #     and what their frontmatter says.
 #   - check-plugin-manifests.py validates the manifest fields — the listing metadata
 #     OpenAI reads, including asset dimensions and brand-color contrast, which a JSON
 #     parse and the tree check both pass straight over.
+#   - check-directory-policy.py fails on what the Claude plugin directory refuses:
+#     sub-agents that skip approvals, broad Bash pre-approvals or Skill/Task/Agent entries
+#     in allowed-tools, a CLAUDE.md at the plugin root, and a missing privacyPolicyUrl.
 #
 # Neither needs secrets nor makes network calls. They run on `pull_request` (not
 # `pull_request_target`) with a read-only token, so a fork PR cannot reach anything
@@ -49,3 +52,7 @@ jobs:
       - name: Verify plugin manifest fields
         if: always()
         run: python3 scripts/check-plugin-manifests.py
+
+      - name: Verify Claude directory policy rules
+        if: always()
+        run: python3 scripts/check-directory-policy.py

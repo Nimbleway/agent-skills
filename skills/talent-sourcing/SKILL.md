@@ -21,7 +21,6 @@ allowed-tools:
   - Bash(date:*)
   - Bash(cat:*)
   - Bash(mkdir:*)
-  - Bash(python3:*)
   - Bash(echo:*)
   - Bash(jq:*)
   - Bash(ls:*)
@@ -30,7 +29,6 @@ allowed-tools:
   - Edit
   - Glob
   - Grep
-  - Agent
   - AskUserQuestion
 metadata:
   author: Nimbleway
@@ -115,8 +113,7 @@ fall back to `nimble search` for that platform.
 
 ### Step 3: Parallel Candidate Search (Sub-Agents)
 
-Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`) with
-`mode: "bypassPermissions"`, max 4 concurrent. Assign one agent per platform:
+Spawn `nimble-researcher` agents (`agents/nimble-researcher.md`), max 4 concurrent. Assign one agent per platform:
 
 **Agent 1 — LinkedIn**
 
@@ -256,7 +253,7 @@ Make all Write calls simultaneously:
 
 - Report → `~/.nimble/memory/reports/talent-sourcing-{YYYY-MM-DD}.md` (full candidate report with all tiers)
 - Per-role → `~/.nimble/memory/talent-sourcing/[role-slug].md` (candidate list; write or update)
-- Profile → update `last_runs.talent-sourcing` in `~/.nimble/business-profile.json` using the python3 snippet in `references/profile-and-onboarding.md`. Skip if the file does not exist.
+- Profile → update `last_runs.talent-sourcing` in `~/.nimble/business-profile.json` using the steps in `references/profile-and-onboarding.md`. Skip if the file does not exist.
 
 Update `~/.nimble/memory/talent-sourcing/index.md` with a row for this search.
 Follow the wiki update pattern from `references/memory-and-distribution.md`.

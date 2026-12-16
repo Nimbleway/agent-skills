@@ -136,10 +136,10 @@ the target site (e.g., heavily nested or dynamic markup).
 
 Read `references/audit-agent-prompt.md` for the full agent prompt template. Follow
 the sub-agent spawning rules from `references/nimble-playbook.md`
-(bypassPermissions, batch max 4, explicit Bash instruction, fallback on failure).
+(batch max 4, explicit Bash instruction, fallback on failure).
 
 Split the sampled URLs into batches and spawn `nimble-researcher` agents
-(`agents/nimble-researcher.md`) with `mode: "bypassPermissions"`. Customize each
+(`agents/nimble-researcher.md`). Customize each
 agent's prompt with:
 - Its batch of page URLs
 - The current render tier
@@ -149,8 +149,11 @@ agent's prompt with:
 Each agent handles extraction for its batch — using `extract-batch` when the batch
 contains 11+ URLs, or parallel `nimble extract` calls for smaller batches.
 
-**Fallback:** If an agent fails or returns empty results, re-run its extractions
-directly from the main context. Don't leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some pages,
+re-run those extractions directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A page that was never examined
+is unknown, not missing: never report it as passing or failing a check.
 
 ### Step 8: Structured SEO Extraction
 

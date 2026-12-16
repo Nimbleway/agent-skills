@@ -287,7 +287,7 @@ Only NEW or WORSENED findings appear in the TL;DR and Quick Wins sections.
 ### Step 9: Competitor Benchmark (if requested)
 
 If competitor repos were provided in Step 2, run Steps 3-7 for each competitor.
-Use sub-agents (`agents/nimble-researcher.md`) with `mode: "bypassPermissions"`
+Use sub-agents (`agents/nimble-researcher.md`)
 to audit competitors in parallel (max 4 concurrent). Each agent receives the
 competitor's owner/name and the same search queries used for the primary repo.
 

@@ -10,6 +10,7 @@
   "homepage": "https://www.nimbleway.com",
   "repository": "https://github.com/Nimbleway/agent-skills",
   "license": "MIT",
+  "privacyPolicyUrl": "https://www.nimbleway.com/privacy-policy",
   "keywords": [
     "nimble",
     "web-extraction",

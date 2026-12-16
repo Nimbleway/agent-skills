@@ -42,7 +42,7 @@ Unlock the web for your AI agents: search, scrape, extract structured data, and 
 
 **Business Research**, **Marketing**, **Productivity**, and **Healthcare** skills are one-command workflows. They spawn parallel sub-agents, gather live web data via Nimble APIs, synthesize findings, and deliver structured reports with dates and source URLs. They learn from previous runs and only surface what's new.
 
-Every skill lives directly under `skills/`. The category above is recorded as `metadata.category` in each skill's `SKILL.md` frontmatter. The plugin platforms require a flat skills tree, so categories are metadata rather than folders. See [CLAUDE.md](CLAUDE.md#skills-must-stay-flat).
+Every skill lives directly under `skills/`. The category above is recorded as `metadata.category` in each skill's `SKILL.md` frontmatter. The plugin platforms require a flat skills tree, so categories are metadata rather than folders. See [.claude/CLAUDE.md](.claude/CLAUDE.md#skills-must-stay-flat).
 
 **Web Data Toolkit** skills expose Nimble's raw capabilities for any web task and power the business skills under the hood: search and extract for raw data, Extract Templates for reusable site-specific scraping, and Web Search Agents for open-ended research, enrichment, and dataset building.
 
@@ -65,7 +65,7 @@ Then add the skills to your agent:
 | Cursor | `/add-plugin nimble` |
 | ChatGPT, Codex app | Open the **Plugins** tab and install [Nimble](https://chatgpt.com/plugins/plugin_asdk_app_6a79de2b746881918127ddf42127ddc4) |
 | Codex CLI | `/plugins`, install **Nimble**, then start a new session |
-| Other MCP clients, npx skills | See [more install options](#more-install-options) |
+| Other MCP clients, skills CLI | See [more install options](#more-install-options) |
 
 ### 2. Try it
 
@@ -99,32 +99,15 @@ In claude.ai / Cowork the plugin's server offers no sign-in before the daily fre
 
 **Cursor from a clone.** Clone the repo and open it in Cursor. The plugin system auto-discovers skills from `.cursor-plugin/plugin.json`.
 
-**Manual install (raw MCP clients, or when you'd rather use an API key):**
+**Manual install (without the plugin):**
 
 ```bash
-claude mcp add --transport http nimble https://mcp.nimbleway.com/mcp \
-  --header "Authorization: Bearer ${NIMBLE_API_KEY}"
+claude mcp add --transport http nimble https://mcp.nimbleway.com/mcp
 ```
 
-> Restart Claude Code after running this. MCP servers added mid-session aren't available until the next launch.
+> Restart Claude Code after running this, since MCP servers added mid-session aren't available until the next launch. Then run `/mcp`, select `nimble` and choose **Authenticate** to sign in through your browser. No API key goes on the command line.
 
-**npx skills CLI:**
-
-```bash
-npx skills add Nimbleway/agent-skills
-```
-
-To install a single skill:
-
-```bash
-npx skills add Nimbleway/agent-skills --skill competitor-intel
-```
-
-To list available skills:
-
-```bash
-npx skills add Nimbleway/agent-skills --list
-```
+**skills CLI:** follow the [skills CLI install instructions](https://skills.sh) and add the `Nimbleway/agent-skills` repository. It can install every skill or a single one, such as `competitor-intel`.
 
 ## How It Works
 
@@ -146,7 +129,7 @@ Every finding carries a verified event date and source URL. Stale signals are dr
 
 ### Platform Compatibility
 
-| Aspect | Claude Code | Cursor | Codex | Grok Build | npx skills |
+| Aspect | Claude Code | Cursor | Codex | Grok Build | skills CLI |
 | ------ | ----------- | ------ | ----- | ---------- | ---------- |
 | Plugin config | `.claude-plugin/` | `.cursor-plugin/` | `.codex-plugin/` | `.grok-plugin/` | N/A (reads `skills/`) |
 | MCP config | `.mcp.json` | user's `.cursor/mcp.json` | `.mcp.json` (shared) | inline in manifest | Manual setup |

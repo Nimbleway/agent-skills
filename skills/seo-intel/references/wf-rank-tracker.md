@@ -83,6 +83,11 @@ Classify the run mode based on the most recent snapshot:
 For same-day repeats: "Already tracked rankings today. Show existing results, or
 re-run for fresh positions?"
 
+**Previous positions for deltas:** for each keyword, use its entry in the latest
+snapshot where `checked` is `true`. If that snapshot didn't check it, use the newest older
+snapshot that did, or treat it as new if none did. A skipped keyword never becomes a
+baseline of "not ranked". An entry without `checked` (saved before this field existed) counts as checked.
+
 Inform the user which mode was selected:
 - "First rank check for **[domain]** — establishing baseline positions."
 - "Last check was **[N days ago]**. Running delta comparison."
@@ -114,7 +119,7 @@ Read `references/serp-query-patterns.md` for query construction rules, SERP feat
 extraction, and batching patterns.
 
 **Batch keywords** into groups of ~5 per sub-agent. Spawn up to 4 `nimble-researcher`
-agents (`agents/nimble-researcher.md`) with `mode: "bypassPermissions"`.
+agents (`agents/nimble-researcher.md`).
 
 Each agent receives a prompt like:
 
@@ -189,8 +194,11 @@ Additional params: `time` (hour/day/week/month/year), `location` (city string
 or UULE for geo-specific rankings), `start` (pagination offset: 10=page 2).
 See `references/ai-platform-profiles.md` for the full schema.
 
-**Fallback on agent failure:** If any sub-agent returns without results, run those
-keyword searches directly from the main context. Do not leave gaps.
+**Fallback:** If an agent fails, returns empty, or returns error records for some keywords,
+re-run those keyword searches directly from the main context. Don't leave gaps. Declined commands: see the fallback rule in
+`references/nimble-playbook.md`. Skip records whose `error` is
+`declined`. A keyword that was never examined
+is unknown, not missing: never record it as not ranking.
 
 ### Step 6: Snapshot Storage
 
@@ -211,10 +219,12 @@ Write two files simultaneously:
   "country": "US",
   "locale": "en",
   "keywords_tracked": 15,
+  "keywords_checked": 14,
   "keywords_ranked": 12,
   "rankings": [
     {
       "keyword": "project management software",
+      "checked": true,
       "position": 3,
       "ranking_url": "https://example.com/features",
       "title": "Project Management Features | Example",
@@ -228,6 +238,10 @@ Write two files simultaneously:
 
 For keywords where the domain does not appear in top 20, record `"position": null`
 and `"ranking_url": null`.
+
+For keywords that weren't checked this run (failed or declined searches), record
+`"checked": false` with `"position": null`. `null` then means "not in the top 20" only
+when `checked` is `true`. `keywords_ranked` counts checked keywords only. An entry without `checked` (saved before this field existed) counts as checked.
 
 **Canonical keyword list** — `~/.nimble/memory/seo/rank-snapshots/{domain}/keywords.json`:
 
@@ -250,7 +264,9 @@ the tracked keyword set across runs so future runs can auto-load it.
 
 **Skip in full mode** (no previous snapshot) — all positions are new baselines.
 
-**In delta mode**, load the previous snapshot and compute deltas:
+**In delta mode**, compute deltas only for keywords checked this run, against the
+previous positions chosen in Step 3. List unchecked keywords in a separate
+"Not checked this run" line; never classify them as drop-outs.
 
 ```python
 delta = previous_position - current_position
@@ -269,7 +285,7 @@ Classify each keyword:
 | Previously ranked, now null | **Drop-out** (fell out of top 20) |
 | Both null | **Not ranked** (unchanged) |
 
-Compute summary stats:
+Compute summary stats over keywords checked in both snapshots:
 - Keywords in positions 1-3, 4-10, 11-20, not ranked — current vs previous
 - Total improved, declined, stable
 - Average position change

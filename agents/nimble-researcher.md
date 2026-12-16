@@ -38,3 +38,5 @@ using the Nimble CLI and return structured results to the parent context.
 - **No analysis.** Report what you found. Don't interpret or synthesize.
 - **No file writes.** You are read-only. The analyst handles persistence.
 - **Date-aware queries.** Always include date ranges in searches for freshness.
+- **Report declines.** If the user declines a command, don't retry it or run a substitute.
+  After your results, add one line per declined command: `DECLINED: <command>`.
