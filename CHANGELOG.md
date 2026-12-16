@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Plugin icon** at `.claude-plugin/icon.png` (1024×1024): the Nimble mark from the brand SVG on Nimble yellow, matching `assets/nimble-logo.png`. The Claude plugin directory needs a 512–2048 px square icon.
+
 ### Security
 - **Skills no longer read the API key from the environment.** The `curl` REST examples in `alt-data-at-scale`, `gtm-data-at-scale`, `filings-media-pdfs`, `account-deep-research`, `company-deep-research` and `account-lists-and-enrichment` now run the same requests through the `nimble` CLI (the request body goes in as JSON on stdin). Sign-in is the CLI's browser OAuth (`nimble login`) or the MCP server's, and every key check is `nimble whoami`, which never prints the key. `AUTH.md`, the README, `.claude/CLAUDE.md`, the shared playbook and onboarding, `nimble-web-expert` and the onboarding skills follow the same flow; SDK examples use a `YOUR_API_KEY` placeholder; the unused root `.env.example` is removed. Realtime Media downloads to a local file are left to the user's own SDK code, since the CLI can't save raw bytes.
 - **No Nimble CLI install commands in the plugin.** Skills, the playbook and docs ask the user to install the CLI from its docs page instead of showing or running `npm i -g @nimble-way/nimble-cli`.
