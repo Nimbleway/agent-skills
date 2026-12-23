@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **`monitor-supply-chain-risks` use-case skill** for the Nimble gallery agent template `monitor-supply-chain-risks`: the recent news events that could disrupt a supplier, material, region, port or shipping route, each with its date, place, kind of risk, effect and status, every value with its source and a confidence grade.
+
 ### Security
 - **Skills no longer tell Claude to skip permission prompts.** The shared playbook, `CLAUDE.md`, and every skill and `seo-intel` workflow that spawned sub-agents with a bypass permission mode now spawn them with the default mode, so the user still approves each tool call. This was flagged by the Claude plugin directory security scan.
 - **Broad command pre-approvals removed from `allowed-tools`.** `Bash(python3:*)`, `Bash(bash:*)`, `Bash(npm:*)`, `Bash(uv:*)`, `Bash(claude:*)`, `Bash(export:*)`, `Bash(open:*)`, `Bash(gh:*)` and `Bash(databricks:*)` are gone; these commands now ask before running. `nimble-web-expert` and `launch-monitor` pre-approve only `Bash(claude mcp list)` for the connection check.
