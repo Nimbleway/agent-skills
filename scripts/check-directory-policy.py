@@ -15,9 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Interpreters, shells, package managers/runners and broad CLIs: a wildcard after these pre-approves arbitrary code.
 BROAD = {"python", "python3", "node", "bash", "sh", "zsh", "npm", "npx", "uv", "uvx", "pip",
-         "pipx", "bunx", "claude", "export", "open", "gh", "databricks", "curl", "wget", "eval"}
+         "pipx", "bunx", "pnpm", "yarn", "bun", "claude", "export", "open", "gh", "databricks", "curl", "wget", "eval"}
 # Pre-approving any of these lets the agent download and run a program without asking.
-INSTALL = re.compile(r"Bash\((npm (i|install|exec)|npx|pnpm (add|dlx)|yarn (add|dlx)|pip3? install|pipx|uvx?|brew install|curl|wget|bunx)\b")
+INSTALL = re.compile(r"Bash\((npm (i|install|exec)|npx|pnpm (i|install|add|dlx)|yarn (install|add|dlx)|bun (i|install|add)|pip3? install|pipx|uvx?|brew install|curl|wget|bunx)\b")
 # Instructions or specs read from the web at run time can change after review.
 # The plugin must not read a credential from the user's machine; the CLI and MCP sign in themselves.
 KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_KEY|getenv\([\"']NIMBLE_API_KEY")
@@ -26,10 +26,10 @@ CLI_INSTALL = re.compile(r"(npm|pnpm|yarn|bun) (i|install|add|update|uninstall)\
 # Sign-in is checked with `nimble whoami`; an "API key unset" gate stops `nimble login` users.
 STALE_GATE = re.compile(r"API key (is )?unset", re.I)
 # A generated report that loads scripts or data from a CDN runs code from outside the plugin.
-REMOTE_CODE = re.compile(r"<script[^>]*\bsrc=[\"']?(https?:)?//|fetch\([\"']https?://")
+REMOTE_CODE = re.compile(r"<script[^>]*?\bsrc\s*=\s*[\"']?(https?:)?//|\b(fetch|import)\s*\(\s*[\"'`]https?://", re.S)
 # Naming a CDN tells the agent to load outside code into what it builds.
 CDN = re.compile(r"cdnjs\.cloudflare|cdn\.jsdelivr|unpkg\.com|d3js\.org|world-atlas", re.I)
-REMOTE = re.compile(r"\bfollow\s+`?https?://|raw\.githubusercontent\.com/Nimbleway/\S+\.(md|json|txt|sh|py)\b|docs\.nimbleway\.com/llms(-full)?\.txt")
+REMOTE = re.compile(r"(?i)\b(follow|read|load|fetch|consult)\s+`?https?://|raw\.githubusercontent\.com/Nimbleway/\S+\.(md|json|txt|sh|py)\b|docs\.nimbleway\.com/llms(-full)?\.txt")
 
 
 def allowed_tools(skill_md: Path):
@@ -59,9 +59,10 @@ def main() -> int:
             if STALE_GATE.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: gates on an API key; check `nimble whoami` instead")
     for html in sorted(ROOT.glob("skills/**/*.html")):
-        for n, line in enumerate(html.read_text().splitlines(), 1):
-            if REMOTE_CODE.search(line):
-                errors.append(f"{html.relative_to(ROOT)}:{n}: loads a script or data from the web; keep generated pages self-contained")
+        text = html.read_text()  # whole file: a <script> tag can span lines
+        for m in REMOTE_CODE.finditer(text):
+            n = text.count("\n", 0, m.start()) + 1
+            errors.append(f"{html.relative_to(ROOT)}:{n}: loads a script or data from the web; keep generated pages self-contained")
     for skill_md in sorted(ROOT.glob("skills/*/SKILL.md")):
         for entry in allowed_tools(skill_md):
             rel = skill_md.relative_to(ROOT)
