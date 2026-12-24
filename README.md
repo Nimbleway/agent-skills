@@ -56,6 +56,8 @@ Install the Nimble CLI (https://docs.nimbleway.com/nimble-sdk/sdks/cli), then si
 nimble login
 ```
 
+CLI 1.4.0+ signs in with `nimble login`; the API-key method on the linked page still works.
+
 [Sign up](https://online.nimbleway.com/signup) first if you don't have an account.
 
 Then add the skills to your agent:
