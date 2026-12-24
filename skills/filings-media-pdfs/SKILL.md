@@ -35,10 +35,12 @@ echo '{
     "url": "https://investors.example.com/static-files/q3-2026-deck.pdf",
     "formats": ["markdown"],
     "file_parsing_options": {"mode": "light", "max_pages": 80}
-  }' | nimble extract run | jq -r '.data.markdown' > q3-2026-deck.md
+  }' | nimble extract run > q3-2026-deck.json
+jq -r '.data.markdown' q3-2026-deck.json > q3-2026-deck.md
+jq '.warnings // []' q3-2026-deck.json
 ```
 
-Read `warnings` from the same response (`--transform warnings`) to see pages that failed to parse.
+Save the response once, then read the markdown and `warnings` (pages that failed to parse) from the saved file.
 
 **Choose the mode**
 
