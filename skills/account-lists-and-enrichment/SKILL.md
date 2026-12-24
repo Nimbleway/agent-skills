@@ -73,10 +73,10 @@ echo '{
     "input": "Enrich this CRM account into a current company profile. Resolve it from its domain (eve.legal), not its name.",
     "input_data": {"company_name": "Eve", "domain": "eve.legal", "headquarters": null,
                    "employee_count": null, "last_round": null, "leadership": null, "currently_hiring": null}
-  }' | nimble agents run
+  }' | nimble --client-source nimble-agent-skills agents run
 ```
 
-Then poll `nimble agents:runs get --agent-id <id> --run-id <run_id>` while `is_active` and read `nimble agents:runs result --agent-id <id> --run-id <run_id>` (MCP: `nimble_agents_run` → `nimble_agents_run_status`). For more than a few batches, write a small loop rather than calling tools one by one:
+Then poll `nimble --client-source nimble-agent-skills agents:runs get --agent-id <id> --run-id <run_id>` while `is_active` and read `nimble --client-source nimble-agent-skills agents:runs result --agent-id <id> --run-id <run_id>` (MCP: `nimble_agents_run` → `nimble_agents_run_status`). For more than a few batches, write a small loop rather than calling tools one by one:
 
 - **Concurrency** about 10 runs at a time (account defaults: 30 concurrent agents, 200 runs a day; ask Nimble to raise them for a large backfill).
 - **A ledger keyed on the user's identifier** (domain or CRM ID), not on run IDs: which rows came back, which did not. Resubmit missing rows once in a new batch.

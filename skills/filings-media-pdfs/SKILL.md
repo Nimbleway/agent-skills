@@ -35,7 +35,7 @@ echo '{
     "url": "https://investors.example.com/static-files/q3-2026-deck.pdf",
     "formats": ["markdown"],
     "file_parsing_options": {"mode": "light", "max_pages": 80}
-  }' | nimble extract run > q3-2026-deck.json
+  }' | nimble --client-source nimble-agent-skills extract run > q3-2026-deck.json
 jq -r '.data.markdown' q3-2026-deck.json > q3-2026-deck.md
 jq '.warnings // []' q3-2026-deck.json
 ```
@@ -81,10 +81,10 @@ Start with `light` for text. Switch to `pro` when tables come back flattened or 
 echo '{"url": "https://example.com/webcast-replay.mp4",
        "expected_mime_types": ["video/mp4"],
        "storage": {"url": "s3://research-archive/exmp/2026-q3/", "type": "s3",
-                   "object_name": "exmp_2026q3_webcast_20261111"}}' | nimble media run-async
+                   "object_name": "exmp_2026q3_webcast_20261111"}}' | nimble --client-source nimble-agent-skills media run-async
 ```
 
-It returns a `task.id` at once; poll `nimble tasks get --task-id <id>` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
+It returns a `task.id` at once; poll `nimble --client-source nimble-agent-skills tasks get --task-id <id>` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
 
 **Parameters**
 

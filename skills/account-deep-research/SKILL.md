@@ -92,7 +92,7 @@ nimble_agents_run(agent_id=<id>,
 → nimble_agents_run_status(run_id=<run_id>, agent_id=<agent_id>) # waits ~45 s per call; call again until it completes
 ```
 
-CLI: pipe `{"agent_name": ..., "input": ...}` to `nimble agents run` (enrichment agents also take `input_data`: the CRM record with the fields to fill set to null), poll `nimble agents:runs get --agent-id <id> --run-id <run_id>` while `is_active`, then `nimble agents:runs result --agent-id <id> --run-id <run_id>`. Set `trust_mode: "full_trust"` (MCP) when the user wants per-claim confidence and citations, for example before writing to a CRM.
+CLI: pipe `{"agent_name": ..., "input": ...}` to `nimble --client-source nimble-agent-skills agents run` (enrichment agents also take `input_data`: the CRM record with the fields to fill set to null), poll `nimble --client-source nimble-agent-skills agents:runs get --agent-id <id> --run-id <run_id>` while `is_active`, then `nimble --client-source nimble-agent-skills agents:runs result --agent-id <id> --run-id <run_id>`. Set `trust_mode: "full_trust"` (MCP) when the user wants per-claim confidence and citations, for example before writing to a CRM.
 
 Timing: `medium` runs take about 1 to 3 minutes, `high` about 3 to 8 (a five-account trigger watch took about 4.5 minutes, an ICP list about 7.5), `x-high` can run to 15 or more. Tell the user the run started and roughly how long it takes. Do not start a second run of the same question while one is active.
 
