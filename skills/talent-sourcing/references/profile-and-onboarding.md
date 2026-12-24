@@ -189,6 +189,7 @@ Verify after the user updates: `nimble --version`.
 `nimble whoami` prints `Not authenticated`:
 
 > Sign in to Nimble: run `nimble login` in your terminal and choose the browser option.
+> On a machine with no browser, choose **Paste an API key** at the same prompt instead.
 
 After the user signs in, verify: `nimble whoami`. Never read or print an API key.
 

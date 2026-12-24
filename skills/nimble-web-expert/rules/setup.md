@@ -109,7 +109,7 @@ Ask the user to install it themselves from https://docs.nimbleway.com/nimble-sdk
 
 ## Sign in
 
-Ask the user to run `nimble login` in their own terminal and choose the browser option. The CLI stores the sign-in itself, so no key is copied, pasted or exported. Never ask for an API key in the chat, never read or print one, and never edit the user's profile or settings files on their behalf.
+Ask the user to run `nimble login` in their own terminal and choose the browser option. On a machine with no browser, they choose **Paste an API key** at the same prompt instead, which keeps the key in their terminal. The CLI stores the sign-in itself, so no key is copied, pasted or exported. Never ask for an API key in the chat, never read or print one, and never edit the user's profile or settings files on their behalf.
 
 After the user signs in, re-run the check above, then run `nimble ...` directly.
 
