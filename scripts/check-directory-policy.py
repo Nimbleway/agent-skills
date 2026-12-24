@@ -4,7 +4,7 @@
 Checks: approval-skipping sub-agent modes, broad Bash pre-approvals and
 Skill/Task/Agent/WebFetch entries and pre-approved installs in skill allowed-tools,
 instructions or specs fetched from the web at run time, reading the API key from the user's
-environment, a shown Nimble CLI install command, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
+environment, a shown Nimble CLI install command, an "API key unset" sign-in gate, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
 privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
 """
 import json
@@ -23,6 +23,8 @@ INSTALL = re.compile(r"Bash\((npm (i|install|exec)|npx|pnpm (add|dlx)|yarn (add|
 KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_KEY|getenv\([\"']NIMBLE_API_KEY")
 # Point users to the install instructions instead of showing a download-and-run command.
 CLI_INSTALL = re.compile(r"(npm|pnpm|yarn|bun) (i|install|add|update|uninstall)\b.*@nimble-way/nimble-cli")
+# Sign-in is checked with `nimble whoami`; an "API key unset" gate stops `nimble login` users.
+STALE_GATE = re.compile(r"API key (is )?unset", re.I)
 # A generated report that loads scripts or data from a CDN runs code from outside the plugin.
 REMOTE_CODE = re.compile(r"<script[^>]*\bsrc=[\"']?(https?:)?//|fetch\([\"']https?://")
 REMOTE = re.compile(r"\bfollow\s+`?https?://|raw\.githubusercontent\.com/Nimbleway/\S+\.(md|json|txt|sh|py)\b|docs\.nimbleway\.com/llms(-full)?\.txt")
@@ -50,6 +52,8 @@ def main() -> int:
                 errors.append(f"{path.relative_to(ROOT)}:{n}: reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth")
             if CLI_INSTALL.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: shows a CLI install command; link the install instructions instead")
+            if STALE_GATE.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: gates on an API key; check `nimble whoami` instead")
     for html in sorted(ROOT.glob("skills/**/*.html")):
         for n, line in enumerate(html.read_text().splitlines(), 1):
             if REMOTE_CODE.search(line):

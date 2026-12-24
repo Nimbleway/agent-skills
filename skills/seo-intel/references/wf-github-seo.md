@@ -19,7 +19,7 @@ gh auth status
 ```
 
 From the results:
-- CLI missing or API key unset -> `references/profile-and-onboarding.md`, stop
+- CLI missing, below 1.4.0, or `nimble whoami` fails -> `references/profile-and-onboarding.md`, stop
 - Tag all `nimble` CLI calls: `nimble --client-source skill-seo-intel <subcommand>`. MCP path: not yet supported — see `references/nimble-playbook.md` for status.
 - `gh` not installed -> warn: "GitHub CLI (`gh`) not found. Install it from
   https://cli.github.com and run `gh auth login`. Without it, metadata and community

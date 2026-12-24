@@ -55,7 +55,7 @@ constraints (no shell state, no `&`/`wait`, sub-agent permissions, communication
 Follow the transport selection + standard preflight from `references/nimble-playbook.md` — pick CLI or MCP at session start, then run the standard preflight calls (date calc, today, profile, memory index) in parallel.
 
 From the results:
-- CLI missing or API key unset → `references/profile-and-onboarding.md`, stop
+- CLI missing, below 1.4.0, or `nimble whoami` fails → `references/profile-and-onboarding.md`, stop
 - Tag all `nimble` CLI calls: `nimble --client-source nimble-agent-skills <subcommand>`. MCP requests are attributed at the transport level — see `references/nimble-playbook.md`.
 - Profile exists → note it for context (company name helps frame the research). Read
   `~/.nimble/memory/companies/index.md` to check if the target company already has
