@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- **`monitor-supply-chain-risks` use-case skill** for the Nimble gallery agent template `monitor-supply-chain-risks`: the recent news events that could disrupt a supplier, material, region, port or shipping route, each with its date, place, kind of risk, effect and status, every value with its source and a confidence grade.
 - **Plugin icon** at `.claude-plugin/icon.png` (1024×1024): the Nimble mark from the brand SVG on Nimble yellow, matching `assets/nimble-logo.png`, and declared with the `icon` field in `plugin.json`, which is where the Claude plugin directory reads it. The directory needs a 512–2048 px square icon.
 
 ### Security
