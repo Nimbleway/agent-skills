@@ -88,7 +88,7 @@ nimble_agents_run(agent_id=<id>,
 → nimble_agents_run_status(run_id=<run_id>, agent_id=<agent_id>) # waits ~45 s per call; call again until it completes
 ```
 
-REST: `POST /v2/agents/{agent_id}/runs` with `{"input": ...}`, poll `GET /v2/agents/{agent_id}/runs/{run_id}` while `is_active`, then `GET .../runs/{run_id}/result`. Set `trust_mode: "full_trust"` (MCP) when the user wants per-claim confidence and citations.
+CLI: pipe `{"agent_name": ..., "input": ...}` to `nimble agents run`, poll `nimble agents:runs get --agent-id <id> --run-id <run_id>` while `is_active`, then `nimble agents:runs result --agent-id <id> --run-id <run_id>`. Set `trust_mode: "full_trust"` (MCP) when the user wants per-claim confidence and citations.
 
 Timing: `high` runs take about 5 to 15 minutes and can run to 30. Tell the user the run started and roughly how long it takes. Do not start a second run of the same question while one is active.
 

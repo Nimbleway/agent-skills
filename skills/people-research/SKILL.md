@@ -85,7 +85,7 @@ nimble_agents_run(agent_id=<id>,
 → nimble_agents_run_status(run_id=<run_id>, agent_id=<agent_id>) # waits ~45 s per call; call again until it completes
 ```
 
-Put the name, company **and domain**, the roles, and the seller's context ("I sell X to Y") in the input. For `contact-job-change-monitor`, pass the contacts as `input_data` rows (`full_name`, `company`, `domain`, `last_known_title`, optional `profile_url`), about 5 rows per run at `high`. REST: `POST /v2/agents/{agent_id}/runs` with `{"input": ..., "input_data": ...}`, poll `GET /v2/agents/{agent_id}/runs/{run_id}` while `is_active`, then `GET .../runs/{run_id}/result`.
+Put the name, company **and domain**, the roles, and the seller's context ("I sell X to Y") in the input. For `contact-job-change-monitor`, pass the contacts as `input_data` rows (`full_name`, `company`, `domain`, `last_known_title`, optional `profile_url`), about 5 rows per run at `high`. CLI: pipe `{"agent_name": ..., "input": ..., "input_data": ...}` to `nimble agents run`, poll `nimble agents:runs get --agent-id <id> --run-id <run_id>` while `is_active`, then `nimble agents:runs result --agent-id <id> --run-id <run_id>`.
 
 **Check before you present.** `completed` means finished, not correct:
 

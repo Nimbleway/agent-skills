@@ -37,8 +37,8 @@ Pilot on 20 to 50 inputs, check the fields, then scale.
 
 **Signed out on the free tier.** If the CLI is not signed in (`nimble whoami` fails, or there is no shell) and `nimble_search` is listed but `nimble_extract_templates_list` is not, Extract Templates come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
 
-1. **List**: `nimble_extract_templates_list(query="indeed")` or `GET /v2/extract/templates?limit=50&offset=0` (paginate through about 840). Each item has `name`, `managed_by` (`nimble` or `community`), and `metadata` (vertical, entity type, description).
-2. **Inspect**: `nimble_extract_templates_get(template_name=...)` or `GET /v2/extract/templates/{name}`. Read `published_version.input_schema` (required params and their exact names), `output_schema` (the fields you will get) and `samples`.
+1. **List**: `nimble_extract_templates_list(query="indeed")` or `nimble extract:templates list --limit 50 --offset 0` (paginate through about 840). Each item has `name`, `managed_by` (`nimble` or `community`), and `metadata` (vertical, entity type, description).
+2. **Inspect**: `nimble_extract_templates_get(template_name=...)` or `nimble extract:templates get --extract-template-name <name>`. Read `published_version.input_schema` (required params and their exact names), `output_schema` (the fields you will get) and `samples`.
 3. **Prefer `managed_by: "nimble"`** templates: Nimble maintains them around the clock and they auto-heal when sites change. Community templates work but vary; check a sample run before building on one.
 4. **Param names differ between templates**: `indeed_serp` takes `keyword` and `location`; `linkedin_job_search_*` takes `query` and `location`; `google_maps_search` takes `query` (and optional `coordinates`); `google_maps_reviews` takes `place_id`, `sort`, `num_results`; `chatgpt` and `perplexity` take `prompt` (and `country_code`); `google_ai` takes `keyword`; `youtube_channel` takes `account_id`. Always copy names from the `input_schema`.
 
@@ -83,10 +83,10 @@ echo '{
 
 - `shared_inputs.template` is required and applies to every item; per-item `params` merge over `shared_inputs.params` (per-item wins). `formats` can be set shared or per item.
 - Delivery options go in `shared_inputs.params`: `storage_type` (`s3` or `gs`), `storage_url`, `storage_compress`, `callback_url`.
-- Poll `GET /v2/batches/{batch_id}/progress` until `completed: true`, then `GET /v2/batches/{batch_id}` for each task's `state` and `download_url`, and fetch each `success` task's `download_url` (or `GET /v2/tasks/{task_id}/results`). The progress counter can trail the task states, so also read task states from `GET /v2/batches/{batch_id}` and collect finished tasks as they land; retry `error` tasks once in a new batch.
+- Poll `nimble batches progress --batch-id <id>` until `completed: true`, then `nimble batches get --batch-id <id>` for each task's `state` and `download_url`, and fetch each `success` task's `download_url` (or `nimble tasks results --task-id <id>`). The progress counter can trail the task states, so also read task states from `nimble batches get` and collect finished tasks as they land; retry `error` tasks once in a new batch.
 - Put a `tag` in params (for example `hiring_panel_2026-11-12`) so rows can be traced to a collection run.
 
-**Async (single input, delivered)**: `POST /v2/extract/templates/async` with `template`, `params`, and optional `storage_type`, `storage_url`, `storage_object_name`, `storage_compress` or `callback_url`. Poll `GET /v2/tasks/{task_id}` until `state` is `success`, then `GET /v2/tasks/{task_id}/results`. Results land as `{task_id}.json` (or your object name) in the bucket. The callback carries task metadata only, not data.
+**Async (single input, delivered)**: `POST /v2/extract/templates/async` with `template`, `params`, and optional `storage_type`, `storage_url`, `storage_object_name`, `storage_compress` or `callback_url`. Poll `nimble tasks get --task-id <id>` until `state` is `success`, then `nimble tasks results --task-id <id>`. Results land as `{task_id}.json` (or your object name) in the bucket. The callback carries task metadata only, not data.
 
 **Extract Jobs (recurring feeds)**: the right tool once the pilot works. A job binds one template to an input set, a schedule and a destination, then fans out one run per input row with retries and concurrency handled by Nimble.
 
@@ -102,8 +102,8 @@ echo '{
 
 - Inputs: inline JSON, an uploaded CSV or Parquet whose column names match the template params, an S3 file or folder (latest file is used), or a Databricks table via Delta Sharing. Rows may include `country`, `locale` and `tag`. Add your CRM account ID as an extra column and turn on **include input** so each output row carries it for joins.
 - Destinations: download from Nimble, S3, or Databricks (Delta Sharing, 14-day retention: materialize into your own table). Formats JSON, CSV or Parquet. From there, load into the warehouse and sync scores to the CRM with the user's existing reverse-ETL or CRM import.
-- Schedule: cron in UTC, or Day / Week / Month presets; manual triggers (`POST /v2/jobs/{job_id}/runs`) add runs without changing the schedule.
-- Monitor: `GET /v2/jobs/runs/{run_id}` for status; artifacts hold the input set, valid rows and invalid rows, with success rate and error samples per run. Edits take effect on the next run. One job runs one template; use one job per site.
+- Schedule: cron in UTC, or Day / Week / Month presets; manual triggers (`nimble jobs:runs create --job-id <id>`) add runs without changing the schedule.
+- Monitor: `nimble jobs:runs get --run-id <id>` for status; artifacts hold the input set, valid rows and invalid rows, with success rate and error samples per run. Edits take effect on the next run. One job runs one template; use one job per site.
 - Jobs run Extract Templates, not Web Search Agents. For a scheduled agent job (a weekly trigger watch), run the agent from the user's own scheduler.
 
 ## 4. When no template exists: generate one
@@ -120,9 +120,9 @@ echo '{
 ```
 
 - Required: `url` (a representative example page) and `prompt`. Optional: `name` (lowercase, digits and underscores), `input_schema`, `output_schema`, `metadata`.
-- Poll `GET /v2/extract/templates/generations/{generation_id}` until `status` is terminal. On success it reports `generated_version` with its `input_schema`, `output_schema` and `samples`. Check the samples on two or three other pages of the same type before trusting it.
+- Poll `nimble extract:templates:generations get --generation-id <id>` until `status` is terminal. On success it reports `generated_version` with its `input_schema`, `output_schema` and `samples`. Check the samples on two or three other pages of the same type before trusting it.
 - Refine with `POST /v2/extract/templates/generations` and `{"from_extract_template": "<name>", "prompt": "Also capture the booth number; it was missing for sponsors"}`.
-- Manage: `GET /v2/extract/templates/{name}/versions` and `/versions/{version_id}` to compare versions, `PATCH /v2/extract/templates/{name}` (JSON Patch: `[{"op": "replace", "path": "...", "value": ...}]`), `DELETE /v2/extract/templates/{name}`.
+- Manage: `nimble extract:templates:versions list` and `nimble extract:templates:versions get` (`--extract-template-name`, `--version-id`) to compare versions, `PATCH /v2/extract/templates/{name}` (JSON Patch: `[{"op": "replace", "path": "...", "value": ...}]`), `DELETE /v2/extract/templates/{name}`.
 - MCP equivalents: `nimble_extract_templates_generate`, `nimble_extract_templates_generation_status`, `nimble_extract_templates_update_from_template`. Only generate when the user asked for a reusable template.
 
 ## 5. Make the data decision-grade

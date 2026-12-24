@@ -82,7 +82,7 @@ echo '{"url": "https://example.com/webcast-replay.mp4",
                    "object_name": "exmp_2026q3_webcast_20261111"}}' | nimble media run-async
 ```
 
-It returns a `task.id` at once; poll `GET /v2/tasks/{task_id}` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
+It returns a `task.id` at once; poll `nimble tasks get --task-id <id>` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
 
 **Parameters**
 
