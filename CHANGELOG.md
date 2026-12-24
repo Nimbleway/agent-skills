@@ -4,6 +4,17 @@
 
 ### Added
 - **`monitor-supply-chain-risks` use-case skill** for the Nimble gallery agent template `monitor-supply-chain-risks`: the recent news events that could disrupt a supplier, material, region, port or shipping route, each with its date, place, kind of risk, effect and status, every value with its source and a confidence grade.
+- **30 use-case skills** for the Nimble gallery agent templates of the same names, every value with its source and a confidence grade:
+  - Legal: `search-case-law`, `search-prior-art`, `check-trademark-conflicts`, `track-regulatory-changes`.
+  - Healthcare: `track-clinical-trials`, `review-medical-literature`, `track-drug-approvals`, `compare-hospital-quality`.
+  - Insurance: `research-underwriting-risk`, `price-claim-replacements`, `assess-property-hazards`.
+  - Real estate: `find-rental-comps`, `research-neighborhoods`, `track-development-projects`.
+  - Recruiting: `map-talent-pools`, `benchmark-salaries`, `track-competitor-hiring`.
+  - Public sector: `find-government-contracts`, `find-grants`, `track-legislation`.
+  - Travel: `compare-hotels`, `find-local-events`, `check-travel-requirements`.
+  - Media: `monitor-news`, `fact-check-claims`, `find-statistics`.
+  - Supply chain: `vet-suppliers`, `track-commodity-prices`.
+  - Market analysis: `track-competitors`, `size-a-market`.
 
 ### Security
 - **Skills no longer tell Claude to skip permission prompts.** The shared playbook, `CLAUDE.md`, and every skill and `seo-intel` workflow that spawned sub-agents with a bypass permission mode now spawn them with the default mode, so the user still approves each tool call. This was flagged by the Claude plugin directory security scan.
