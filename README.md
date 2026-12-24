@@ -50,12 +50,15 @@ Every skill lives directly under `skills/`. The category above is recorded as `m
 
 ### 1. Install
 
+Install the Nimble CLI (https://docs.nimbleway.com/nimble-sdk/sdks/cli), then sign in:
+
 ```bash
-npm i -g @nimble-way/nimble-cli
-export NIMBLE_API_KEY="your-api-key-here"
+nimble login
 ```
 
-[Sign up](https://online.nimbleway.com/signup) and grab your key from Account Settings > API Keys.
+CLI 1.4.0+ signs in with `nimble login`; the API-key method on the linked page still works.
+
+[Sign up](https://online.nimbleway.com/signup) first if you don't have an account.
 
 Then add the skills to your agent:
 
@@ -86,12 +89,6 @@ nimble search --query "AI agent frameworks" --max-results 10
 ```
 
 ## More install options
-
-**API key in settings.** Instead of exporting it, add it permanently to `~/.claude/settings.json`:
-
-```json
-{ "env": { "NIMBLE_API_KEY": "your-api-key-here" } }
-```
 
 **Claude plugin details.** The plugin's `.mcp.json` auto-registers as a Connector pointing at the Nimble MCP server over native HTTP with OAuth, so there's no API key header to manage. Search and Extract work right after install, without signing in; sign in for free for every other tool. Signed in before? Run `/mcp`, select `plugin:nimble:nimble`, choose Authenticate. In Codex, run `codex mcp login nimble`.
 

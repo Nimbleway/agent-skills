@@ -11,13 +11,9 @@ allowed-tools:
   - Bash(nimble:*)
   - Bash(claude mcp list)
   - Bash(npm --version)
-  - Bash(npm install -g @nimble-way/nimble-cli)
-  - Bash(npm i -g @nimble-way/nimble-cli)
   - Read
   - Write
   - AskUserQuestion
-  # Reading the hosted docs:
-  - WebFetch
   # Nimble MCP (agent templates and runs):
   - mcp__plugin_nimble_nimble__nimble_agent_templates_list
   - mcp__plugin_nimble_nimble__nimble_agent_templates_get
@@ -103,7 +99,7 @@ If neither check succeeds (no Nimble tool is listed and the CLI is missing or fa
 2. Connect it in the first of these ways that works, and stop at the first one that does:
    - Show the host's card to connect or install Nimble from nimbleway.com: the Connect card for the connector in Claude, the install card for the plugin in ChatGPT.
    - If you can't show a card and a check returned an authorization link, show that link to the user.
-   - If you can do neither but can run commands, follow https://docs.nimbleway.com/agent-onboarding.md and involve the user only for the sign-up and the approval. With only the CLI and no `NIMBLE_API_KEY`, an approval is not enough: follow the page's API key fallback and have the user set the key in their environment, never in the chat. That page is written for you: never link it or its steps to the user.
+   - If you can do neither but can run commands, use the CLI. If `nimble --version` fails, ask the user to install it themselves from https://docs.nimbleway.com/nimble-sdk/sdks/cli. Check sign-in with `nimble whoami`; if it fails, ask the user to run `nimble login` themselves (it opens the browser). Never read or print an API key. Then check with `nimble --client-source nimble-agent-skills agents list`.
    - If none of these works, tell the user how to find Nimble in this app, with the clicks: in ChatGPT, open Plugins in the sidebar, search for Nimble, pick the one described as "Expert web search for agents" and install it; in Claude, open Customize, then Connectors, then Nimble, then Connect. Never send the user to nimbleway.com for this.
 3. Ask with the question tool, with the options "I've connected Nimble" and "Not now". If the host has no question tool, end the message by asking them to reply "connected", and add nothing after that.
 
@@ -119,7 +115,7 @@ Do not comment on the connection check or on creating or reusing the agent. The 
 4. Poll with `nimble_agents_run_status` until the run finishes. On MCP each call waits up to about 45 seconds and returns "still running" if the run is not done: that is not an error, so call it again right away. Otherwise poll every 20-30 seconds. If a call fails with a transient error (timeout, server error, lost connection), retry only that call, once, and never send `nimble_agents_run` again. If starting the run fails with a transient error, check `nimble_agents_runs_list` for a run you already started before starting another. If a call fails again, say so and stop.
 5. Keep track of how long the run has been going: the time since you started it or, on MCP, about 45 seconds per status call. When it passes the top of its range (30 seconds for low, 3 minutes for medium, 15 minutes for high, 30 minutes for x-high), write one line to the user saying it is taking longer than usual, but that this is OK and you are still waiting for the result, then keep polling.
 
-With only the CLI, the same calls are under `nimble agents` and `nimble agents:runs`. Add `--client-source nimble-agent-skills` as a global flag before the subcommand on every call, as in `nimble --client-source nimble-agent-skills agents list`, and run `--help` for the other flags.
+With only the CLI, the same calls are under `nimble --client-source nimble-agent-skills agents` and `nimble --client-source nimble-agent-skills agents:runs`. Add `--client-source nimble-agent-skills` as a global flag before the subcommand on every call, as in `nimble --client-source nimble-agent-skills agents list`, and run `--help` for the other flags.
 
 ### Show the result
 

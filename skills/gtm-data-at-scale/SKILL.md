@@ -19,7 +19,7 @@ An **Extract Template** is a maintained scraper for one page type on one site (a
 | Thousands to millions of inputs, on a schedule | Extract Job | `POST /v2/jobs` or online.nimbleway.com/jobs |
 | A site with no template | Template generation | `POST /v2/extract/templates/generations` |
 
-Base URL `https://sdk.nimbleway.com`, header `Authorization: Bearer $NIMBLE_API_KEY` (never print the key). For large pulls prefer the CLI, SDKs or REST over MCP, so results go to files, not the context window.
+The shell examples use the `nimble` CLI, which takes the request body as JSON on stdin and calls the endpoint in the table. Check it is signed in with `nimble whoami`; if not, ask the user to run `nimble login` themselves. Never read or print an API key. For large pulls prefer the CLI over MCP, so results go to files, not the context window.
 
 ## 1. Frame the dataset like an operator
 
@@ -35,10 +35,10 @@ Pilot on 20 to 50 inputs, check the fields, then scale.
 
 ## 2. Find the template
 
-**Signed out on the free tier.** If `NIMBLE_API_KEY` is not set and `nimble_search` is listed but `nimble_extract_templates_list` is not, Extract Templates come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
+**Signed out on the free tier.** If the CLI is not signed in (`nimble whoami` fails, or there is no shell) and `nimble_search` is listed but `nimble_extract_templates_list` is not, Extract Templates come with a free sign-in. Tell the user in one line: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Wait for them to confirm. Never call a Nimble tool that isn't listed.
 
-1. **List**: `nimble_extract_templates_list(query="indeed")` or `GET /v2/extract/templates?limit=50&offset=0` (paginate through about 840). Each item has `name`, `managed_by` (`nimble` or `community`), and `metadata` (vertical, entity type, description).
-2. **Inspect**: `nimble_extract_templates_get(template_name=...)` or `GET /v2/extract/templates/{name}`. Read `published_version.input_schema` (required params and their exact names), `output_schema` (the fields you will get) and `samples`.
+1. **List**: `nimble_extract_templates_list(query="indeed")` or `nimble --client-source nimble-agent-skills extract:templates list --limit 50 --offset 0` (paginate through about 840). Each item has `name`, `managed_by` (`nimble` or `community`), and `metadata` (vertical, entity type, description).
+2. **Inspect**: `nimble_extract_templates_get(template_name=...)` or `nimble --client-source nimble-agent-skills extract:templates get --extract-template-name <name>`. Read `published_version.input_schema` (required params and their exact names), `output_schema` (the fields you will get) and `samples`.
 3. **Prefer `managed_by: "nimble"`** templates: Nimble maintains them around the clock and they auto-heal when sites change. Community templates work but vary; check a sample run before building on one.
 4. **Param names differ between templates**: `indeed_serp` takes `keyword` and `location`; `linkedin_job_search_*` takes `query` and `location`; `google_maps_search` takes `query` (and optional `coordinates`); `google_maps_reviews` takes `place_id`, `sort`, `num_results`; `chatgpt` and `perplexity` take `prompt` (and `country_code`); `google_ai` takes `keyword`; `youtube_channel` takes `account_id`. Always copy names from the `input_schema`.
 
@@ -63,9 +63,7 @@ Search can also run templates: `nimble_search` with `focus` set to up to 10 temp
 **Realtime (pilot and spot checks)**
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/extract/templates/run \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"template": "indeed_serp", "params": {"keyword": "account executive Rippling", "location": "United States"}}' \
+echo '{"template": "indeed_serp", "params": {"keyword": "account executive Rippling", "location": "United States"}}' | nimble --client-source nimble-agent-skills extract:templates run \
   | jq '.data.parsing'
 ```
 
@@ -74,42 +72,38 @@ Structured fields are in `data.parsing`. Add `"formats": ["markdown"]` or `["htm
 **Batch (up to 1,000 inputs per request)**
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/extract/templates/batch \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{
+echo '{
     "shared_inputs": {"template": "chatgpt", "params": {"country_code": "US", "tag": "aeo_panel_2026-11-12"}},
     "inputs": [
       {"params": {"prompt": "What are the best conversation intelligence tools for a 50-person sales team?"}},
       {"params": {"prompt": "Gong vs Clari vs Outreach for revenue forecasting"}}
     ]
-  }'
+  }' | nimble --client-source nimble-agent-skills extract:templates batch
 ```
 
 - `shared_inputs.template` is required and applies to every item; per-item `params` merge over `shared_inputs.params` (per-item wins). `formats` can be set shared or per item.
 - Delivery options go in `shared_inputs.params`: `storage_type` (`s3` or `gs`), `storage_url`, `storage_compress`, `callback_url`.
-- Poll `GET /v2/batches/{batch_id}/progress` until `completed: true`, then `GET /v2/batches/{batch_id}` for each task's `state` and `download_url`, and fetch each `success` task's `download_url` (or `GET /v2/tasks/{task_id}/results`). The progress counter can trail the task states, so also read task states from `GET /v2/batches/{batch_id}` and collect finished tasks as they land; retry `error` tasks once in a new batch.
+- Poll `nimble --client-source nimble-agent-skills batches progress --batch-id <id>` until `completed: true`, then `nimble --client-source nimble-agent-skills batches get --batch-id <id>` for each task's `state` and `download_url`, and fetch each `success` task's `download_url` (or `nimble --client-source nimble-agent-skills tasks results --task-id <id>`). The progress counter can trail the task states, so also read task states from `nimble --client-source nimble-agent-skills batches get` and collect finished tasks as they land; retry `error` tasks once in a new batch.
 - Put a `tag` in params (for example `hiring_panel_2026-11-12`) so rows can be traced to a collection run.
 
-**Async (single input, delivered)**: `POST /v2/extract/templates/async` with `template`, `params`, and optional `storage_type`, `storage_url`, `storage_object_name`, `storage_compress` or `callback_url`. Poll `GET /v2/tasks/{task_id}` until `state` is `success`, then `GET /v2/tasks/{task_id}/results`. Results land as `{task_id}.json` (or your object name) in the bucket. The callback carries task metadata only, not data.
+**Async (single input, delivered)**: `POST /v2/extract/templates/async` with `template`, `params`, and optional `storage_type`, `storage_url`, `storage_object_name`, `storage_compress` or `callback_url`. Poll `nimble --client-source nimble-agent-skills tasks get --task-id <id>` until `state` is `success`, then `nimble --client-source nimble-agent-skills tasks results --task-id <id>`. Results land as `{task_id}.json` (or your object name) in the bucket. The callback carries task metadata only, not data.
 
 **Extract Jobs (recurring feeds)**: the right tool once the pilot works. A job binds one template to an input set, a schedule and a destination, then fans out one run per input row with retries and concurrency handled by Nimble.
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/jobs \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{
+echo '{
     "name": "weekly-target-account-sales-hiring",
     "extract_template_name": "indeed_serp",
     "schedule": {"cron": "0 7 * * 1", "enabled": true},
     "inputs": {"type": "inline", "data": [{"keyword": "account executive Rippling", "location": "United States"}]},
     "destination": {"type": "s3", "path": "s3://gtm-signals/hiring/indeed/", "format": "parquet"}
-  }'
+  }' | nimble --client-source nimble-agent-skills jobs create
 ```
 
 - Inputs: inline JSON, an uploaded CSV or Parquet whose column names match the template params, an S3 file or folder (latest file is used), or a Databricks table via Delta Sharing. Rows may include `country`, `locale` and `tag`. Add your CRM account ID as an extra column and turn on **include input** so each output row carries it for joins.
 - Destinations: download from Nimble, S3, or Databricks (Delta Sharing, 14-day retention: materialize into your own table). Formats JSON, CSV or Parquet. From there, load into the warehouse and sync scores to the CRM with the user's existing reverse-ETL or CRM import.
-- Schedule: cron in UTC, or Day / Week / Month presets; manual triggers (`POST /v2/jobs/{job_id}/runs`) add runs without changing the schedule.
-- Monitor: `GET /v2/jobs/runs/{run_id}` for status; artifacts hold the input set, valid rows and invalid rows, with success rate and error samples per run. Edits take effect on the next run. One job runs one template; use one job per site.
+- Schedule: cron in UTC, or Day / Week / Month presets; manual triggers (`nimble --client-source nimble-agent-skills jobs:runs create --job-id <id>`) add runs without changing the schedule.
+- Monitor: `nimble --client-source nimble-agent-skills jobs:runs get --run-id <id>` for status; artifacts hold the input set, valid rows and invalid rows, with success rate and error samples per run. Edits take effect on the next run. One job runs one template; use one job per site.
 - Jobs run Extract Templates, not Web Search Agents. For a scheduled agent job (a weekly trigger watch), run the agent from the user's own scheduler.
 
 ## 4. When no template exists: generate one
@@ -117,20 +111,18 @@ curl -s -X POST https://sdk.nimbleway.com/v2/jobs \
 Use generation only when the catalog has nothing for the site and the data will be pulled repeatedly (a vertical directory, an association's member list, a marketplace's partner directory, a conference's exhibitor pages). For a one-off, use Extract or a Web Search Agent instead.
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/extract/templates/generations \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{
+echo '{
     "url": "https://www.example-conference.com/2026/exhibitors",
     "prompt": "Exhibitor directory page. Extract every exhibitor: company name, website, booth number, sponsorship tier, category, and the exhibitor profile URL.",
     "name": "example_conference_exhibitors",
     "output_schema": {"type": "array", "items": {"type": "object", "properties": {"company": {"type": "string"}, "website": {"type": "string"}, "tier": {"type": "string"}}}}
-  }'
+  }' | nimble --client-source nimble-agent-skills extract:templates:generations create
 ```
 
 - Required: `url` (a representative example page) and `prompt`. Optional: `name` (lowercase, digits and underscores), `input_schema`, `output_schema`, `metadata`.
-- Poll `GET /v2/extract/templates/generations/{generation_id}` until `status` is terminal. On success it reports `generated_version` with its `input_schema`, `output_schema` and `samples`. Check the samples on two or three other pages of the same type before trusting it.
+- Poll `nimble --client-source nimble-agent-skills extract:templates:generations get --generation-id <id>` until `status` is terminal. On success it reports `generated_version` with its `input_schema`, `output_schema` and `samples`. Check the samples on two or three other pages of the same type before trusting it.
 - Refine with `POST /v2/extract/templates/generations` and `{"from_extract_template": "<name>", "prompt": "Also capture the booth number; it was missing for sponsors"}`.
-- Manage: `GET /v2/extract/templates/{name}/versions` and `/versions/{version_id}` to compare versions, `PATCH /v2/extract/templates/{name}` (JSON Patch: `[{"op": "replace", "path": "...", "value": ...}]`), `DELETE /v2/extract/templates/{name}`.
+- Manage: `nimble --client-source nimble-agent-skills extract:templates:versions list` and `nimble --client-source nimble-agent-skills extract:templates:versions get` (`--extract-template-name`, `--version-id`) to compare versions, `PATCH /v2/extract/templates/{name}` (JSON Patch: `[{"op": "replace", "path": "...", "value": ...}]`), `DELETE /v2/extract/templates/{name}`.
 - MCP equivalents: `nimble_extract_templates_generate`, `nimble_extract_templates_generation_status`, `nimble_extract_templates_update_from_template`. Only generate when the user asked for a reusable template.
 
 ## 5. Make the data decision-grade

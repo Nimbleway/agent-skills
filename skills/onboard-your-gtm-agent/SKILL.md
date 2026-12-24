@@ -75,12 +75,14 @@ Keep the chart, the tiles and the question to one screen. No preamble. Then stop
 While the user answers, check silently. This probe is the only Nimble call before the user replies: no Search, Extract or Web Search Agent call on the example prompt or anything else, and no "test" or "verification" call. Either surface working means setup is done; once the user answers, skip to Step 5 and route their request.
 
 - **MCP:** if `nimble_agents_list` is listed, call it (read-only). Never call a Nimble tool that isn't listed.
-- **CLI:** if you can run shell commands: `command -v nimble && nimble --version && nimble agents list`. The CLI reads `NIMBLE_API_KEY` from the environment.
+- **CLI:** if you can run shell commands: `command -v nimble && nimble --version && nimble whoami && nimble agents list`.
 
 | Result | Next |
 | - | - |
 | Either probe returns data | Step 5 |
 | A Nimble tool returns an auth error or an authorization URL | Step 4 |
+| `nimble whoami` prints `Not authenticated` | Ask the user to run `nimble login` themselves, then probe again |
+| CLI below 1.4.0 (`whoami` is not a command) | Ask the user to update the CLI from https://docs.nimbleway.com/nimble-sdk/sdks/cli, then probe again |
 | `nimble_search` is listed but `nimble_agents_list` is not (Nimble's free tier, signed out) | Step 5. Route first; only if the chosen skill needs Web Search Agents or Extract Templates, give the sign-in line ("Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl.") and wait. A fast-search request runs on Search and Extract with no sign-in |
 | Nothing is installed and the user has no Nimble account | Step 3 |
 | Nothing is installed but the user has an account | Step 4 |
@@ -109,17 +111,11 @@ Default to the MCP server: it uses OAuth, so no API key is created, pasted or st
 | ChatGPT | Settings → Apps & Connectors → add a custom connector with URL `https://mcp.nimbleway.com/mcp` (requires developer mode on some plans), then sign in |
 | Cursor, VS Code, other MCP clients | Add `{"mcpServers": {"nimble": {"type": "http", "url": "https://mcp.nimbleway.com/mcp"}}}`; the first tool call starts OAuth |
 | Codex Desktop | Plugins → search **Nimble** → install and approve OAuth |
-| Codex CLI | In `~/.codex/config.toml`: `[mcp_servers.nimble-mcp-server]`, `url = "https://mcp.nimbleway.com/mcp"`, `bearer_token_env_var = "NIMBLE_API_KEY"` |
+| Codex CLI | In `~/.codex/config.toml`: `[mcp_servers.nimble-mcp-server]`, `url = "https://mcp.nimbleway.com/mcp"`, then `codex mcp login nimble-mcp-server` |
 
-**When the CLI or API is also needed.** The MCP server covers Search, Extract, Extract Templates, Map, Crawl and Web Search Agents. Enriching a whole CSV or CRM export, template batches and scheduled Extract Jobs are better through the CLI or REST API, so results land in files instead of the chat (`account-lists-and-enrichment`, `gtm-data-at-scale`). If the user's task needs those and the host has a terminal, ask once whether to add the CLI and say why in one sentence:
+**When the CLI or API is also needed.** The MCP server covers Search, Extract, Extract Templates, Map, Crawl and Web Search Agents. Enriching a whole CSV or CRM export, template batches and scheduled Extract Jobs are better through the CLI or REST API, so results land in files instead of the chat (`account-lists-and-enrichment`, `gtm-data-at-scale`). If the user's task needs those and the host has a terminal, ask once whether to add the CLI and say why in one sentence. The user installs it from https://docs.nimbleway.com/nimble-sdk/sdks/cli and runs `nimble login` in their own terminal.
 
-```bash
-npm i -g @nimble-way/nimble-cli
-```
-
-Then the user creates a key at **https://online.nimbleway.com/settings/api-keys** (one key per agent, named for it) and sets `NIMBLE_API_KEY` in their shell profile or secret manager.
-
-**Credential safety.** Never ask the user to paste the key into the chat. Never print it (`echo $NIMBLE_API_KEY`, `printenv`) or write it to a file that could be committed or shared. Check it exists with `[ -n "$NIMBLE_API_KEY" ] && echo set || echo missing` and let the shell expand it in an `Authorization: Bearer $NIMBLE_API_KEY` header.
+**Credential safety.** Never ask the user to paste a key into the chat. Never read, print (`printenv`) or write a key to a file. Check sign-in with `nimble whoami`, which masks the key.
 
 If a tool returns an authorization URL, show it exactly as given and wait. Do not fall back to a generic web search or fetch tool while waiting; that hides the setup problem and returns different data.
 
@@ -174,8 +170,6 @@ Say these once during onboarding, briefly, then apply them silently:
 
 ## Reference
 
-- Docs index: https://docs.nimbleway.com/llms.txt
-- Agent setup (general): https://docs.nimbleway.com/agent-onboarding.md
-- Credentials for agents: https://nimbleway.com/auth.md
+- Docs for the user: https://docs.nimbleway.com
 - GTM guide with code: https://www.nimbleway.com/blog/building-gtm-agents-three-use-cases-with-nimbles-apis
 - Pricing and usage: the Usage page in the Nimble dashboard

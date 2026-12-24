@@ -365,7 +365,7 @@ body{font-size:13px;color:var(--color-text-primary);background:transparent;paddi
 
 <!-- GEOGRAPHIC BREAKDOWN — interactive world map. Hover for summary, CLICK a point to pin the exact sources. -->
 <!-- geoPoints[] = {name, lat, lng, tier:'high'|'med'|'low', sources:[{head, plat, meta, url, tier}]}.
-     n (mention count) is derived from sources.length. Map geometry loads from world-atlas CDN with fallbacks.
+     n (mention count) is derived from sources.length. The map is drawn in plain SVG (lat/lng grid, no outside scripts or map data).
      Each source.url MUST be the EXACT Nimble result URL (article/post), never a homepage. -->
 <div class="sec">Geographic breakdown</div>
 <div class="geo-card">
@@ -416,8 +416,6 @@ body{font-size:13px;color:var(--color-text-primary);background:transparent;paddi
 
 <div class="footer">Generated [DATE] · Powered by Nimble + Claude · [MARKET PROFILE] source profile · brand_mentions.html · brand_mentions.md</div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 // ── MENTION DATA ──────────────────────────────────────────────────────────
 // SCORING:
@@ -843,9 +841,12 @@ const geoPoints=[
   ]},
 ];
 (function(){
-  const svgEl=document.getElementById('mapsvg'); if(!svgEl||typeof d3==='undefined')return;
-  const W=720,H=360;
-  const svg=d3.select('#mapsvg');
+  // Plain SVG, equirectangular projection: no outside scripts or map data, so the report runs offline.
+  const svgEl=document.getElementById('mapsvg'); if(!svgEl)return;
+  const W=720,H=360, NS='http://www.w3.org/2000/svg';
+  // CSS variables only resolve in style, not in SVG attributes, so paint goes through style.
+  const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs){const v=String(attrs[k]);if(v.startsWith('var('))e.style.setProperty(k,v);else e.setAttribute(k,v);}(parent||svgEl).appendChild(e);return e;};
+  const proj=([lng,lat])=>[(lng+180)/360*W,(90-lat)/180*H];
   const tt=document.getElementById('geo-tt');
   const mo=document.getElementById('mapouter');
   const detail=document.getElementById('geo-detail');
@@ -860,45 +861,27 @@ const geoPoints=[
     detailInner.innerHTML=`<div class="gd-head"><div class="gd-title"><span class="gd-dot" style="background:${tierCol[p.tier]}"></span>${p.name}<span class="gd-count">${p.sources.length} mention${p.sources.length>1?'s':''}</span></div><button class="gd-close" onclick="closeGeoDetail()">Close</button></div><div class="gd-srclist">${rows}</div>`;
     detail.classList.add('open');
   }
-  function plot(proj){
-    geoPoints.forEach(p=>{
-      const xy=proj([p.lng,p.lat]); if(!xy)return;
-      const [x,y]=xy;
-      const g=svg.append('g').attr('transform',`translate(${x},${y})`).style('cursor','pointer');
-      if(p.tier==='high'){g.append('circle').attr('r',tierR[p.tier]+5).attr('fill',tierCol[p.tier]).attr('opacity',0.15);}
-      const c=g.append('circle').attr('r',tierR[p.tier]).attr('fill',tierCol[p.tier]).attr('opacity',0.9).attr('stroke','#fff').attr('stroke-width',1);
-      g.on('mouseenter',()=>{
-        c.attr('r',tierR[p.tier]+2).attr('opacity',1);
-        const sr=svgEl.getBoundingClientRect(), mr=mo.getBoundingClientRect();
-        const rx=sr.left-mr.left+(x/W)*sr.width, ry=sr.top-mr.top+(y/H)*sr.height;
-        tt.innerHTML=`<div class="geo-tt-name">${p.name}</div><div class="geo-tt-row"><span>Mentions</span><span class="geo-tt-val">${p.sources.length}</span></div><div class="geo-tt-row"><span>Activity</span><span class="geo-tt-val">${p.tier}</span></div><div class="geo-tt-hint">Click to see exact sources</div>`;
-        tt.style.left=Math.min(rx+12, mr.width-220)+'px';
-        tt.style.top=Math.max(ry-10,4)+'px';
-        tt.style.opacity=1;
-      }).on('mouseleave',()=>{c.attr('r',tierR[p.tier]).attr('opacity',0.9); tt.style.opacity=0;})
-        .on('click',()=>{ pinned===p.name?closeGeoDetail():openDetail(p); });
+  el('rect',{x:0,y:0,width:W,height:H,rx:6,fill:'var(--color-background-secondary,#f5f5f4)'});
+  for(let lng=-150;lng<=150;lng+=30){const [x]=proj([lng,0]);el('line',{x1:x,y1:0,x2:x,y2:H,stroke:'var(--color-border-tertiary,#e7e5e4)','stroke-width':0.5});}
+  for(let lat=-60;lat<=60;lat+=30){const [,y]=proj([0,lat]);el('line',{x1:0,y1:y,x2:W,y2:y,stroke:lat===0?'var(--color-border-secondary,#d6d3d1)':'var(--color-border-tertiary,#e7e5e4)','stroke-width':lat===0?1:0.5});}
+  geoPoints.forEach(p=>{
+    const [x,y]=proj([p.lng,p.lat]);
+    const g=el('g',{transform:`translate(${x},${y})`}); g.style.cursor='pointer';
+    if(p.tier==='high')el('circle',{r:tierR[p.tier]+5,fill:tierCol[p.tier],opacity:0.15},g);
+    const c=el('circle',{r:tierR[p.tier],fill:tierCol[p.tier],opacity:0.9,stroke:'#fff','stroke-width':1},g);
+    el('text',{y:-tierR[p.tier]-4,'text-anchor':'middle','font-size':10,fill:'var(--color-text-secondary,#57534e)'},g).textContent=p.name;
+    g.addEventListener('mouseenter',()=>{
+      c.setAttribute('r',tierR[p.tier]+2); c.setAttribute('opacity',1);
+      const sr=svgEl.getBoundingClientRect(), mr=mo.getBoundingClientRect();
+      const rx=sr.left-mr.left+(x/W)*sr.width, ry=sr.top-mr.top+(y/H)*sr.height;
+      tt.innerHTML=`<div class="geo-tt-name">${p.name}</div><div class="geo-tt-row"><span>Mentions</span><span class="geo-tt-val">${p.sources.length}</span></div><div class="geo-tt-row"><span>Activity</span><span class="geo-tt-val">${p.tier}</span></div><div class="geo-tt-hint">Click to see exact sources</div>`;
+      tt.style.left=Math.min(rx+12, mr.width-220)+'px';
+      tt.style.top=Math.max(ry-10,4)+'px';
+      tt.style.opacity=1;
     });
-  }
-  const sources=[
-    'https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',
-    'https://unpkg.com/world-atlas@2.0.2/countries-110m.json',
-    'https://cdnjs.cloudflare.com/ajax/libs/world-atlas/2.0.2/countries-110m.json'
-  ];
-  function tryLoad(i){
-    if(i>=sources.length){
-      svg.append('text').attr('x',W/2).attr('y',H/2).attr('text-anchor','middle').attr('fill','var(--color-text-secondary)').attr('font-size',13).text('Map unavailable');
-      return;
-    }
-    fetch(sources[i]).then(r=>{if(!r.ok)throw 0;return r.json();}).then(world=>{
-      const feat=topojson.feature(world,world.objects.countries);
-      const proj=d3.geoNaturalEarth1().fitSize([W,H],feat);
-      const path=d3.geoPath(proj);
-      svg.append('g').selectAll('path').data(feat.features).join('path').attr('d',path)
-        .attr('fill','var(--color-background-secondary)').attr('stroke','var(--color-border-secondary)').attr('stroke-width',0.5);
-      plot(proj);
-    }).catch(()=>tryLoad(i+1));
-  }
-  tryLoad(0);
+    g.addEventListener('mouseleave',()=>{c.setAttribute('r',tierR[p.tier]); c.setAttribute('opacity',0.9); tt.style.opacity=0;});
+    g.addEventListener('click',()=>{ pinned===p.name?closeGeoDetail():openDetail(p); });
+  });
 })();
 
 filter();

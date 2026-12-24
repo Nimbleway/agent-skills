@@ -48,7 +48,7 @@ nimble --transform "links.#.url" map --url "https://docs.example.com" --limit 10
 
 ```python
 from nimble_python import Nimble
-nimble = Nimble(api_key=os.environ["NIMBLE_API_KEY"])
+nimble = Nimble(api_key="YOUR_API_KEY")
 
 resp = nimble.map(url="https://docs.example.com", limit=100, sitemap="include")
 links = resp.links  # list of link objects

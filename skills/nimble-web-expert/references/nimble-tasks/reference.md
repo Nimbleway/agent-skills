@@ -47,7 +47,7 @@ nimble tasks get --task-id "8e8cfde8-345b-42b8-b3e2-0c61eb11e00f"
 **Python SDK:**
 ```python
 from nimble_python import Nimble
-nimble = Nimble(api_key=os.environ["NIMBLE_API_KEY"])
+nimble = Nimble(api_key="YOUR_API_KEY")
 
 task = nimble.tasks.get(task_id)
 state = task.task.state
