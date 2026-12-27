@@ -59,7 +59,7 @@ Also simultaneously:
 - Check for existing checkpoints: `ls ~/.nimble/memory/local-places/checkpoints/ 2>/dev/null`
 
 From the results:
-- CLI missing or API key unset -> `references/profile-and-onboarding.md`, stop
+- CLI missing, below 1.4.0, or `nimble whoami` fails -> `references/profile-and-onboarding.md`, stop
 - Tag all `nimble` CLI calls: `nimble --client-source nimble-agent-skills <subcommand>`. MCP requests are attributed at the transport level — see `references/nimble-playbook.md`.
 - Profile exists -> note the user's location preferences if any. Determine mode
   using smart date windowing from `references/nimble-playbook.md`:

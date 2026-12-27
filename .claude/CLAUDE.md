@@ -14,9 +14,10 @@ Business skills are built on top of the core skill — they call `nimble search`
 
 ## Prerequisites
 
+Install the Nimble CLI (https://docs.nimbleway.com/nimble-sdk/sdks/cli), then:
+
 ```bash
-npm i -g @nimble-way/nimble-cli
-export NIMBLE_API_KEY="your-key"   # or set in ~/.claude/settings.json under env
+nimble login
 ```
 
 ## Repo structure

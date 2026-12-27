@@ -62,5 +62,5 @@ For 20+ inputs, generate a Python `asyncio` script using the template in `refere
 **Always check setup first:**
 
 ```bash
-nimble --version   # missing → npm i -g @nimble-way/nimble-cli
+nimble --version   # missing → ask the user to install it from https://docs.nimbleway.com/nimble-sdk/sdks/cli
 ```

@@ -18,7 +18,7 @@ Two Nimble capabilities do this work:
 
 Rule of thumb: if the next step is reading, parse with Extract. If the next step needs the file itself, download with Media.
 
-Both run through the REST API, the SDKs (`nimble_python`, `@nimble-way/nimble-js`, `nimble-go`) or the `nimble` CLI with `NIMBLE_API_KEY` set. The Nimble MCP server does not expose Media or file-parsing options, so when you only have MCP, use `nimble_extract` for HTML pages and tell the user the CLI or API is needed for parsing documents and downloading media. Never print the API key; let the shell expand `$NIMBLE_API_KEY`.
+Run both with the `nimble` CLI, which takes the request body as JSON on stdin. Check it is signed in with `nimble whoami`; if not, ask the user to run `nimble login` themselves. Never read or print an API key. The Nimble MCP server does not expose Media or file-parsing options, so when you only have MCP, use `nimble_extract` for HTML pages and tell the user the CLI is needed for parsing documents and downloading media.
 
 ## 1. Find the right document first
 
@@ -31,28 +31,16 @@ Both run through the REST API, the SDKs (`nimble_python`, `@nimble-way/nimble-js
 ## 2. Parse a document into markdown
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/extract \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{
+echo '{
     "url": "https://investors.example.com/static-files/q3-2026-deck.pdf",
     "formats": ["markdown"],
     "file_parsing_options": {"mode": "light", "max_pages": 80}
-  }' | jq -r '.data.markdown' > q3-2026-deck.md
+  }' | nimble --client-source nimble-agent-skills extract run > q3-2026-deck.json
+jq -r '.data.markdown' q3-2026-deck.json > q3-2026-deck.md
+jq '.warnings // []' q3-2026-deck.json
 ```
 
-Python (plain HTTP, works with any SDK version):
-
-```python
-import os, requests
-r = requests.post("https://sdk.nimbleway.com/v2/extract",
-    headers={"Authorization": f"Bearer {os.environ['NIMBLE_API_KEY']}"},
-    json={"url": url, "formats": ["markdown"],
-          "file_parsing_options": {"mode": "pro", "max_pages": 150}},
-    timeout=300)
-r.raise_for_status()
-doc = r.json()
-markdown, warnings = doc["data"].get("markdown", ""), doc.get("warnings", [])
-```
+Save the response once, then read the markdown and `warnings` (pages that failed to parse) from the saved file.
 
 **Choose the mode**
 
@@ -85,30 +73,18 @@ Start with `light` for text. Switch to `pro` when tables come back flattened or 
 
 ## 4. Download files with Media
 
-**Realtime (raw bytes back in the response):**
-
-```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/media \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"url": "https://investors.example.com/q3-2026-deck.pdf",
-       "expected_mime_types": ["application/pdf"]}' \
-  -D headers.txt --output 2026-11-11_EXMP_q3-2026-deck.pdf
-```
-
-The body is the file itself, not JSON. Read the actual type from the `Content-Type` response header. In the SDKs, read the raw response (`nimble.media.with_raw_response.run(...)` in Python, `.asResponse()` in TypeScript). The CLI prints structured output only, so use curl or an SDK for downloads.
+**Realtime** (`POST /v2/media`) returns the raw file bytes. The CLI prints structured output only, so it cannot save them. When the user needs a local copy, point them to the realtime call in the SDKs (`nimble.media.with_raw_response.run(...)` in Python, `.asResponse()` in TypeScript) for their own code. From this skill, use async delivery to their bucket.
 
 **Async (file delivered to your bucket):**
 
 ```bash
-curl -s -X POST https://sdk.nimbleway.com/v2/media/async \
-  -H "Authorization: Bearer $NIMBLE_API_KEY" -H "Content-Type: application/json" \
-  -d '{"url": "https://example.com/webcast-replay.mp4",
+echo '{"url": "https://example.com/webcast-replay.mp4",
        "expected_mime_types": ["video/mp4"],
        "storage": {"url": "s3://research-archive/exmp/2026-q3/", "type": "s3",
-                   "object_name": "exmp_2026q3_webcast_20261111"}}'
+                   "object_name": "exmp_2026q3_webcast_20261111"}}' | nimble --client-source nimble-agent-skills media run-async
 ```
 
-It returns a `task.id` at once; poll `GET /v2/tasks/{task_id}` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
+It returns a `task.id` at once; poll `nimble --client-source nimble-agent-skills tasks get --task-id <id>` until `state` is `success` (or `failed`). The file lands at `storage.url` + `object_name` + its original extension. Bucket permissions must be granted to Nimble first (see the Callbacks & Delivery guide in the Nimble docs). Use async for large files, video, and anything going straight into a data lake.
 
 **Parameters**
 
@@ -137,4 +113,4 @@ For tens to hundreds of documents (every 10-K exhibit for a coverage list, every
 - Public documents only. Do not fetch material behind logins, paywalls or registration walls, leaked or "confidential" decks circulating online, or expert-network transcripts: they carry MNPI risk.
 - Respect each source's access policy. SEC EDGAR asks for modest request rates (around 10 requests a second at most); keep batch concurrency low there.
 - Copyrighted reports (broker research, paid newsletters) are not fair game for redistribution, even when a copy is online.
-- Never print or log `NIMBLE_API_KEY`.
+- Never read, print or log an API key.

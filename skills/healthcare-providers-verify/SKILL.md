@@ -72,7 +72,7 @@ Classify discovered templates into verification categories and validate with
 `nimble extract:templates get` per `references/extract-templates-reference.md`.
 
 From the preflight results:
-- CLI missing or API key unset -> `references/profile-and-onboarding.md`, stop
+- CLI missing, below 1.4.0, or `nimble whoami` fails -> `references/profile-and-onboarding.md`, stop
 - Tag all `nimble` CLI calls: `nimble --client-source nimble-agent-skills <subcommand>`. MCP requests are attributed at the transport level — see `references/nimble-playbook.md`.
 - Profile exists -> note it for context. Determine mode using smart date windowing
   from `references/nimble-playbook.md`:

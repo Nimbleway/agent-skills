@@ -54,7 +54,7 @@ nimble crawl run --url "https://docs.example.com" --limit 50 --name "docs-crawl"
 
 ```python
 from nimble_python import Nimble
-nimble = Nimble(api_key=os.environ["NIMBLE_API_KEY"])
+nimble = Nimble(api_key="YOUR_API_KEY")
 
 resp = nimble.crawl.run(url="https://docs.example.com", limit=50, name="docs-crawl")
 crawl_id = resp.crawl_id

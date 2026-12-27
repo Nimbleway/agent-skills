@@ -12,7 +12,7 @@ description: |
 
 | Error                             | Cause                                                         | Solution                                                                                                |
 | --------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `NIMBLE_API_KEY not set`          | Missing env variable                                          | `export NIMBLE_API_KEY="your-key"`                                                                      |
+| `Not authenticated`               | CLI not signed in                                             | Ask the user to run `nimble login`                                                                      |
 | `401 Unauthorized`                | Invalid or expired API key                                    | Verify key at nimbleway.com → Account Settings                                                          |
 | `402 Payment Required`            | Premium feature (e.g. `--include-answer`) not on current plan | Retry the same query without `--include-answer` and continue                                            |
 | `403 Forbidden`                   | Same as 402 for some endpoints                                | Same — retry without the premium flag                                                                   |
@@ -23,7 +23,7 @@ description: |
 | Timeout (extract, with render)    | Page JS takes too long to settle                              | Retry with increased `--render-options '{"timeout": 60000}'`, then 90000. See timeout escalation below. |
 | Empty or minimal content          | JavaScript-rendered page                                      | Add `--render` flag to execute JavaScript before extraction                                             |
 | No results                        | Query too narrow or wrong focus                               | Try different `--focus`; broaden query; remove domain filters                                           |
-| CLI not found                     | Nimble CLI not installed                                      | `npm i -g @nimble-way/nimble-cli`                                                                       |
+| CLI not found                     | Nimble CLI not installed                                      | Ask the user to install it from https://docs.nimbleway.com/nimble-sdk/sdks/cli                                  |
 
 ## Known site limitations
 
