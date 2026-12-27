@@ -206,6 +206,25 @@ else
   note "MISSING  $MARKETPLACE"
 fi
 
+# ---------------------------------------------------------------------------
+# 5. Agent specs shipped in more than one skill must be identical copies.
+# ---------------------------------------------------------------------------
+echo
+echo "Shared agent specs:"
+drift=0
+for name in $(find skills -path 'skills/*/agents/*.json' -exec basename {} \; | sort | uniq -d); do
+  first=""
+  for spec in skills/*/agents/"$name"; do
+    if [ -z "$first" ]; then
+      first="$spec"
+    elif ! cmp -s "$first" "$spec"; then
+      note "DRIFT    $spec differs from $first — edit one, then copy it over the other"
+      drift=1
+    fi
+  done
+done
+[ "$drift" -eq 0 ] && echo "  ok       specs shared between skills are identical"
+
 echo
 if [ "$problems" -gt 0 ]; then
   fail "$problems structural problem(s) found.
