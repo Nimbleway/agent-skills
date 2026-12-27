@@ -4,6 +4,17 @@
 
 ### Added
 - **`monitor-supply-chain-risks` use-case skill** for the Nimble gallery agent template `monitor-supply-chain-risks`: the recent news events that could disrupt a supplier, material, region, port or shipping route, each with its date, place, kind of risk, effect and status, every value with its source and a confidence grade.
+- **30 use-case skills** for the Nimble gallery agent templates of the same names, every value with its source and a confidence grade:
+  - Legal: `search-case-law`, `search-prior-art`, `check-trademark-conflicts`, `track-regulatory-changes`.
+  - Healthcare: `track-clinical-trials`, `review-medical-literature`, `track-drug-approvals`, `compare-hospital-quality`.
+  - Insurance: `research-underwriting-risk`, `price-claim-replacements`, `assess-property-hazards`.
+  - Real estate: `find-rental-comps`, `research-neighborhoods`, `track-development-projects`.
+  - Recruiting: `map-talent-pools`, `benchmark-salaries`, `track-competitor-hiring`.
+  - Public sector: `find-government-contracts`, `find-grants`, `track-legislation`.
+  - Travel: `compare-hotels`, `find-local-events`, `check-travel-requirements`.
+  - Media: `monitor-news`, `fact-check-claims`, `find-statistics`.
+  - Supply chain: `vet-suppliers`, `track-commodity-prices`.
+  - Market analysis: `track-competitors`, `size-a-market`.
 - **Plugin icon** at `.claude-plugin/icon.png` (1024×1024): the Nimble mark from the brand SVG on Nimble yellow, matching `assets/nimble-logo.png`, and declared with the `icon` field in `plugin.json`, which is where the Claude plugin directory reads it. The directory needs a 512–2048 px square icon.
 
 ### Security
