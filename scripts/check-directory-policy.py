@@ -59,12 +59,15 @@ DOC_RULES = [
 ]
 
 
-def scan_lines(paths, rules):
-    """Report every line that matches a rule."""
+def scan_lines(paths, rules, fenced_rules=()):
+    """Report every line that matches a rule; fenced_rules apply only inside ``` blocks."""
     errors = []
     for path in paths:
+        fenced = False
         for n, line in enumerate(path.read_text().splitlines(), 1):
-            for regex, message in rules:
+            if line.lstrip().startswith("```"):
+                fenced = not fenced
+            for regex, message in [*rules, *(fenced_rules if fenced else ())]:
                 if regex.search(line):
                     errors.append(f"{path.relative_to(ROOT)}:{n}: {message}")
     return errors
@@ -73,7 +76,10 @@ def scan_lines(paths, rules):
 def main() -> int:
     docs = [ROOT / "AUTH.md", ROOT / "README.md", ROOT / "CONTRIBUTING.md"] + sorted((ROOT / ".claude").glob("*.md")) + sorted(ROOT.glob("agents/**/*"))
     docs = sorted(ROOT.glob("skills/**/*.md*")) + sorted((ROOT / "_shared").glob("*.md")) + [d for d in docs if d.is_file()]
-    errors = scan_lines(docs, DOC_RULES)
+    # Only images shipped in the plugin count inside a code block; a sample may save its own screenshot.
+    bundled = {re.escape(p.name) for d in ("assets", "skills", ".claude-plugin") for p in (ROOT / d).rglob("*") if RASTER.search(p.name)}
+    fenced_rules = [(re.compile("|".join(sorted(bundled))), "uses a bundled image in a code block")] if bundled else []
+    errors = scan_lines(docs, DOC_RULES, fenced_rules)
     # History may name removed flags and gates, so only the download and image rules apply to it.
     errors += scan_lines([ROOT / "CHANGELOG.md"], [DOWNLOAD_RULE, IMAGE_RULE])
     scripts = [p for ext in ("py", "sh") for p in ROOT.glob(f"skills/**/*.{ext}")] + list(ROOT.glob("scripts/onboarding_*.py"))
