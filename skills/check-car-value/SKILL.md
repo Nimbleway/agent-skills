@@ -123,7 +123,7 @@ When the run finishes, get `nimble_agents_run_result` and write the result out i
 
 - Start with one line saying what was found, for example the guides' values side by side.
 - Then the result in the shape that fits: a table for lists, people and events, one row each; short sections for briefs and memos; a field, value and source table for a single record. Show the whole list.
-- Put each source next to the claim it supports, as a link.
+- Put each source next to the claim it supports, as a link, with its confidence grade labelled as confidence ("Confidence: high", "Confidence: medium" or "Confidence: low"), never a bare grade. The first time you show grades, say in one sentence how a grade is set: a primary source, such as a pricing guide's own page or the listing itself, or two independent domains make it high; a single secondary source, medium; no usable citation, low.
 - Use the agent's wording and numbers. Add nothing from your own knowledge, and show no raw JSON or field names.
 - End with one line on what a deeper run may be able to find, such as empty fields or thin areas. If the run was already high, say what the sources did not cover.
 

@@ -85,6 +85,7 @@ Example: `Mintlify (mintlify.com), past month`
 
 - One brand at a time. If the user names several, run the first and offer the rest next. A competitor to compare with can go after the kind of mention ("compared with <competitor>").
 - Leave out any part of the pattern the user skipped: leaving it out is the default.
+- If the website is skipped and the name is a common word or shared by several companies, put what the brand does after the name instead of the domain, using what the user already said: `Linear (project tracking software)`.
 
 ### Connect Nimble
 
@@ -124,7 +125,7 @@ When the run finishes, get `nimble_agents_run_result` and write the result out i
 
 - Start with one line saying what was found, for example how many mentions and the most common kind or tone.
 - Then the result in the shape that fits: a table for lists, people and events, one row each; short sections for briefs and memos; a field, value and source table for a single record. Show the whole list.
-- Put each source next to the claim it supports, as a link.
+- Put each source next to the claim it supports, as a link, with its confidence grade labelled as confidence ("Confidence: high", "Confidence: medium" or "Confidence: low"), never a bare grade. The first time you show grades, say in one sentence how a grade is set: a primary source, such as the page the mention is on, or two independent domains make it high; a single secondary source, medium; no usable citation, low.
 - Use the agent's wording and numbers. Add nothing from your own knowledge, and show no raw JSON or field names.
 - End with one line on what a deeper run may be able to find, such as empty fields or thin areas. If the run was already high, say what the sources did not cover.
 
