@@ -15,6 +15,10 @@
   - Media: `monitor-news`, `fact-check-claims`, `find-statistics`.
   - Supply chain: `vet-suppliers`, `track-commodity-prices`.
   - Market analysis: `track-competitors`, `size-a-market`.
+- **5 more use-case skills** for the Nimble gallery agent templates of the same names, every value with its source and a confidence grade:
+  - Ecommerce: `find-coupon-codes`, `check-car-value`, `compare-electronics-prices`.
+  - Media: `find-podcast-guests`.
+  - Social listening: `monitor-brand-mentions`. `brand-mention-monitor` stays the recurring, scored social-listening sweep.
 - **Plugin icon** at `.claude-plugin/icon.png` (1024×1024): the Nimble mark from the brand SVG on Nimble yellow, matching `assets/nimble-logo.png`, and declared with the `icon` field in `plugin.json`, which is where the Claude plugin directory reads it. The directory needs a 512–2048 px square icon.
 
 ### Security
