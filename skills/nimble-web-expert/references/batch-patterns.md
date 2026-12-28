@@ -146,7 +146,7 @@ wait
 
 ## Large-scale batches — generate a script
 
-For 20+ inputs, generate a Python script and run it with `uv run`.
+For 20+ inputs, generate a Python script and run it with `python3` (standard library only).
 
 **Prefer the server-side batch endpoint.** For a single template over many items, one
 `nimble extract:templates batch` call (up to 1,000 items, server-side parallelism) beats
@@ -168,10 +168,6 @@ or interleaving with other work. Shell out to the verified CLI via `asyncio.crea
 ### Template — parallel Extract Template runs (CLI subprocess)
 
 ```python
-# /// script
-# requires-python = ">=3.11"
-# dependencies = []
-# ///
 """Run a Nimble Extract Template in parallel across inputs via the CLI."""
 import asyncio, json, os, pathlib
 
@@ -185,7 +181,6 @@ INPUTS = [
 CONCURRENCY = 8
 OUT_DIR = pathlib.Path(".nimble")
 OUT_DIR.mkdir(exist_ok=True)
-SEM = asyncio.Semaphore(CONCURRENCY)
 
 
 async def run_one(params: dict) -> dict:
@@ -193,16 +188,15 @@ async def run_one(params: dict) -> dict:
     slug = str(key).replace(" ", "-")
     out_file = OUT_DIR / f"{TEMPLATE}-{slug}.json"
 
-    async with SEM:
-        proc = await asyncio.create_subprocess_exec(
-            "nimble", "--client-source", "nimble-agent-skills",
-            "--transform", "data.parsing",
-            "extract:templates", "run", "--template", TEMPLATE,
-            "--params", json.dumps(params),
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
-            env={**os.environ},
-        )
-        stdout, stderr = await proc.communicate()
+    proc = await asyncio.create_subprocess_exec(
+        "nimble", "--client-source", "nimble-agent-skills",
+        "--transform", "data.parsing",
+        "extract:templates", "run", "--template", TEMPLATE,
+        "--params", json.dumps(params),
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        env={**os.environ},
+    )
+    stdout, stderr = await proc.communicate()
 
     if proc.returncode != 0:
         print(f"  ✗ {key}: {stderr.decode().strip()[:80]}")
@@ -215,8 +209,14 @@ async def run_one(params: dict) -> dict:
 
 
 async def main():
+    sem = asyncio.Semaphore(CONCURRENCY)
+
+    async def bounded(p):
+        async with sem:
+            return await run_one(p)
+
     print(f"Running {len(INPUTS)} inputs (concurrency={CONCURRENCY})...")
-    results = await asyncio.gather(*[run_one(p) for p in INPUTS], return_exceptions=True)
+    results = await asyncio.gather(*[bounded(p) for p in INPUTS], return_exceptions=True)
     ok = [r for r in results if isinstance(r, dict) and "error" not in r]
     fail = [r for r in results if isinstance(r, dict) and "error" in r]
     print(f"\nDone: {len(ok)} succeeded, {len(fail)} failed")
@@ -227,16 +227,12 @@ asyncio.run(main())
 Run with:
 
 ```bash
-uv run batch.py
+python3 batch.py
 ```
 
 ### Template — parallel URL extraction
 
 ```python
-# /// script
-# requires-python = ">=3.11"
-# dependencies = []
-# ///
 """Extract multiple URLs in parallel via nimble CLI."""
 import asyncio, os, pathlib, re
 
@@ -259,7 +255,7 @@ async def extract_one(url: str) -> dict:
     out_file = OUT_DIR / f"extract-{slug}.md"
 
     proc = await asyncio.create_subprocess_exec(
-        "nimble", "--transform", "data.markdown",
+        "nimble", "--client-source", "nimble-agent-skills", "--transform", "data.markdown",
         "extract", "--url", url, "--format", "markdown",
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,

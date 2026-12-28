@@ -50,7 +50,6 @@ CONFIG = dict(
     Y_MIN=0.28, Y_MAX=0.56, Y_STEP=0.04,
     Y_LABEL="Accuracy + coverage score",
     PAGE_TITLE="Nimble for GTM research",
-    WINDOW_HEIGHT=1090,
     SPAN_LAST_ODD_TILE=True,  # five tiles: the last one spans both columns
 )
 

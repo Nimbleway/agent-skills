@@ -117,11 +117,8 @@ claude "run competitor-intel for acme.com"
 python3 scripts/run-routing-eval.py --runs 3
 
 # Production CLI eval — run nimble-web-expert via Claude/Codex against the
-# private Langfuse dataset. See evals/README.md.
+# private Langfuse dataset. Setup and commands are in evals/README.md.
 # Prompts/traces are never committed to this public repo.
-cd evals && uv sync
-uv run python -m evals.suites.web_expert \
-  --dataset-name=nimble-web-expert-production --runtime claude --max-items 50
 
 # Packaging gates — all of these run in CI on every PR. Two workflows carry them, and
 # both are required status checks on main: "All version references agree" and

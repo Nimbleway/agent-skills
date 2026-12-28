@@ -4,7 +4,7 @@
 Checks: approval-skipping sub-agent modes, broad Bash pre-approvals and
 Skill/Task/Agent/WebFetch entries and pre-approved installs in skill allowed-tools,
 instructions or specs fetched from the web at run time, reading the API key from the user's
-environment, a shown Nimble CLI install command, an "API key unset" sign-in gate, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
+environment, shown package runners and install commands, bundled images in inline code or scripts, an "API key unset" sign-in gate, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
 privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
 """
 import json
@@ -22,7 +22,12 @@ INSTALL = re.compile(r"Bash\((npm (i|install|exec)|npx|pnpm (i|install|add|dlx)|
 # The plugin must not read a credential from the user's machine; the CLI and MCP sign in themselves.
 KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_KEY|getenv\([\"']NIMBLE_API_KEY")
 # Point users to the install instructions instead of showing a download-and-run command.
-CLI_INSTALL = re.compile(r"(npm|pnpm|yarn|bun) (i|install|add|update|uninstall)\b.*@nimble-way/nimble-cli")
+DOWNLOAD_RUN = re.compile(r"\b(npx|uvx|bunx|pipx)\b|\buv (run|sync|tool|pip|add)\b|\b(npm|pnpm|yarn|bun) (i|install|add|exec|dlx|update|uninstall)\b"
+                          r"|\bpip3? install\b|\bbrew install\b|\bgit clone\b|\bclaude plugin (install|marketplace add)\b|\b(curl|wget)\b[^|`]*\|\s*(sudo )?(ba|z)?sh\b")
+# The directory treats an image that a command or script can reach as unchecked code; use a Markdown image or link.
+IMAGE = r"\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)\b"
+IMAGE_CODE = re.compile(r"`[^`\n]*" + IMAGE + r"[^`\n]*`")
+RASTER = re.compile(r"\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf)\b")  # scripts may write SVG, which is text
 # Sign-in is checked with `nimble whoami`; an "API key unset" gate stops `nimble login` users.
 STALE_GATE = re.compile(r"API key (is )?unset", re.I)
 # A generated report that loads scripts or data from a CDN runs code from outside the plugin.
@@ -43,7 +48,7 @@ def allowed_tools(skill_md: Path):
 
 def main() -> int:
     errors = []
-    docs = [ROOT / "AUTH.md", ROOT / "README.md"] + sorted((ROOT / ".claude").glob("*.md")) + sorted(ROOT.glob("agents/**/*"))
+    docs = [ROOT / "AUTH.md", ROOT / "README.md", ROOT / "CONTRIBUTING.md"] + sorted((ROOT / ".claude").glob("*.md")) + sorted(ROOT.glob("agents/**/*"))
     for path in sorted(ROOT.glob("skills/**/*.md*")) + sorted((ROOT / "_shared").glob("*.md")) + [d for d in docs if d.is_file()]:
         for n, line in enumerate(path.read_text().splitlines(), 1):
             if "bypassPermissions" in line:
@@ -52,12 +57,22 @@ def main() -> int:
                 errors.append(f"{path.relative_to(ROOT)}:{n}: instructions or specs fetched from the web at run time; ship them in the plugin")
             if KEY_READ.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth")
-            if CLI_INSTALL.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: shows a CLI install command; link the install instructions instead")
+            if DOWNLOAD_RUN.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: shows a command that downloads code; link the tool's install instructions instead")
+            if IMAGE_CODE.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: names an image in inline code; use a Markdown image or link")
             if CDN.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: points at a CDN; keep generated pages self-contained")
             if STALE_GATE.search(line):
                 errors.append(f"{path.relative_to(ROOT)}:{n}: gates on an API key; check `nimble whoami` instead")
+    # Changelog history names removed gates and flags, so only these two rules apply to it.
+    scripts = [p for ext in ("py", "sh") for p in ROOT.glob(f"skills/**/*.{ext}")] + list(ROOT.glob("scripts/onboarding_*.py"))
+    for path in [ROOT / "CHANGELOG.md"] + sorted(scripts):
+        for n, line in enumerate(path.read_text().splitlines(), 1):
+            if DOWNLOAD_RUN.search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: shows or runs a command that downloads code")
+            if (IMAGE_CODE if path.suffix == ".md" else RASTER).search(line):
+                errors.append(f"{path.relative_to(ROOT)}:{n}: names a bundled image in code")
     for html in sorted(ROOT.glob("skills/**/*.html")):
         text = html.read_text()  # whole file: a <script> tag can span lines
         for m in REMOTE_CODE.finditer(text):

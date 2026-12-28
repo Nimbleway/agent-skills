@@ -46,7 +46,6 @@ CONFIG = dict(
     Y_MIN=0.30, Y_MAX=0.65, Y_STEP=0.05,
     Y_LABEL="F1 accuracy + coverage",
     PAGE_TITLE="Nimble for investment research",
-    WINDOW_HEIGHT=920,
 )
 
 if __name__ == "__main__":

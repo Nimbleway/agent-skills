@@ -103,7 +103,7 @@ score starts at 50. Each passing check adds points; each failing check deducts.
 - 2.4: Developers evaluate repos by code first. Show a minimal usage example within
   the first screenful. A 3-5 line snippet beats a paragraph of description.
 - 2.5: Include a clear installation section with copy-pasteable commands
-  (`npm install`, `pip install`, `cargo add`, etc.).
+  for the project's package manager.
 - 2.6: Show how to use the project immediately after installation. "Quick Start"
   sections with runnable examples reduce time-to-value.
 - 2.7/2.8: Badges signal project health at a glance. Prioritize: CI status (green

@@ -24,8 +24,8 @@ The benchmark chart and the five tiles are prebuilt in `assets/`, next to this f
 | Your host can… | Show |
 | - | - |
 | Render HTML inline in the chat (for example the Claude apps' inline visual or widget tool, an inline HTML block) | Read `assets/onboarding-inline.html` and pass it verbatim: chart and all five tiles in one static fragment (no doctype, no scripts, no libraries, about 6 KB) |
-| Render visuals inline only from SVG | Read `assets/benchmark-chart.svg` and pass it verbatim (3 KB of static SVG), then the markdown tiles below in your reply |
-| Show an image in the chat | `![Deep research task comparison for finance](https://raw.githubusercontent.com/Nimbleway/agent-skills/main/skills/onboard-your-agent/assets/onboarding.png)` (chart and tiles in one image), then the integrations link below as text so it is clickable |
+| Render visuals inline only from SVG | Read [the benchmark chart](assets/benchmark-chart.svg) and pass it verbatim (3 KB of static SVG), then the markdown tiles below in your reply |
+| Show an image in the chat | This Markdown image: ![Deep research task comparison for finance](https://raw.githubusercontent.com/Nimbleway/agent-skills/main/skills/onboard-your-agent/assets/onboarding.png) (chart and tiles in one image), then the integrations link below as text so it is clickable |
 | None of these (plain terminal) | The benchmark table below under its title, with Nimble's row in bold, then the markdown tiles below |
 
 `assets/onboarding.html` is the same screen as a full standalone page, for hosts that can only preview files; if that is all you can do, also put the markdown tiles in your reply so the user sees them in the chat.
@@ -41,7 +41,7 @@ For the fallbacks, the chart data: Nimble's public Finance Use-Case Benchmark v2
 | Parallel | 0.418 | 0.54 |
 | Firecrawl | 0.388 | 0.36 |
 
-Use exactly these numbers; never round them up or add providers. The same numbers and the tile copy live in `assets/build.py`; when either changes, edit it there and run `python3 skills/onboard-your-agent/assets/build.py` to rebuild the SVGs, the HTML page and fragment, and the PNG.
+Use exactly these numbers; never round them up or add providers. The same numbers and the tile copy live in `assets/build.py`; when either changes, edit it there and run `python3 skills/onboard-your-agent/assets/build.py` to rebuild the SVGs, the HTML page and the fragment, then replace the chat image with a new screenshot of the page.
 
 ### 1b. The five tiles
 
@@ -121,7 +121,7 @@ If a tool returns an authorization URL, show it exactly as given and wait. Do no
 | Host | How |
 | - | - |
 | Claude Code, Codex, Cursor and other agents | The [skills CLI](https://skills.sh) with the `Nimbleway/agent-skills` repository (follow its install instructions; then connect the MCP server as above) |
-| Claude Code, with the MCP server bundled | `claude plugin marketplace add Nimbleway/agent-skills && claude plugin install nimble@nimble-plugin-marketplace` |
+| Claude Code, with the MCP server bundled | Add the `Nimbleway/agent-skills` marketplace, then install its `nimble` plugin ([Claude Code's plugin instructions](https://code.claude.com/docs/en/discover-plugins)) |
 | ChatGPT Business, Enterprise and Edu | Zip each folder under `skills/` and upload it under **Skills → Create → Upload from your computer** (one zip per skill; a workspace admin may need to allow uploads) |
 | ChatGPT on other plans, or any other agent | Add the `SKILL.md` files to the project or custom GPT instructions |
 | Claude.ai | Zip each folder under `skills/` and upload it under **Customize → Skills** |
