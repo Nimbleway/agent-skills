@@ -25,9 +25,9 @@ KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_K
 DOWNLOAD_RUN = re.compile(r"\b(npx|uvx|bunx|pipx)\b|\buv (run|sync|tool|pip|add)\b|\b(npm|pnpm|yarn|bun) (i|install|add|exec|dlx|update|uninstall)\b"
                           r"|\bpip3? install\b|\bbrew install\b|\bgit clone\b|\bclaude plugin (install|marketplace add)\b|\b(curl|wget)\b[^|`]*\|\s*(sudo )?(ba|z)?sh\b")
 # The directory treats an image that a command or script can reach as unchecked code; use a Markdown image or link.
-IMAGE = r"\.(png|jpe?g|gif|webp|svg|ico|woff2?|ttf|otf)\b"
-IMAGE_CODE = re.compile(r"`[^`\n]*" + IMAGE + r"[^`\n]*`")
-RASTER = re.compile(r"\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf)\b")  # scripts may write SVG, which is text
+RASTER_EXT = r"png|jpe?g|gif|webp|ico|woff2?|ttf|otf"
+IMAGE_CODE = re.compile(rf"`[^`\n]*\.({RASTER_EXT}|svg)\b[^`\n]*`")
+RASTER = re.compile(rf"\.({RASTER_EXT})\b")  # scripts may write SVG, which is text
 # Sign-in is checked with `nimble whoami`; an "API key unset" gate stops `nimble login` users.
 STALE_GATE = re.compile(r"API key (is )?unset", re.I)
 # A generated report that loads scripts or data from a CDN runs code from outside the plugin.
@@ -46,33 +46,38 @@ def allowed_tools(skill_md: Path):
     return [] if not m else [l.strip()[2:].strip() for l in m.group(1).splitlines() if l.strip().startswith("- ")]
 
 
-def main() -> int:
+DOWNLOAD_RULE = (DOWNLOAD_RUN, "shows or runs a command that downloads code; link the tool's install instructions instead")
+IMAGE_RULE = (IMAGE_CODE, "names an image in inline code; use a Markdown image or link")
+DOC_RULES = [
+    (re.compile("bypassPermissions"), "sub-agents must not skip approvals (bypassPermissions)"),
+    (REMOTE, "instructions or specs fetched from the web at run time; ship them in the plugin"),
+    (KEY_READ, "reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth"),
+    DOWNLOAD_RULE,
+    IMAGE_RULE,
+    (CDN, "points at a CDN; keep generated pages self-contained"),
+    (STALE_GATE, "gates on an API key; check `nimble whoami` instead"),
+]
+
+
+def scan_lines(paths, rules):
+    """Report every line that matches a rule."""
     errors = []
+    for path in paths:
+        for n, line in enumerate(path.read_text().splitlines(), 1):
+            for regex, message in rules:
+                if regex.search(line):
+                    errors.append(f"{path.relative_to(ROOT)}:{n}: {message}")
+    return errors
+
+
+def main() -> int:
     docs = [ROOT / "AUTH.md", ROOT / "README.md", ROOT / "CONTRIBUTING.md"] + sorted((ROOT / ".claude").glob("*.md")) + sorted(ROOT.glob("agents/**/*"))
-    for path in sorted(ROOT.glob("skills/**/*.md*")) + sorted((ROOT / "_shared").glob("*.md")) + [d for d in docs if d.is_file()]:
-        for n, line in enumerate(path.read_text().splitlines(), 1):
-            if "bypassPermissions" in line:
-                errors.append(f"{path.relative_to(ROOT)}:{n}: sub-agents must not skip approvals (bypassPermissions)")
-            if REMOTE.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: instructions or specs fetched from the web at run time; ship them in the plugin")
-            if KEY_READ.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth")
-            if DOWNLOAD_RUN.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: shows a command that downloads code; link the tool's install instructions instead")
-            if IMAGE_CODE.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: names an image in inline code; use a Markdown image or link")
-            if CDN.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: points at a CDN; keep generated pages self-contained")
-            if STALE_GATE.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: gates on an API key; check `nimble whoami` instead")
-    # Changelog history names removed gates and flags, so only these two rules apply to it.
+    docs = sorted(ROOT.glob("skills/**/*.md*")) + sorted((ROOT / "_shared").glob("*.md")) + [d for d in docs if d.is_file()]
+    errors = scan_lines(docs, DOC_RULES)
+    # History may name removed flags and gates, so only the download and image rules apply to it.
+    errors += scan_lines([ROOT / "CHANGELOG.md"], [DOWNLOAD_RULE, IMAGE_RULE])
     scripts = [p for ext in ("py", "sh") for p in ROOT.glob(f"skills/**/*.{ext}")] + list(ROOT.glob("scripts/onboarding_*.py"))
-    for path in [ROOT / "CHANGELOG.md"] + sorted(scripts):
-        for n, line in enumerate(path.read_text().splitlines(), 1):
-            if DOWNLOAD_RUN.search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: shows or runs a command that downloads code")
-            if (IMAGE_CODE if path.suffix == ".md" else RASTER).search(line):
-                errors.append(f"{path.relative_to(ROOT)}:{n}: names a bundled image in code")
+    errors += scan_lines(sorted(scripts), [DOWNLOAD_RULE, (RASTER, "names an image or font file in a script")])
     for html in sorted(ROOT.glob("skills/**/*.html")):
         text = html.read_text()  # whole file: a <script> tag can span lines
         for m in REMOTE_CODE.finditer(text):
