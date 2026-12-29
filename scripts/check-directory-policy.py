@@ -47,7 +47,7 @@ def allowed_tools(skill_md: Path):
 
 
 # A plugin must not interfere with Claude's use of other tools (directory policy 2D, 2E); say what this one does instead.
-TOOL_BAN = re.compile(r"\bWeb(Search|Fetch)\b|\bonly way (Claude|you|to)\b.*\b(web|website|websites|internet)\b")
+TOOL_BAN = re.compile(r"\bWeb(Search|Fetch)\b|\bonly way (Claude|you|to)\b.*\b(web|website|websites|internet)\b|(?i:\b(always|only) (fetch|search|extract)\w* (via|with|using) nimble\b)")
 DOWNLOAD_RULE = (DOWNLOAD_RUN, "shows or runs a command that downloads code; link the tool's install instructions instead")
 IMAGE_RULE = (IMAGE_CODE, "names an image in inline code; use a Markdown image or link")
 DOC_RULES = [
@@ -56,7 +56,7 @@ DOC_RULES = [
     (KEY_READ, "reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth"),
     DOWNLOAD_RULE,
     IMAGE_RULE,
-    (TOOL_BAN, "names Claude's own web tools or claims to be the only way to the web; let the user choose"),
+    (TOOL_BAN, "names Claude's own web tools or makes Nimble the only way to the web; let the user choose"),
     (CDN, "points at a CDN; keep generated pages self-contained"),
     (STALE_GATE, "gates on an API key; check `nimble whoami` instead"),
 ]

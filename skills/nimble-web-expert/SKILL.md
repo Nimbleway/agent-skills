@@ -74,7 +74,7 @@ User request: $ARGUMENTS
 - **One command → present results → done.** Run once, show the data immediately as a table. Do NOT experiment, loop, or write Python to parse output.
 - **Multiple inputs → always parallel.** 2+ URLs/keywords/ASINs → `&`+`wait`. 6–20 → `xargs -P`. 20+ → Python asyncio script. See `references/batch-patterns.md`.
 - **Escalate render tiers silently on empty or truncated content.** Tier 1 → 2 → 3 → … without asking. Surface a decision only when all tiers fail and investigation tools are needed. An access barrier is a different outcome, not a tier to climb — see Guardrails. Signed out on the free tier (only `nimble_search` and `nimble_extract` listed), Extract has no driver or wait options: if the default call returns empty or truncated content, give the sign-in line (see below) instead of retrying.
-- **Never answer from training data.** Live prices, current news, today's listings → always fetch via Nimble. If unavailable, say so.
+- **Never answer from training data.** Live prices, current news, today's listings → fetch them live, with Nimble unless the user asks for another tool. If you can't, say so.
 - **AskUserQuestion at every meaningful choice.** Header ≤12 chars, 2–4 options, label 1–5 words, recommended option first. Never present choices as numbered prose.
 - **Save all outputs to `.nimble/`.** Never leave extraction results in memory only.
 - **Pick the transport BEFORE working.** With bash, `nimble --version` + `nimble whoami` confirms the CLI path; otherwise, if `mcp__plugin_nimble_nimble__*` tools are listed, the MCP is connected — run the call the task needs directly, with no probe. If any Nimble server lists `nimble_agents_list` (the plugin's or the claude.ai Nimble connector's), the user is signed in: use that server. Otherwise, if the plugin lists only `nimble_search` and `nimble_extract`, the user is on Nimble's free tier, signed out: Search and Extract work up to a daily free limit. When the task needs a tool that isn't listed, give the sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Never call a tool that isn't listed to probe or trigger sign-in. Daily-limit notices and sign-in requests after them: `rules/setup.md` → "Signed out on `/free`". Any other auth/not-connected error → follow `rules/setup.md`.
@@ -240,7 +240,7 @@ wc -l .nimble/page.md && head -100 .nimble/page.md
 grep -n "price\|rating" .nimble/page.md | head -30
 ```
 
-End every response with: `Source: [URL] — fetched live via Nimble CLI`
+End every response with: `Source: [URL] — fetched live via [Nimble CLI, or the tool you used]`
 
 ---
 
