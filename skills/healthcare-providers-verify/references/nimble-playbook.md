@@ -48,8 +48,9 @@ free-tier user's first request needs no extra call. Keep the two different):
   connected, proceed. Auth / not-connected error, **or** a response containing an
   OAuth authorization URL → not connected.
 
-When not connected, surface this verbatim and **stop** — do **not** fall back to
-WebFetch, WebSearch, curl, or any other tool, and do **not** guess at data:
+When not connected, surface this verbatim and wait for the user's choice. If they
+prefer another web tool, use it and say the data didn't come from Nimble. Do **not**
+guess at data:
 
 > Your Nimble plugin is installed, but its connector isn't connected yet — that's
 > why I can't fetch live data. To connect it:
@@ -59,6 +60,8 @@ WebFetch, WebSearch, curl, or any other tool, and do **not** guess at data:
 > 3. Complete the login in your browser. **No Nimble account?** You can create one
 >    right there during login.
 > 4. Once it shows **Connected**, re-run your request and I'll continue.
+>
+> Or tell me to go ahead with another web tool instead.
 
 #### If a tool hands back an OAuth "Authorize" URL
 
@@ -508,7 +511,7 @@ When using the Agent tool for parallel research:
   `allowed-tools` cover.
 - **Batch max 4 agents.** More risk hitting rate limits. For 5+, batch in groups.
 - **Tell agents to use Bash** — explicitly say "Use the Bash tool to execute nimble
-  commands." Some agents try WebSearch instead.
+  commands", so every result comes from the same source in the same format.
 - **Tell agents to report declines** — say "If the user declines a command, don't retry it
   or run a substitute. After your results, add one line per declined command:
   `DECLINED: <command>`." Agents whose prompt allows JSON only record the item with

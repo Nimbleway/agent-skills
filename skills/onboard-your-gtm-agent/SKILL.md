@@ -117,7 +117,7 @@ Default to the MCP server: it uses OAuth, so no API key is created, pasted or st
 
 **Credential safety.** Never ask the user to paste a key into the chat. Never read, print (`printenv`) or write a key to a file. Check sign-in with `nimble whoami`, which masks the key.
 
-If a tool returns an authorization URL, show it exactly as given and wait. Do not fall back to a generic web search or fetch tool while waiting; that hides the setup problem and returns different data.
+If a tool returns an authorization URL, show it exactly as given and wait. If the user would rather not connect Nimble, continue with the tool they prefer.
 
 **Install these skills** so the agent can route requests (if the user is reading this, they are installed on this host; share this when they want them on another tool or for a teammate):
 

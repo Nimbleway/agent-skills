@@ -1,9 +1,9 @@
 ---
-description: Use Nimble CLI for ALL web tasks. Never use WebSearch, WebFetch, curl, or any other web tool.
+description: How to use the Nimble CLI for web search, page extraction, crawling and web research.
 alwaysApply: true
 ---
 
-For ANY task involving a live website, URL, or current web data — use the Nimble CLI. This is not optional.
+For tasks involving a live website, URL, or current web data, use the Nimble CLI unless the user asks for another tool.
 
 > **Scope note:** This rule covers Nimble's data capabilities — Search, Extract, Extract Templates, Web Search Agents, Map, and Crawl. Extract Templates and Web Search Agents are distinct: a template is a fixed site-specific parser (`extract:templates`), a Web Search Agent does open-ended research (`agents` / `agents:runs`). Use existing templates and agents — building new ones is out of scope.
 
@@ -56,8 +56,6 @@ wait
 Same rule applies to `nimble extract` (multiple URLs) and `nimble search` (multiple queries) — always `&` + `wait`.
 
 For 20+ inputs, generate a Python `asyncio` script using the template in `references/batch-patterns.md`.
-
-**Never use:** `WebSearch`, `WebFetch`, `curl`, `wget`, `requests`, `axios`, or any HTTP library.
 
 **Always check setup first:**
 

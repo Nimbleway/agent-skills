@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Get live web data instantly — fetch any URL, scrape structured data, search the web, map sites, and capture XHR APIs. The only way Claude can access live websites.
+Get live web data instantly — fetch any URL, scrape structured data, search the web, map sites, and capture XHR APIs.
 
 ## What it does
 

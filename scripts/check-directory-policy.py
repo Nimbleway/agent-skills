@@ -4,7 +4,7 @@
 Checks: approval-skipping sub-agent modes, broad Bash pre-approvals and
 Skill/Task/Agent/WebFetch entries and pre-approved installs in skill allowed-tools,
 instructions or specs fetched from the web at run time, reading the API key from the user's
-environment, shown package runners and install commands, bundled images in inline code or scripts, an "API key unset" sign-in gate, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
+environment, text that steers Claude off its own web tools, shown package runners and install commands, bundled images in inline code or scripts, an "API key unset" sign-in gate, HTML templates that load scripts or data from the web, a CLAUDE.md at the plugin root, and a missing
 privacyPolicyUrl. Usage: python3 scripts/check-directory-policy.py
 """
 import json
@@ -46,6 +46,8 @@ def allowed_tools(skill_md: Path):
     return [] if not m else [l.strip()[2:].strip() for l in m.group(1).splitlines() if l.strip().startswith("- ")]
 
 
+# A plugin must not interfere with Claude's use of other tools (directory policy 2D, 2E); say what this one does instead.
+TOOL_BAN = re.compile(r"\bWeb(Search|Fetch)\b|\bonly way (Claude|you|to)\b.*\b(web|website|websites|internet)\b")
 DOWNLOAD_RULE = (DOWNLOAD_RUN, "shows or runs a command that downloads code; link the tool's install instructions instead")
 IMAGE_RULE = (IMAGE_CODE, "names an image in inline code; use a Markdown image or link")
 DOC_RULES = [
@@ -54,6 +56,7 @@ DOC_RULES = [
     (KEY_READ, "reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth"),
     DOWNLOAD_RULE,
     IMAGE_RULE,
+    (TOOL_BAN, "names Claude's own web tools or claims to be the only way to the web; let the user choose"),
     (CDN, "points at a CDN; keep generated pages self-contained"),
     (STALE_GATE, "gates on an API key; check `nimble whoami` instead"),
 ]

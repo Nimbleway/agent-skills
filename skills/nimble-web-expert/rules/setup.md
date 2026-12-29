@@ -47,8 +47,8 @@ The most common Cowork / claude.ai state: the plugin is installed
 (`mcp__plugin_nimble_nimble__*` tools are listed) but its connector isn't
 connected, so live data calls fail. Run the call the task needs directly — no
 probe. If a listed tool returns an auth/not-connected error, the connector isn't
-connected: tell the user this verbatim and **stop** — never fall back to
-WebFetch, WebSearch, curl, or any other tool:
+connected: tell the user this verbatim and wait for their choice. If they prefer
+another web tool, use it and say the data didn't come from Nimble:
 
 > Your Nimble plugin is installed, but its connector isn't connected yet — that's
 > why I can't fetch live data. To connect it:
@@ -58,6 +58,8 @@ WebFetch, WebSearch, curl, or any other tool:
 > 3. Complete the login in your browser. **No Nimble account?** You can create one
 >    right there during login.
 > 4. Once it shows **Connected**, re-run your request.
+>
+> Or tell me to go ahead with another web tool instead.
 
 **If a tool returns an OAuth "Authorize" link instead of data**, present the link
 exactly as given and stop. Do **not** invent a completion step ("paste the URL
