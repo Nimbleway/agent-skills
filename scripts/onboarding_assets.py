@@ -2,13 +2,10 @@
 
 Each skill's assets/build.py holds only its data and calls build(HERE, CONFIG). Writes, next to it:
 benchmark-chart.svg (light/dark aware), benchmark-chart-light.svg / -dark.svg (fixed theme, for the
-README), onboarding.html (self-contained page), onboarding-inline.html (bare fragment for an inline
-chat widget) and onboarding.png (screenshot of the page; needs Google Chrome).
+README), onboarding.html (self-contained page) and onboarding-inline.html (bare fragment for an inline
+chat widget). The chat image is a 720 px wide, 2x screenshot of the page, taken by hand.
 """
 import html
-import pathlib
-import shutil
-import subprocess
 import types
 
 from onboarding_chart import DARK, LIGHT, chart_svg, fixed_svg
@@ -119,7 +116,7 @@ def page_html(c, svg, svg_style):
 
 
 def build(here, config):
-    """Write the chart SVGs, the page, the inline fragment and the PNG for one onboarding skill."""
+    """Write the chart SVGs, the page and the inline fragment for one onboarding skill."""
     c = types.SimpleNamespace(**{**DEFAULTS, **config})
     svg, style = chart_svg(c, standalone=True)
     (here / "benchmark-chart.svg").write_text(svg + "\n")
@@ -128,12 +125,4 @@ def build(here, config):
     (here / "onboarding-inline.html").write_text(inline_fragment(c, inline_svg, style))
     (here / "benchmark-chart-light.svg").write_text(fixed_svg(c, svg, LIGHT) + "\n")
     (here / "benchmark-chart-dark.svg").write_text(fixed_svg(c, svg, DARK) + "\n")
-    chrome = shutil.which("google-chrome") or shutil.which("chromium") or \
-        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    if pathlib.Path(chrome).exists():
-        subprocess.run([chrome, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=2",
-                        f"--window-size=720,{c.WINDOW_HEIGHT}", f"--screenshot={here / 'onboarding.png'}",
-                        (here / "onboarding.html").as_uri()], check=True, capture_output=True)
-    else:
-        print("Chrome not found; onboarding.png not rebuilt")
-    print("built", ", ".join(p.name for p in sorted(here.glob("*")) if p.suffix in {".svg", ".html", ".png"}))
+    print("built", ", ".join(p.name for p in sorted(here.glob("*")) if p.suffix in {".svg", ".html"}))

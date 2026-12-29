@@ -225,6 +225,21 @@ for name in $(find skills -path 'skills/*/agents/*.json' -exec basename {} \; | 
 done
 [ "$drift" -eq 0 ] && echo "  ok       specs shared between skills are identical"
 
+# ---------------------------------------------------------------------------
+# 6. Warn (never fail) when an onboarding page changes but its screenshot does not.
+#
+# The screenshot is taken by hand. It is found as "a binary file changed beside the
+# page", since the plugin directory flags scripts that name a bundled image.
+# ---------------------------------------------------------------------------
+base="origin/${GITHUB_BASE_REF:-main}"
+if changed="$(git diff --numstat "$base...HEAD" -- 'skills/*/assets/*' 2>/dev/null)"; then
+  for page in $(printf '%s\n' "$changed" | awk -F'\t' '$1 != "-" && $3 ~ /\/onboarding\.html$/ { print $3 }'); do
+    [ -f "$page" ] || continue
+    printf '%s\n' "$changed" | awk -F'\t' -v d="$(dirname "$page")/" '$1 == "-" && index($3, d) == 1 { f = 1 } END { exit !f }' ||
+      echo "::warning file=$page::page changed but its screenshot did not; retake the chat image"
+  done
+fi
+
 echo
 if [ "$problems" -gt 0 ]; then
   fail "$problems structural problem(s) found.

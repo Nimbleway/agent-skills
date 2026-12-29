@@ -1,8 +1,8 @@
-<p align="center">
-  <a href="https://nimbleway.com">
-    <img src="assets/nimble-logo.png" width="120" alt="Nimble">
-  </a>
-</p>
+<div align="center">
+
+[![Nimble](assets/nimble-logo.png)](https://nimbleway.com)
+
+</div>
 
 <h1 align="center">Nimble Web Search Skills &amp; Plugin</h1>
 <h3 align="center">Live web data for any AI agent, in one plugin</h3>
