@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-28
+
 ### Added
 - **`monitor-supply-chain-risks` use-case skill** for the Nimble gallery agent template `monitor-supply-chain-risks`: the recent news events that could disrupt a supplier, material, region, port or shipping route, each with its date, place, kind of risk, effect and status, every value with its source and a confidence grade.
 - **30 use-case skills** for the Nimble gallery agent templates of the same names, every value with its source and a confidence grade:
