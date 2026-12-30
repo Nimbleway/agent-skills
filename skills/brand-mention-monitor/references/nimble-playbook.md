@@ -48,9 +48,8 @@ free-tier user's first request needs no extra call. Keep the two different):
   connected, proceed. Auth / not-connected error, **or** a response containing an
   OAuth authorization URL → not connected.
 
-When not connected, surface this verbatim and wait for the user's choice. If they
-prefer another web tool, use it and say the data didn't come from Nimble. Do **not**
-guess at data:
+When not connected, surface this verbatim and **stop** until the user has connected
+it. Do **not** guess at data:
 
 > Your Nimble plugin is installed, but its connector isn't connected yet — that's
 > why I can't fetch live data. To connect it:
@@ -60,8 +59,6 @@ guess at data:
 > 3. Complete the login in your browser. **No Nimble account?** You can create one
 >    right there during login.
 > 4. Once it shows **Connected**, re-run your request and I'll continue.
->
-> Or tell me to go ahead with another web tool instead.
 
 #### If a tool hands back an OAuth "Authorize" URL
 

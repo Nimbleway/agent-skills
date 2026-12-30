@@ -36,7 +36,7 @@
 - **Use-case skills ask for a CLI update below 1.4.0.** All 41 now check the version before `nimble whoami`, since 1.2 and 1.3 have no `nimble login`, and the 30 newest tag `nimble agents list` with `--client-source`.
 - **Single async runs and template refine, edit and delete use the CLI** in `alt-data-at-scale` and `gtm-data-at-scale`, not raw endpoints that needed the API key.
 - **The structure check fails when an agent spec shipped in two skills differs**, so the six specs in `account-lists-and-enrichment` and `account-deep-research` stay in step.
-- **Skills no longer forbid other web tools.** Nimble stays the default. When it isn't connected, the skills say so and let the user connect it or continue with another tool, and they say which tool the data came from. `nimble-web-expert` no longer calls itself the only way to reach live websites.
+- **Skills no longer forbid other web tools.** Nimble stays the default. When it isn't connected, the skills still stop and show how to connect it. If the user asks for another tool, `nimble-web-expert` names it in the source line. `nimble-web-expert` no longer calls itself the only way to reach live websites.
 - **The directory check also fails on** skill text that names Claude's own web tools or claims to be the only way to reach the web.
 - **No runner or install commands in skills and docs.** The `nimble-web-expert` batch scripts run with plain `python3` (3.9+), and the onboarding skills link to Claude Code's plugin instructions instead of a one-line install command.
 - **No script or code sample touches a bundled image.** The onboarding chart generator no longer takes the screenshot, and image paths are Markdown images or links instead of inline code.

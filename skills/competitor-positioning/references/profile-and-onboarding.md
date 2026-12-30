@@ -128,8 +128,8 @@ them, and for anything else give the sign-in line from the free-tier row in `nim
 probe confirms it: success = connected, proceed; auth/not-connected error or a
 response containing an OAuth authorization URL = not connected.
 
-When not connected, tell the user verbatim and wait for their choice. If they prefer
-another web tool, use it and say the data didn't come from Nimble. Never guess at data:
+When not connected, tell the user verbatim and **stop** until they have connected it.
+Never guess at data:
 
 > Your Nimble plugin is installed, but its connector isn't connected yet — that's
 > why live data isn't working. To connect it:
@@ -139,8 +139,6 @@ another web tool, use it and say the data didn't come from Nimble. Never guess a
 > 3. Complete the login in your browser. **No Nimble account?** You can create one
 >    right there during login.
 > 4. Once it shows **Connected**, re-run your request.
->
-> Or tell me to go ahead with another web tool instead.
 
 **If a tool returns an OAuth "Authorize" link instead of data**, present the link
 as-is and stop. Do **not** invent a completion step ("paste the URL back",

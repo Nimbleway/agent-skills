@@ -56,7 +56,7 @@ DOC_RULES = [
     (KEY_READ, "reads the API key from the environment; use `nimble login` / `nimble whoami` or MCP OAuth"),
     DOWNLOAD_RULE,
     IMAGE_RULE,
-    (TOOL_BAN, "names Claude's own web tools or makes Nimble the only way to the web; let the user choose"),
+    (TOOL_BAN, "names Claude's own web tools or makes Nimble the only way to the web; say what Nimble does instead"),
     (CDN, "points at a CDN; keep generated pages self-contained"),
     (STALE_GATE, "gates on an API key; check `nimble whoami` instead"),
 ]
