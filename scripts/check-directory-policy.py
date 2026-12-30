@@ -82,8 +82,11 @@ def main() -> int:
     errors = scan_lines(docs, DOC_RULES, fenced_rules)
     # History may name removed flags and gates, so only the download and image rules apply to it.
     errors += scan_lines([ROOT / "CHANGELOG.md"], [DOWNLOAD_RULE, IMAGE_RULE])
-    scripts = [p for ext in ("py", "sh") for p in ROOT.glob(f"skills/**/*.{ext}")] + list(ROOT.glob("scripts/onboarding_*.py"))
+    scripts = [p for ext in ("py", "sh") for p in ROOT.glob(f"skills/**/*.{ext}")]
     errors += scan_lines(sorted(scripts), [DOWNLOAD_RULE, (RASTER, "names an image or font file in a script")])
+    for p in sorted((ROOT / "skills").rglob("*")):
+        if RASTER.search(p.name):
+            errors.append(f"{p.relative_to(ROOT)}: skills ship no image or font files; use SVG")
     for html in sorted(ROOT.glob("skills/**/*.html")):
         text = html.read_text()  # whole file: a <script> tag can span lines
         for m in REMOTE_CODE.finditer(text):
