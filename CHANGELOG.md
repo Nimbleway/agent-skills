@@ -37,7 +37,7 @@
 - **Single async runs and template refine, edit and delete use the CLI** in `alt-data-at-scale` and `gtm-data-at-scale`, not raw endpoints that needed the API key.
 - **The structure check fails when an agent spec shipped in two skills differs**, so the six specs in `account-lists-and-enrichment` and `account-deep-research` stay in step.
 - **Skills no longer forbid other web tools.** Nimble stays the default. When it isn't connected, the skills still stop and show how to connect it. If the user asks for another tool, `nimble-web-expert` names it in the source line. `nimble-web-expert` no longer calls itself the only way to reach live websites.
-- **The directory check also fails on** skill text that names Claude's own web tools or claims to be the only way to reach the web.
+- **The directory check also fails on** skill text that names or rules out Claude's other web tools, or claims to be the only way to reach the web.
 - **No runner or install commands in skills and docs.** The `nimble-web-expert` batch scripts run with plain `python3` (3.9+), and the onboarding skills link to Claude Code's plugin instructions instead of a one-line install command.
 - **No script or code sample touches a bundled image.** The onboarding chart generator no longer takes the screenshot, and image paths are Markdown images or links instead of inline code.
 - **The directory check also fails on** package runners and install commands in skills, docs and skill scripts, and on bundled images named in inline code, a code block or a script. The structure check warns when an onboarding page changes without its screenshot.
