@@ -111,15 +111,6 @@ bash scripts/sync-shared.sh
 # Test a skill locally — trigger it by name in a Claude Code session
 claude "run competitor-intel for acme.com"
 
-# Routing eval — does nimble-web-expert pick the right capability per prompt?
-# Reads the routing text out of SKILL.md, so eval and doc can't drift. No
-# Nimble calls, no credits, no API key.
-python3 scripts/run-routing-eval.py --runs 3
-
-# Production CLI eval — run nimble-web-expert via Claude/Codex against the
-# private Langfuse dataset. Setup and commands are in evals/README.md.
-# Prompts/traces are never committed to this public repo.
-
 # Packaging gates — all of these run in CI on every PR. Two workflows carry them, and
 # both are required status checks on main: "All version references agree" and
 # "Plugin is packageable on every platform".
@@ -129,14 +120,9 @@ python3 scripts/check-plugin-manifests.py     # manifest fields, assets, brand c
 python3 scripts/check-directory-policy.py     # what the Claude plugin directory refuses
 ```
 
-Run the routing eval after any change to `nimble-web-expert`'s Core principles
-or Analyze & Route sections. Cases live in `evals/nimble-web-expert-routing.json`;
-add one whenever a mis-route is found in the wild. A failing case is not
-automatically a doc bug — check whether the expectation is right first.
-
-Run the production CLI eval (`evals/`) when changing skill load behavior, CLI
-routing to Nimble commands, or before a release that touches `nimble-web-expert`.
-Results stay out of git — see `evals/README.md`.
+The `nimble-web-expert` evals live in a private maintainer repo. When a change touches
+its Core principles, Analyze & Route sections, skill loading or CLI routing, say so in
+the PR so a maintainer can run them.
 
 ## Skill authoring
 
