@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -34 640 334" width="100%" role="img" aria-labelledby="bc-title bc-desc" font-family="system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="bc-title">Deep research task comparison for GTM</title>
+<desc id="bc-desc">Accuracy + coverage score versus cost per run. Nimble 0.497 at $0.10; Claude Opus 5.5 0.520 at $0.28; GPT-6.1 Sol 0.448 at $0.21; Exa 0.405 at $0.10; Parallel 0.357 at $0.10; Firecrawl 0.316 at $0.10.</desc>
 <style>.grid{stroke:#e1e0d9;stroke-width:1}.axis{stroke:#c3c2b7;stroke-width:1}.tick{fill:#898781;font-size:11px}.ttl,.lbl{fill:#52514e;font-size:12px}.hd{fill:#52514e;font-size:15px;font-weight:600}.lbl.n{fill:#2a78d6;font-weight:600}.pt{fill:#888780;stroke:#ffffff;stroke-width:2}.pt.n{fill:#2a78d6}</style>
 <rect x="0" y="-34" width="640" height="334" fill="#ffffff"/>
 <text class="hd" x="64" y="-10">Deep research task comparison for GTM</text>

@@ -25,9 +25,9 @@ KEY_READ = re.compile(r"\$\{?NIMBLE_API_KEY|environ(\.get\(|\[)[\"']NIMBLE_API_K
 DOWNLOAD_RUN = re.compile(r"\b(npx|uvx|bunx|pipx)\b|\buv (run|sync|tool|pip|add)\b|\b(npm|pnpm|yarn|bun) (i|install|add|exec|dlx|update|uninstall)\b"
                           r"|\bpip3? install\b|\bbrew install\b|\bgit clone\b|\bclaude plugin (install|marketplace add)\b|\b(curl|wget)\b[^|`]*\|\s*(sudo )?(ba|z)?sh\b")
 # The directory treats an image that a command or script can reach as unchecked code; use a Markdown image or link.
-RASTER_EXT = r"png|jpe?g|gif|webp|ico|woff2?|ttf|otf"
-IMAGE_CODE = re.compile(rf"`[^`\n]*\.({RASTER_EXT}|svg)\b[^`\n]*`")
-RASTER = re.compile(rf"\.({RASTER_EXT})\b")  # scripts may write SVG, which is text
+RASTER_EXT = r"png|jpe?g|gif|webp|avif|heic|bmp|tiff?|ico|icns|woff2?|ttf|otf|eot"
+IMAGE_CODE = re.compile(rf"`[^`\n]*\.({RASTER_EXT}|svg)\b[^`\n]*`", re.I)
+RASTER = re.compile(rf"\.({RASTER_EXT})\b", re.I)  # scripts may write SVG, which is text
 # Sign-in is checked with `nimble whoami`; an "API key unset" gate stops `nimble login` users.
 STALE_GATE = re.compile(r"API key (is )?unset", re.I)
 # A generated report that loads scripts or data from a CDN runs code from outside the plugin.
