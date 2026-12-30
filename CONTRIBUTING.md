@@ -29,6 +29,7 @@ If you prefer to do it manually:
 - **Commits:** conventional commits (`feat:`, `fix:`, `test:`, `docs:`)
 - **Branches:** `{type}/{short-description}` (e.g., `feat/new-skill`)
 - **No secrets:** never commit API keys or credentials, even as examples
+- **Onboarding charts:** the files in `skills/onboard-your-*/assets/` are generated. If you change a benchmark number or a tile, say so in the PR so a maintainer can rebuild them
 - **Terminology:** name structured data by the command it runs. `extract:templates` is an Extract Template; `nimble agents` / `agents:runs` is a Web Search Agent (WSA). Never call a template a WSA or an agent.
 
 ## Versions and releases

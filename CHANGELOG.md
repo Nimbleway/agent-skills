@@ -26,6 +26,7 @@
 - **No Nimble CLI install commands in the plugin.** Skills, the playbook and docs ask the user to install the CLI from its docs page instead of showing or running a global package install.
 - **No other download-and-run steps.** `nimble-web-expert` browser investigation, the `seo-intel` GitHub audit and the Databricks integration setup link each tool's own install or setup page instead of showing package-manager installs or a clone-and-run of the cookbook's deploy script.
 - **`nimble-databricks-data-products` ships no image file.** The "Powered by Nimble" badge draws the yellow "N" tile in markup, so the skill no longer bundles the logo or copies it into the user's app.
+- **Skills ship no image files.** The two onboarding screenshots are gone, and so is the reminder to retake them. The onboarding chart still shows as HTML or SVG, and hosts that can show neither get the benchmark table. The scripts that build the chart moved to a maintainer repo, and the directory check fails on an image or font file under `skills/`.
 - **`filings-media-pdfs` keeps parse warnings.** The parse example saves the response once and reads both the markdown and `warnings` from it, instead of piping straight to the markdown and losing them.
 - **Onboarding probe tables cover the CLI.** `onboard-your-agent` and `onboard-your-gtm-agent` say what to do when `nimble whoami` prints `Not authenticated` or the CLI is older than 1.4.0.
 - **README notes `nimble login`** needs CLI 1.4.0+, since the linked CLI page still describes only the API-key method.
