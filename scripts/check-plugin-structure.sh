@@ -43,9 +43,8 @@ fail() { echo "ERROR: $*" >&2; exit 1; }
 # manifest, and the identity prefix becomes the author's name. With a long author name
 # that overshoots IDENTITY_MAX and fails CI on a perfectly valid skills tree.
 #
-# python3 is already required by scripts/check-plugin-manifests.py and
-# scripts/run-routing-eval.py, so this adds no dependency. jq is deliberately avoided —
-# nothing in this repo declares it.
+# python3 is already required by scripts/check-plugin-manifests.py, so this
+# adds no dependency. jq is deliberately avoided — nothing in this repo declares it.
 PLUGIN_NAME="$(python3 -c '
 import json, sys
 try:
