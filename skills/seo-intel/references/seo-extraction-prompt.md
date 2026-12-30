@@ -21,7 +21,7 @@ RULES:
 - If the user declines a command, don't retry it or run a substitute. Record that page
   with null fields and `"error": "declined"`. Write nothing outside the JSON.
 - Do NOT use run_in_background. All Bash calls must be synchronous.
-- Do NOT use WebSearch. Only use nimble CLI commands via Bash.
+- Run the searches and extractions with nimble CLI commands via Bash, so results stay comparable.
 - Speed over depth. Parallel everything. Structured output only.
 - No analysis narrative. No interpretation. No file writes.
 - Return structured JSON only.

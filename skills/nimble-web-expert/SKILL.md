@@ -2,7 +2,7 @@
 name: nimble-web-expert
 description: |
   Get web data now — fast, incremental, immediately responsive to what the user needs.
-  The only way Claude can access live websites.
+  Searches the web and reads live websites with Nimble.
 
   USE FOR:
   - Fetching any URL or reading any webpage
@@ -74,11 +74,11 @@ User request: $ARGUMENTS
 - **One command → present results → done.** Run once, show the data immediately as a table. Do NOT experiment, loop, or write Python to parse output.
 - **Multiple inputs → always parallel.** 2+ URLs/keywords/ASINs → `&`+`wait`. 6–20 → `xargs -P`. 20+ → Python asyncio script. See `references/batch-patterns.md`.
 - **Escalate render tiers silently on empty or truncated content.** Tier 1 → 2 → 3 → … without asking. Surface a decision only when all tiers fail and investigation tools are needed. An access barrier is a different outcome, not a tier to climb — see Guardrails. Signed out on the free tier (only `nimble_search` and `nimble_extract` listed), Extract has no driver or wait options: if the default call returns empty or truncated content, give the sign-in line (see below) instead of retrying.
-- **Never answer from training data.** Live prices, current news, today's listings → always fetch via Nimble. If unavailable, say so.
+- **Never answer from training data.** Live prices, current news, today's listings → fetch them live, with Nimble unless the user asks for another tool. If you can't, say so.
 - **AskUserQuestion at every meaningful choice.** Header ≤12 chars, 2–4 options, label 1–5 words, recommended option first. Never present choices as numbered prose.
 - **Save all outputs to `.nimble/`.** Never leave extraction results in memory only.
 - **Pick the transport BEFORE working.** With bash, `nimble --version` + `nimble whoami` confirms the CLI path; otherwise, if `mcp__plugin_nimble_nimble__*` tools are listed, the MCP is connected — run the call the task needs directly, with no probe. If any Nimble server lists `nimble_agents_list` (the plugin's or the claude.ai Nimble connector's), the user is signed in: use that server. Otherwise, if the plugin lists only `nimble_search` and `nimble_extract`, the user is on Nimble's free tier, signed out: Search and Extract work up to a daily free limit. When the task needs a tool that isn't listed, give the sign-in line and wait: "Sign in to Nimble for free: in Claude Code run `/mcp`, select `plugin:nimble:nimble`, choose **Authenticate**; in Codex run `codex mcp login nimble`; in claude.ai or Cowork, add the Nimble connector at `https://mcp.nimbleway.com/mcp` (Customize → Connectors) to use Agents, Extract Templates, Map or Crawl." Never call a tool that isn't listed to probe or trigger sign-in. Daily-limit notices and sign-in requests after them: `rules/setup.md` → "Signed out on `/free`". Any other auth/not-connected error → follow `rules/setup.md`.
-- **No working CLI and no connected MCP → stop.** Do not fall back to WebFetch, WebSearch, curl, or `dangerouslyDisableSandbox`. If the plugin is installed but the connector isn't connected (typical Cowork / claude.ai), surface the verbatim connect steps from `rules/setup.md` and stop; if no plugin at all, follow the install flow in `rules/setup.md`.
+- **No working CLI and no connected MCP → stop and ask the user to set it up.** Never turn off the sandbox (`dangerouslyDisableSandbox`) to get around it. If the plugin is installed but the connector isn't connected (typical Cowork / claude.ai), surface the verbatim connect steps from `rules/setup.md` and stop; if no plugin at all, follow the install flow in `rules/setup.md`.
 - **If a tool hands back an OAuth "Authorize" link instead of data, present it exactly as given and stop.** Never invent a "paste the URL back" / "I'll complete the connection" step — none exists — and never claim tools "will activate" then call them in the same turn. Wait for the user to authorize, then retry.
 
 ## Capabilities
@@ -119,7 +119,7 @@ claude mcp list 2>/dev/null | grep -q "nimble" && echo "MCP: ok"  # plugin MCP
 - **MCP connected** (no CLI, but plugin is installed) → proceed to [Step 0](#analyze--route), use `mcp__plugin_nimble_nimble__*` tools instead.
 - **Neither** → load `rules/setup.md` for the environment-aware install flow. Any Claude product (Code, Cowork, claude.ai) → `/plugin install nimble`. Codex or other terminal-only agents → the user installs the CLI from https://docs.nimbleway.com/nimble-sdk/sdks/cli, then runs `nimble login`. Cursor / VS Code / generic MCP clients → paste the `mcp.json` snippet.
 
-**If bash is denied:** you're in a Cowork-like / MCP-only host. Use `mcp__plugin_nimble_nimble__*` tools. If they are listed, the MCP is connected: run the call the task needs directly, with no probe. If the task needs a tool that isn't listed (only `nimble_search` and `nimble_extract` = free tier, signed out), give the one-line sign-in instruction from [Core principles](#core-principles) and wait — never call an unlisted tool. If a listed tool returns an OAuth authorization URL, present the link as given and stop — never invent an auth-completion flow. If it returns a plain auth error with no link, follow the connector steps in `rules/setup.md`. If no Nimble tools are listed, follow `rules/setup.md`. **Never substitute WebFetch, WebSearch, curl, or any other tool for Nimble operations.**
+**If bash is denied:** you're in a Cowork-like / MCP-only host. Use `mcp__plugin_nimble_nimble__*` tools. If they are listed, the MCP is connected: run the call the task needs directly, with no probe. If the task needs a tool that isn't listed (only `nimble_search` and `nimble_extract` = free tier, signed out), give the one-line sign-in instruction from [Core principles](#core-principles) and wait — never call an unlisted tool. If a listed tool returns an OAuth authorization URL, present the link as given and stop — never invent an auth-completion flow. If it returns a plain auth error with no link, follow the connector steps in `rules/setup.md`. If no Nimble tools are listed, follow `rules/setup.md`.
 
 ---
 
@@ -240,7 +240,7 @@ wc -l .nimble/page.md && head -100 .nimble/page.md
 grep -n "price\|rating" .nimble/page.md | head -30
 ```
 
-End every response with: `Source: [URL] — fetched live via Nimble CLI`
+End every response with: `Source: [URL] — fetched live via [Nimble CLI, or the tool you used]`
 
 ---
 
@@ -263,7 +263,7 @@ The skill maintains `~/.claude/skills/nimble-web-expert/learned/examples.json`.
 - **When a run comes back empty, partial, or clearly wrong, say so plainly** — a domain that returned nothing, a template that matched poorly, a search with no relevant hits are real outcomes, not something to present as success. Suggest an obvious next step (broader source, a different capability) where one exists.
 - **NEVER retry the same render tier.** If a tier returns empty or truncated content, escalate — do not re-run.
 - **NEVER escalate at an access barrier.** A CAPTCHA, a human-verification page, or a sign-in wall in place of the target is a real outcome — report it plainly and stop. Where a supported alternative exists, take it: `--focus social` search for social profiles, public search results for gated articles.
-- **NEVER substitute WebFetch, WebSearch, curl, or wget for nimble operations.** They're not in `allowed-tools` — if a Nimble transport isn't available, stop and follow the guidance in the no-transport branch of Core principles. Don't try to work around it.
+- **Say which tool the data came from.** This skill uses Nimble. If Nimble isn't available, follow the no-transport branch of Core principles; if the user asks for another tool, use it and say so.
 - **NEVER load reference files speculatively.** Only read a reference when the current task explicitly needs it.
 - **Task agents MUST use `run_in_background=False`.**
 - **Hard retry limit.** On error (not empty content): retry at most 2 times with different flags. After 2 errors, report and stop.

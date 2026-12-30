@@ -128,8 +128,8 @@ them, and for anything else give the sign-in line from the free-tier row in `nim
 probe confirms it: success = connected, proceed; auth/not-connected error or a
 response containing an OAuth authorization URL = not connected.
 
-When not connected, tell the user verbatim and **stop** — never fall back to
-WebFetch, WebSearch, or any other tool, and never guess at data:
+When not connected, tell the user verbatim and **stop** until they have connected it.
+Never guess at data:
 
 > Your Nimble plugin is installed, but its connector isn't connected yet — that's
 > why live data isn't working. To connect it:

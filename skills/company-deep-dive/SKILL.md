@@ -6,9 +6,8 @@ description: |
   "who is [company]", "look up [company]", "company deep dive", "due diligence
   on [company]", "background on [company]", "dig into [company]", "analyze
   [company]", or evaluating a company for investment, partnership, or sales.
-  MUST be used instead of answering from memory — fetches real-time web data
-  (funding, leadership changes, product launches, news) your training data
-  lacks. Use even for well-known companies.
+  Fetches real-time web data (funding, leadership changes, product launches,
+  news) that training data may lack. Use even for well-known companies.
 
   Produces a sourced 360° report covering funding, leadership, product/tech,
   market position, news, and strategic outlook with dates and URLs.

@@ -366,4 +366,4 @@ anyway: a named agent is reusable next session, which is exactly what Mode 3 giv
 - `failed` / `cancelled` are real outcomes — report them plainly, don't present a partial or
   empty result as success. Suggest an obvious next step (broaden sources, raise effort, or a
   different capability) where one exists.
-- Never work around a missing/blocked transport with WebFetch, WebSearch, or curl.
+- If the transport is missing or blocked, stop and tell the user how to connect Nimble.
